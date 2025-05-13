@@ -1,0 +1,21 @@
+import { StringifyOptions } from "querystring";
+
+export interface Language {
+    id: string;
+    name: string;
+}
+
+export interface Voice {
+    id: string;
+    name: string;
+    LanguageCode: string;
+    LanguageName: string;
+    FreindlyName: string;
+    Gender: string;
+    CountryName: string;
+    VoicePersonalities: string;
+}
+
+export interface VoiceMap {
+    [key: string]: Voice[];
+}

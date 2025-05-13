@@ -1,0 +1,140 @@
+"use client";
+
+import * as React from "react";
+import { useState, useEffect } from "react";
+import LoginForm from "./LoginForm";
+import RegisterForm from "./RegisterForm";
+import axios from "axios";
+import { secureAxiosRequest } from "@/app/utils/secureAxiosRequest";
+
+export interface LoginFormData {
+    username: string;
+    password: string;
+}
+
+export interface RegisterFormData {
+    email: string;
+    phone: string;
+    firstName: string;
+    lastName: string;
+    password: string;
+}
+
+const AuthForm: React.FC = () => {
+    const [showRegisterModal, setShowRegisterModal] = useState(false);
+    const [isLoading, setisLoading] = useState(false);
+
+    const toggleRegisterModal = () => {
+        setShowRegisterModal(!showRegisterModal);
+    };
+
+    const handleLogin = async (formData: LoginFormData) => {
+        try {
+            setisLoading(true)
+            // 1. Gọi API login
+            const response = await secureAxiosRequest("https://localhost:7295/api/auth/login", {
+                method: "POST",
+                data: {
+                    Account: formData.username,
+                    Password: formData.password,
+                },
+            });
+
+            // 2. Nhận kết quả
+            if (response.data.ID >= 1) {
+                // 3. Lưu token vào localStorage hoặc cookie
+                localStorage.setItem("token", response.data.SessionKey);
+
+                // 4. (Tuỳ) Redirect user vô trang chủ hoặc dashboard
+                window.location.href = "/";
+            } else {
+                console.error("Login thất bại, không có token.");
+            }
+        } catch (error: any) {
+            console.error("Login error:", error?.response?.data?.message || error.message);
+            alert("Đăng nhập thất bại: " + (error?.response?.data?.message || "Lỗi hệ thống"));
+        }
+        finally {
+            setisLoading(false)
+        }
+    };
+
+    const handleRegister = async (formData: RegisterFormData) => {
+        try {
+            // 1. Gọi API login
+            const response = await secureAxiosRequest("https://localhost:7295/api/auth/register", {
+                method: "POST",
+                data: {
+                    Email: formData.email,
+                    Phone: formData.phone,
+                    FirstName: formData.firstName,
+                    LastName: formData.lastName,
+                    Password: formData.password,
+                },
+            });
+            if (response.data.ID >= 0) {
+                window.location.href = "/login";
+            } else {
+                console.error("Đăng ký thất bại");
+            }
+        } catch (error: any) {
+            console.error("Login error:", error?.response?.data?.message || error.message);
+            alert("Đăng nhập thất bại: " + (error?.response?.data?.message || "Lỗi hệ thống"));
+        }
+    };
+
+    useEffect(() => {
+        // Chèn script Google GSI nếu chưa có
+        const script = document.createElement("script");
+        script.src = "https://accounts.google.com/gsi/client";
+        script.async = true;
+        script.defer = true;
+        document.body.appendChild(script);
+    }, []);
+
+    const handleGoogleLogin = async () => {
+        if (typeof window === "undefined" || !window.google) {
+            console.error("Google API chưa sẵn sàng");
+            return;
+        }
+
+        window.google.accounts.id.initialize({
+            client_id: "342233256028-4pttputj2khmmtla1t6eegj75ur6ltti.apps.googleusercontent.com",
+            callback: async (response: any) => {
+                try {
+                    const res = await axios.post("https://localhost:7295/auth/SignInGoogle", {
+                        token: response.credential,
+                    });
+
+                    console.log("Đăng nhập Google thành công:", res.data);
+                    // localStorage.setItem("token", res.data.token);
+                    // router.push("/dashboard"); // nếu cần
+                } catch (err) {
+                    console.error("Lỗi khi gửi token tới server:", err);
+                }
+            },
+        });
+
+        window.google.accounts.id.prompt(); // Hoặc render button nếu bạn muốn
+    };
+
+    return (
+        <section className="flex justify-center items-center min-h-screen bg-stone-300">
+            <LoginForm
+                onLogin={handleLogin}
+                onGoogleLogin={handleGoogleLogin}
+                onShowRegister={toggleRegisterModal}
+                isLoading={isLoading}
+            />
+
+            {showRegisterModal && (
+                <RegisterForm
+                    onRegister={handleRegister}
+                    onCancel={toggleRegisterModal}
+                />
+            )}
+        </section>
+    );
+};
+
+export default AuthForm;

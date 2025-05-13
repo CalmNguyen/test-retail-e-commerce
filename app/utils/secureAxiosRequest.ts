@@ -1,0 +1,47 @@
+import axios, { AxiosRequestConfig, AxiosResponse } from "axios";
+
+function getHmacHeaders(secretKey: string) {
+    const timestamp = Math.floor(Date.now() / 1000); // unix timestamp
+    const raw = `${timestamp}:${secretKey}`;
+    const encoder = new TextEncoder();
+    const data = encoder.encode(raw);
+
+    // SHA256 hashing in browser (substitute if you're using Node.js)
+    return crypto.subtle.digest("SHA-256", data).then((hashBuffer) => {
+        const hashArray = Array.from(new Uint8Array(hashBuffer));
+        const hashHex = hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
+
+        return {
+            "x-signature": hashHex,
+            "x-timestamp": timestamp.toString(),
+        };
+    });
+}
+export async function secureAxiosRequest<T = any>(url: string, config: AxiosRequestConfig = {}): Promise<AxiosResponse<T>> {
+    const hmacHeaders = await getHmacHeaders("keycuattsforfree");
+
+    // Gộp headers từ config và HMAC
+    const headers = {
+        ...config.headers,
+        "x-signature": hmacHeaders["x-signature"],
+        "x-timestamp": hmacHeaders["x-timestamp"],
+    };
+
+    try {
+        const response = await axios({
+            ...config,
+            url,
+            headers,
+        });
+
+        return response;
+    } catch (error: any) {
+        // if (error.response?.status === 401) {
+        //     window.location.href = "/unauthorized";
+        // } else {
+        //     console.error("Request failed", error);
+        // }
+        console.log(error);
+        throw error;
+    }
+}
