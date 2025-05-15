@@ -19,3 +19,12 @@ export interface Voice {
 export interface VoiceMap {
     [key: string]: Voice[];
 }
+
+export interface CreateTtsrequestRequest {
+    Texts: string;
+    Voice: string;
+    Volume: number;
+    Speed: number;
+    Pitch: number;
+    ConnectionId: string;
+}

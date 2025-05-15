@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Language, Voice, VoiceMap } from "./types";
+import React, { useState, useEffect, useRef } from "react";
+import { CreateTtsrequestRequest, Language, Voice, VoiceMap } from "./types";
 import { Navigation } from "./Navigation";
 import { TextInputSection } from "./TextInputSection";
 import { VoiceControlsSection } from "./VoiceControlsSection";
@@ -10,6 +10,7 @@ import { Footer } from "./Footer";
 import axios from "axios";
 import { secureAxiosRequest } from "../utils/secureAxiosRequest";
 import { LoadingSpinner, LoadingOverlay } from "../BaseComponents/LoadingSpinner";
+import * as signalR from '@microsoft/signalr';
 
 function TextToSpeech() {
     const [text, setText] = useState<string>("");
@@ -27,11 +28,89 @@ function TextToSpeech() {
 
     const [isLoading, setIsLoading] = useState<boolean>(false);
 
+    const connectionRef = useRef<signalR.HubConnection | null>(null);
+    const [connectionId, setConnectionId] = useState<string>("");
+
+    const hostUrl = "https://localhost:7295"
+
+    const handlePlayAndDownload = async (
+        e: React.MouseEvent<HTMLButtonElement> | null,
+        filePath: string
+    ) => {
+        const audioUrl = `${hostUrl}/api/tts/streamFile?filename=${encodeURIComponent(filePath)}`;
+
+        setAudioUrl(audioUrl);
+
+        // Phát audio ngay lập tức
+        const audioElement = new Audio(audioUrl);
+        try {
+            await audioElement.play();
+            console.log("Audio is playing.");
+        } catch (error) {
+            console.error("Error playing audio:", error);
+        }
+    };
+
+
+    useEffect(() => {
+        const connectSignalR = async () => {
+            const connection = new signalR.HubConnectionBuilder()
+                .withUrl(`${hostUrl}/notificationHub`)
+                .configureLogging(signalR.LogLevel.Information)
+                .build();
+
+            connectionRef.current = connection;
+
+            connection.onclose(async () => {
+                await startConnection(connection);
+            });
+
+            await startConnection(connection);
+        };
+
+        const startConnection = async (connection: signalR.HubConnection) => {
+            try {
+                await connection.start();
+                console.log("SignalR Connected.");
+
+
+
+                connection.on("ReceiveTTSResult", async (data) => {
+                    console.log("📥 Received TTS result......:", data);
+
+                    if (data?.filePath) {
+                        console.log("v")
+                        await handlePlayAndDownload(null, data.filePath)
+                    }
+                    setIsLoading(false);
+                });
+
+                // Gọi đến server để lấy connectionId
+                const id = await connection.invoke<string>("GetConnectionId");
+                setConnectionId(id);
+                console.log("Connection ID:", id);
+            } catch (err) {
+                console.error("Connection error:", err);
+                setTimeout(() => startConnection(connection), 5000);
+            }
+        };
+
+        // Chỉ chạy trên client
+        if (typeof window !== 'undefined') {
+            connectSignalR();
+        }
+
+        return () => {
+            connectionRef.current?.stop();
+        };
+    }, []);
+
     const fetchData = async () => {
         try {
-            const [langRes, voiceRes] = await Promise.all([
-                secureAxiosRequest("https://localhost:7295/api/common/getListLanguage"),
-                secureAxiosRequest("https://localhost:7295/api/common/getListVoice"),
+            const [langRes, voiceRes, maxLengthVoice] = await Promise.all([
+                secureAxiosRequest(`${hostUrl}/api/common/getListLanguage`),
+                secureAxiosRequest(`${hostUrl}/api/common/getListVoice`),
+                secureAxiosRequest(`${hostUrl}/api/common/GetConfigMaxLength`),
             ]);
 
             const langData = langRes.data.Data;
@@ -57,6 +136,8 @@ function TextToSpeech() {
                     VoicePersonalities: "",
                 });
             });
+            if (maxLengthVoice.data.Data != 0)
+                setMaxChars(maxLengthVoice.data.Data);
 
             setLanguages(mappedLanguages);
             setVoices(voiceMap);
@@ -79,17 +160,33 @@ function TextToSpeech() {
     }, []);
 
     function isTextValid(): boolean {
-        return text.length > 0 && text.length <= maxChars;
+        return text.length > 0 && text.length <= maxChars && selectedVoice.length > 0;
     }
 
-    function handleGenerate() {
+
+
+    async function handleGenerate() {
         // In a real implementation, this would call an API to generate the speech
         // For now, we'll just simulate it with a mock URL
         setIsLoading(true)
-        if (isTextValid()) {
-            // Mock audio URL - in a real app, this would come from your TTS API
-            setAudioUrl("https://example.com/audio/sample.mp3");
+
+        var data = {
+            Texts: text,
+            Voice: selectedVoice,
+            Volume: volume,
+            Speed: speed,
+            Pitch: pitch,
+            ConnectionId: connectionId
         }
+
+        const response = await secureAxiosRequest(`${hostUrl}/api/tts/create`, {
+            method: 'POST',
+            data,
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        });
+        return response;
     }
 
     return (
@@ -105,6 +202,7 @@ function TextToSpeech() {
                 ) : (
                     ""
                 )}
+                <div>connection: {connectionId}</div>
                 <div className="grid gap-12 mb-16 grid-cols-[1fr_1fr]">
                     <TextInputSection
                         text={text}

@@ -1,6 +1,7 @@
 import React from "react";
 import { Language, Voice } from "./types";
 import { SearchableSelect } from "./SearchableSelect";
+import AudioPlayer from 'react-audio-player';
 
 interface VoiceControlsSectionProps {
     selectedLanguage: string;
@@ -110,32 +111,26 @@ export function VoiceControlsSection({
             </div>
 
             <button
-                className="px-6 py-3 text-base rounded-lg transition-all border-[none] duration-[0.2s] font-[510]"
+                className={`px-6 py-3 text-base rounded-lg transition-all duration-200 font-[510] 
+    ${isTextValid ? "bg-neutral-900 text-neutral-400 hover:bg-neutral-700 hover:text-white cursor-pointer" : "bg-[#e6e6e6] text-[#08090a] cursor-not-allowed"}`}
                 disabled={!isTextValid}
                 onClick={onGenerate}
-                style={{
-                    backgroundColor: isTextValid
-                        ? "rgb(230, 230, 230)"
-                        : "rgb(40, 40, 44)",
-                    color: isTextValid ? "rgb(8, 9, 10)" : "rgb(138, 143, 152)",
-                    cursor: isTextValid ? "pointer" : "not-allowed",
-                }}
             >
                 Generate
             </button>
 
-            {audioUrl ? (
-                <div className="flex flex-col gap-4 mt-6">
-                    <audio className="w-full" controls src={audioUrl} />
-                    <a
-                        download="speech.mp3"
-                        className="px-6 py-3 text-base text-center no-underline rounded-lg bg-zinc-800 font-[510] text-stone-50"
-                        href={audioUrl}
-                    >
-                        Download MP3
-                    </a>
-                </div>
-            ) : null}
+            <div className="flex flex-col gap-4 mt-6">
+                {audioUrl ? (
+                    <>
+                        <AudioPlayer src={audioUrl} controls />
+                    </>
+                ) : (
+                    <p>Loading audio...</p>
+                )}
+            </div>
+
+
+
         </div>
     );
 }
