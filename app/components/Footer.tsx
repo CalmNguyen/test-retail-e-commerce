@@ -12,7 +12,11 @@ function FooterLinkSection({ title, links }: FooterLinkSectionProps) {
             <ul className="p-0 m-0">
                 {links.map((link, index) => (
                     <li key={index} className="mb-2">
-                        <a href={link.url} className="text-sm no-underline text-neutral-400">
+                        <a
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            href={link.url}
+                            className="text-sm no-underline text-neutral-400">
                             {link.name}
                         </a>
                     </li>
@@ -29,25 +33,25 @@ export function Footer() {
                 <FooterLinkSection
                     title="About"
                     links={[
-                        { name: "Company", url: "/company" },
+                        { name: "Company", url: "https://docs.google.com/document/d/12tfwzpmFUM-pRazPDoBGcErzg4RVbLSLdi43RKIy5S0/edit?usp=sharing" },
                         { name: "Blog", url: "/blog" },
-                        { name: "Careers", url: "/careers" }
+                        { name: "Careers", url: "https://docs.google.com/document/d/12tfwzpmFUM-pRazPDoBGcErzg4RVbLSLdi43RKIy5S0/edit?usp=sharing" }
                     ]}
                 />
                 <FooterLinkSection
                     title="Legal"
                     links={[
-                        { name: "Privacy", url: "/privacy" },
+                        { name: "Privacy", url: "https://docs.google.com/document/d/1FFg_6b5YhKhTRs2rJOO1MooE3UHm-J3VJYecIJGp28Y/edit?usp=sharing" },
                         { name: "Terms", url: "/terms" },
-                        { name: "Security", url: "/security" }
+                        { name: "Security", url: "https://docs.google.com/document/d/1sGOleVhL2gIMzgRmBZcbK-kf7iIJhS8JH8b0PTnZ6lg/edit?usp=sharing" }
                     ]}
                 />
                 <FooterLinkSection
                     title="Help"
                     links={[
                         { name: "Documentation", url: "/docs" },
-                        { name: "Support", url: "/support" },
-                        { name: "Contact", url: "/contact" }
+                        { name: "Support", url: "https://docs.google.com/document/d/1XKNNZef9Tl5ZNZXqmWpNXQvAvlhDGjC-M8AkWlF5E3k/edit?usp=sharing" },
+                        { name: "Contact", url: "https://docs.google.com/document/d/1XKNNZef9Tl5ZNZXqmWpNXQvAvlhDGjC-M8AkWlF5E3k/edit?usp=sharing" }
                     ]}
                 />
                 <FooterLinkSection

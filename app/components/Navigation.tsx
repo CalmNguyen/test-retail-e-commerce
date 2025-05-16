@@ -48,7 +48,7 @@ export function Navigation() {
                 {/* Desktop Navigation Links - hidden on mobile */}
                 <div className="hidden md:flex gap-8">
                     <a
-                        href="#"
+                        href="/"
                         className="text-base no-underline font-[610] text-stone-950"
                     >
                         Home
@@ -60,7 +60,7 @@ export function Navigation() {
                         Guide
                     </a>
                     <a
-                        href="#"
+                        href="/blogs"
                         className="text-base no-underline font-[510] text-neutral-400"
                     >
                         Blog
