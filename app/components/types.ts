@@ -28,3 +28,18 @@ export interface CreateTtsrequestRequest {
     Pitch: number;
     ConnectionId: string;
 }
+
+export interface BlogViewModel {
+    id: number;
+    slug: string;
+    title: string;
+    summary?: string | null;
+    content?: string | null;
+    thumbnail?: string | null;
+    date?: string | null;
+    readTime: string;
+    createdBy?: number | null;
+    avatar?: string | null;
+    createdByName?: string | null;
+}
+

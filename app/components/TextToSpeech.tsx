@@ -11,6 +11,7 @@ import axios from "axios";
 import { secureAxiosRequest } from "../utils/secureAxiosRequest";
 import { LoadingSpinner, LoadingOverlay } from "../BaseComponents/LoadingSpinner";
 import * as signalR from '@microsoft/signalr';
+import { BASE_URL } from "../lib/api";
 
 function TextToSpeech() {
     const [text, setText] = useState<string>("");
@@ -31,7 +32,7 @@ function TextToSpeech() {
     const connectionRef = useRef<signalR.HubConnection | null>(null);
     const [connectionId, setConnectionId] = useState<string>("");
 
-    const hostUrl = "https://localhost:7295"
+    const hostUrl = BASE_URL
 
     const handlePlayAndDownload = async (
         e: React.MouseEvent<HTMLButtonElement> | null,

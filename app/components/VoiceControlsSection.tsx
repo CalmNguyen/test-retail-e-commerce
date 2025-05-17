@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { Language, Voice } from "./types";
 import { SearchableSelect } from "./SearchableSelect";
 import AudioPlayer from 'react-audio-player';
@@ -38,6 +38,17 @@ export function VoiceControlsSection({
     onPitchChange,
     onGenerate,
 }: VoiceControlsSectionProps) {
+    const audioRef = useRef<HTMLAudioElement | null>(null);
+
+    useEffect(() => {
+        if (audioRef.current && audioUrl) {
+            // Đặt src mới và gọi play
+            audioRef.current.load(); // reset lại nếu cần
+            audioRef.current.play().catch((error) => {
+                console.warn("Autoplay was prevented:", error);
+            });
+        }
+    }, [audioUrl]);
     return (
         <div className="flex flex-col gap-6">
             <SearchableSelect
@@ -122,7 +133,8 @@ export function VoiceControlsSection({
             <div className="flex flex-col gap-4 mt-6">
                 {audioUrl ? (
                     <>
-                        <AudioPlayer src={audioUrl} controls />
+                        {/* <AudioPlayer src={audioUrl} controls /> */}
+                        <audio ref={audioRef} src={audioUrl} controls />
                     </>
                 ) : (
                     <p>Loading audio...</p>

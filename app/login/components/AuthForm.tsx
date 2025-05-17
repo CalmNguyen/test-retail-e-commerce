@@ -6,6 +6,7 @@ import LoginForm from "./LoginForm";
 import RegisterForm from "./RegisterForm";
 import axios from "axios";
 import { secureAxiosRequest } from "@/app/utils/secureAxiosRequest";
+import { BASE_URL } from "@/app/lib/api";
 
 export interface LoginFormData {
     username: string;
@@ -21,6 +22,7 @@ export interface RegisterFormData {
 }
 
 const AuthForm: React.FC = () => {
+    const hostUrl = BASE_URL
     const [showRegisterModal, setShowRegisterModal] = useState(false);
     const [isLoading, setisLoading] = useState(false);
 
@@ -32,7 +34,7 @@ const AuthForm: React.FC = () => {
         try {
             setisLoading(true)
             // 1. Gọi API login
-            const response = await secureAxiosRequest("https://localhost:7295/api/auth/login", {
+            const response = await secureAxiosRequest(`${hostUrl}/api/auth/login`, {
                 method: "POST",
                 data: {
                     Account: formData.username,
@@ -62,7 +64,7 @@ const AuthForm: React.FC = () => {
     const handleRegister = async (formData: RegisterFormData) => {
         try {
             // 1. Gọi API login
-            const response = await secureAxiosRequest("https://localhost:7295/api/auth/register", {
+            const response = await secureAxiosRequest(`${hostUrl}/api/auth/register`, {
                 method: "POST",
                 data: {
                     Email: formData.email,
@@ -102,7 +104,7 @@ const AuthForm: React.FC = () => {
             client_id: "342233256028-4pttputj2khmmtla1t6eegj75ur6ltti.apps.googleusercontent.com",
             callback: async (response: any) => {
                 try {
-                    const res = await axios.post("https://localhost:7295/auth/SignInGoogle", {
+                    const res = await axios.post(`${hostUrl}/auth/SignInGoogle`, {
                         token: response.credential,
                     });
 

@@ -1,39 +1,41 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import BlogCard from "./components/BlogCard";
 import BlogSearch from "./components/BlogSearch";
 import { Navigation } from "../components/Navigation";
 import { Footer } from "../components/Footer";
-const blogList = [
-    {
-        slug: "faunadb-alternatives-2025",
-        title: "The 9 best FaunaDB alternatives for 2025",
-        summary: "Looking for a FaunaDB alternative to migrate to...",
-        thumbnail: "/images/fauna.jpg",
-        author: { name: "Nefe Emaderho-Atori", avatar: "/images/avatars/1.jpg" },
-        date: "May 13, 2025",
-        readTime: "7 min read",
-    },
-    {
-        slug: "nextjs-routing",
-        title: "Techniques to circulate and record knowledge in engineering teams",
-        summary: "From onboarding to bug tracking...",
-        thumbnail: "/images/next.jpg",
-        author: { name: "Marie Starck", avatar: "/images/avatars/2.jpg" },
-        date: "May 12, 2025",
-        readTime: "4 min read",
-    },
-    // thêm các blog khác...
-];
+import { BlogViewModel } from "../components/types";
+import { secureAxiosRequest } from "../utils/secureAxiosRequest";
+import { BASE_URL } from "../lib/api";
 
 export default function BlogListPage() {
+    const [blogList, setBlogList] = useState<BlogViewModel[]>([]);
     const [search, setSearch] = useState("");
+    const hostUrl = BASE_URL
 
     const filteredBlogs = blogList.filter((blog) =>
         blog.title.toLowerCase().includes(search.toLowerCase())
     );
+    const fetchData = async () => {
+        try {
+            const response = await secureAxiosRequest(`${hostUrl}/api/blogs/getlist`);
+            // Giả sử API trả về dạng { Data: BlogViewModel[] }
+            const data: BlogViewModel[] = response.data.Data;
 
+            // Gán dữ liệu trả về cho blogList
+            setBlogList(data);
+        } catch (error) {
+            console.error("Error fetching data:", error);
+        }
+    };
+    useEffect(() => {
+        const fetchDataAsync = async () => {
+            await fetchData();
+        };
+
+        fetchDataAsync();
+    }, []);
     return (
         <div className="max-w-6xl mx-auto px-4 py-6">
             <Navigation />

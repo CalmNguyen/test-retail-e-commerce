@@ -1,4 +1,5 @@
 import axios, { AxiosRequestConfig, AxiosResponse } from "axios";
+import https from "https";
 
 function getHmacHeaders(secretKey: string) {
     const timestamp = Math.floor(Date.now() / 1000); // unix timestamp
@@ -26,11 +27,15 @@ export async function secureAxiosRequest<T = any>(url: string, config: AxiosRequ
         "x-signature": hmacHeaders["x-signature"],
         "x-timestamp": hmacHeaders["x-timestamp"],
     };
+    const agent = new https.Agent({
+        rejectUnauthorized: false, // Bỏ qua kiểm tra SSL
+    });
 
     try {
         const response = await axios({
             ...config,
             url,
+            httpsAgent: agent,
             headers,
         });
 
