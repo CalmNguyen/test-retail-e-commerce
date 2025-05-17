@@ -85,39 +85,56 @@ const AuthForm: React.FC = () => {
         }
     };
 
+    const [googleLoaded, setGoogleLoaded] = useState(false);
+
     useEffect(() => {
-        // Chèn script Google GSI nếu chưa có
+        // Load script Google
         const script = document.createElement("script");
         script.src = "https://accounts.google.com/gsi/client";
         script.async = true;
         script.defer = true;
+
+        script.onload = () => {
+            setGoogleLoaded(true);
+            // Initialize Google Sign-In ngay khi script load xong
+            window.google.accounts.id.initialize({
+                client_id: "342233256028-4pttputj2khmmtla1t6eegj75ur6ltti.apps.googleusercontent.com",
+                callback: async (response: { credential: any; }) => {
+                    try {
+                        const res = await axios.post(`${hostUrl}/auth/SignInGoogle`, {
+                            token: response.credential,
+                        });
+                        console.log("Đăng nhập Google thành công:", res.data);
+                        // localStorage.setItem("token", res.data.token);
+                        // router.push("/dashboard");
+                    } catch (err) {
+                        console.error("Lỗi khi gửi token tới server:", err);
+                    }
+                },
+            });
+
+            // Tùy chọn: render nút Google trên div với id "googleButton"
+            window.google.accounts.id.renderButton(
+                document.getElementById("googleButton"),
+                { theme: "outline", size: "large" }
+            );
+        };
+
         document.body.appendChild(script);
+
+        // Cleanup khi component unmount
+        return () => {
+            document.body.removeChild(script);
+        };
     }, []);
 
-    const handleGoogleLogin = async () => {
-        if (typeof window === "undefined" || !window.google) {
+    // Nếu bạn muốn dùng popup thay vì nút, gọi prompt khi click
+    const handleGoogleLogin = async (): Promise<void> => {
+        if (!googleLoaded || !window.google) {
             console.error("Google API chưa sẵn sàng");
             return;
         }
-
-        window.google.accounts.id.initialize({
-            client_id: "342233256028-4pttputj2khmmtla1t6eegj75ur6ltti.apps.googleusercontent.com",
-            callback: async (response: any) => {
-                try {
-                    const res = await axios.post(`${hostUrl}/auth/SignInGoogle`, {
-                        token: response.credential,
-                    });
-
-                    console.log("Đăng nhập Google thành công:", res.data);
-                    // localStorage.setItem("token", res.data.token);
-                    // router.push("/dashboard"); // nếu cần
-                } catch (err) {
-                    console.error("Lỗi khi gửi token tới server:", err);
-                }
-            },
-        });
-
-        window.google.accounts.id.prompt(); // Hoặc render button nếu bạn muốn
+        window.google.accounts.id.prompt();
     };
 
     return (

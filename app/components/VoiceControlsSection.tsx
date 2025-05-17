@@ -43,10 +43,7 @@ export function VoiceControlsSection({
     useEffect(() => {
         if (audioRef.current && audioUrl) {
             // Đặt src mới và gọi play
-            audioRef.current.load(); // reset lại nếu cần
-            audioRef.current.play().catch((error) => {
-                console.warn("Autoplay was prevented:", error);
-            });
+            audioRef.current.load();
         }
     }, [audioUrl]);
     return (
@@ -130,18 +127,18 @@ export function VoiceControlsSection({
                 Generate
             </button>
 
-            <div className="flex flex-col gap-4 mt-6">
+            <div className="flex flex-col gap-4 mt-6 w-full max-w-full overflow-hidden">
                 {audioUrl ? (
-                    <>
-                        {/* <AudioPlayer src={audioUrl} controls /> */}
-                        <audio ref={audioRef} src={audioUrl} controls />
-                    </>
+                    <audio
+                        ref={audioRef}
+                        src={audioUrl}
+                        controls
+                        className="w-full max-w-full"
+                    />
                 ) : (
                     <p>Loading audio...</p>
                 )}
             </div>
-
-
 
         </div>
     );
