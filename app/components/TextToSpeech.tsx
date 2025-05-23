@@ -45,7 +45,7 @@ function TextToSpeech() {
         // Phát audio ngay lập tức
         const audioElement = new Audio(audioUrl);
         try {
-            await audioElement.play();
+            // await audioElement.play();
             console.log("Audio is playing.");
         } catch (error) {
             console.error("Error playing audio:", error);
