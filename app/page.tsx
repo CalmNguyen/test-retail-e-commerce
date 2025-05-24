@@ -1,6 +1,20 @@
-import TextToSpeech from "./components/TextToSpeech";
+import Head from 'next/head'
+import TextToSpeech from './components/TextToSpeech'
+
 export default function Home() {
   return (
-    <TextToSpeech />
-  );
+    <>
+      <Head>
+        <meta name="google-adsense-account" content="ca-pub-4386366125386608" />
+
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+          data-ad-client="ca-pub-4386366125386608"
+        ></script>
+      </Head>
+
+      <TextToSpeech />
+    </>
+  )
 }
