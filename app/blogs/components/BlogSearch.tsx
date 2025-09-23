@@ -5,9 +5,9 @@ import { Search } from "lucide-react"; // icon đẹp
 export default function BlogSearch({ onSearch }: { onSearch: (query: string) => void }) {
     const [query, setQuery] = useState("");
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        onSearch(query);
+        await onSearch(query.trim());
     };
 
     return (
@@ -17,7 +17,7 @@ export default function BlogSearch({ onSearch }: { onSearch: (query: string) => 
                 placeholder="Search blogs..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-50 border rounded-lg px-4 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+                className="w-50 border rounded-lg px-4 py-2 shadow-sm focus:outline-none focus:ring-2 focus:ring-purple-500 text-black"
             />
             <button
                 type="submit"

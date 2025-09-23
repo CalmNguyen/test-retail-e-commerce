@@ -1,15 +1,21 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 
 export function Navigation() {
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const router = useRouter();
+    const pathname = usePathname();
 
     const handleLoginClick = () => {
         router.push('/login');
     };
+    const isActive = (href: string) => {
+        if (href === "/") return pathname === "/";
+        return pathname?.startsWith(href);
+    };
+
     return (
         <nav className="sticky top-0 px-0 py-5 border-b border-solid backdrop-blur-[20px] bg-neutral-10 bg-opacity-80 border-b-stone-100 border-b-opacity-10 z-[100]">
             <div className="flex justify-between items-center px-6 py-0 mx-auto my-0 max-w-screen-lg">
@@ -49,19 +55,25 @@ export function Navigation() {
                 <div className="hidden md:flex gap-8">
                     <a
                         href="/"
-                        className="text-base no-underline font-[610] text-stone-950"
+                        className={`text-base no-underline ${isActive('/') ? "font-[610] text-stone-950" :
+                            "font-[510] text-neutral-400"
+                            }`}
                     >
                         Home
                     </a>
                     <a
-                        href="#"
-                        className="text-base no-underline font-[510] text-neutral-400"
+                        href="/chatai"
+                        className={`text-base no-underline ${isActive('/chatai/') ? "font-[610] text-stone-950" :
+                            "font-[510] text-neutral-400"
+                            }`}
                     >
-                        Guide
+                        Talk with AI
                     </a>
                     <a
                         href="/blogs"
-                        className="text-base no-underline font-[510] text-neutral-400"
+                        className={`text-base no-underline ${isActive('/blogs') ? "font-[610] text-stone-950" :
+                            "font-[510] text-neutral-400"
+                            }`}
                     >
                         Blog
                     </a>
@@ -140,19 +152,19 @@ export function Navigation() {
                 <div className="md:hidden px-6 py-4 bg-zinc-100 border-b border-stone-300 border-opacity-10 animate-slideDown border-radius-20">
                     <div className="flex flex-col gap-4">
                         <a
-                            href="#"
+                            href="/"
                             className="text-base no-underline font-[510] text-stone-950 py-2"
                         >
                             Home
                         </a>
                         <a
-                            href="#"
+                            href="/chatai"
                             className="text-base no-underline font-[510] text-neutral-400 py-2"
                         >
-                            Guide
+                            Talk with AI
                         </a>
                         <a
-                            href="#"
+                            href="/blogs"
                             className="text-base no-underline font-[510] text-neutral-400 py-2"
                         >
                             Blog

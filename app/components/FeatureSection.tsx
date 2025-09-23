@@ -31,7 +31,7 @@ export function FeatureSection() {
             {/* <div className="grid gap-8 mb-16 grid-cols-[repeat(3,1fr)]"> */}
             <div className="grid gap-8 mb-16 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                 <FeatureCard
-                    title="320+ Voices"
+                    title="1560+ Voices"
                     description="Choose from a wide selection of natural-sounding voices across multiple languages and accents."
                 />
                 <FeatureCard

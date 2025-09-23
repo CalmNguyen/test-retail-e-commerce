@@ -3,8 +3,6 @@
 import { useState, useEffect } from "react";
 import BlogCard from "./components/BlogCard";
 import BlogSearch from "./components/BlogSearch";
-import { Navigation } from "../components/Navigation";
-import { Footer } from "../components/Footer";
 import { BlogViewModel } from "../components/types";
 import { secureAxiosRequest } from "../utils/secureAxiosRequest";
 import { BASE_URL } from "../lib/api";
@@ -17,9 +15,9 @@ export default function BlogListPage() {
     const filteredBlogs = blogList.filter((blog) =>
         blog.title.toLowerCase().includes(search.toLowerCase())
     );
-    const fetchData = async () => {
+    const fetchData = async (searchText: any = "") => {
         try {
-            const response = await secureAxiosRequest(`${hostUrl}/api/blogs/getlist`);
+            const response = await secureAxiosRequest(`${hostUrl}/api/blogs/getlist?searchText=${searchText}`);
             // Giả sử API trả về dạng { Data: BlogViewModel[] }
             const data: BlogViewModel[] = response.data.Data;
 
@@ -38,10 +36,9 @@ export default function BlogListPage() {
     }, []);
     return (
         <div className="max-w-6xl mx-auto px-4 py-6">
-            <Navigation />
-            <BlogSearch onSearch={setSearch} />
+            <BlogSearch onSearch={fetchData} />
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {filteredBlogs.map((blog) => (
+                {blogList.map((blog) => (
                     <BlogCard key={blog.slug} blog={blog} />
                 ))}
             </div>
@@ -53,7 +50,6 @@ export default function BlogListPage() {
                 <span className="px-2">…</span>
                 <button className="px-3 py-1 rounded border">Next &gt;</button>
             </div>
-            <Footer />
         </div>
     );
 }

@@ -2,12 +2,9 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { CreateTtsrequestRequest, Language, Voice, VoiceMap } from "./types";
-import { Navigation } from "./Navigation";
 import { TextInputSection } from "./TextInputSection";
 import { VoiceControlsSection } from "./VoiceControlsSection";
 import { FeatureSection } from "./FeatureSection";
-import { Footer } from "./Footer";
-import axios from "axios";
 import { secureAxiosRequest } from "../utils/secureAxiosRequest";
 import { LoadingSpinner, LoadingOverlay } from "../BaseComponents/LoadingSpinner";
 import * as signalR from '@microsoft/signalr';
@@ -45,7 +42,7 @@ function TextToSpeech() {
         // Phát audio ngay lập tức
         const audioElement = new Audio(audioUrl);
         try {
-            // await audioElement.play();
+            //await audioElement.play();
             console.log("Audio is playing.");
         } catch (error) {
             console.error("Error playing audio:", error);
@@ -108,6 +105,7 @@ function TextToSpeech() {
 
     const fetchData = async () => {
         try {
+            setIsLoading(true)
             const [langRes, voiceRes, maxLengthVoice] = await Promise.all([
                 secureAxiosRequest(`${hostUrl}/api/common/getListLanguage`),
                 secureAxiosRequest(`${hostUrl}/api/common/getListVoice`),
@@ -145,6 +143,9 @@ function TextToSpeech() {
             setAllVoice(voiceMap);
         } catch (error) {
             console.error("Error fetching data:", error);
+        }
+        finally {
+            setIsLoading(false)
         }
     };
     function getVoicesForLanguage(): Voice[] {
@@ -191,50 +192,44 @@ function TextToSpeech() {
     }
 
     return (
-        <div className="min-h-screen bg-blue text-stone-50">
-            <Navigation />
-            <main className="px-6 py-0 mx-auto my-12 max-w-screen-lg mt-20">
+        <main className="px-6 py-0 mx-auto my-12 max-w-screen-lg mt-20">
 
-                {isLoading ? (
-                    <div className="flex justify-center items-center mt-4">
-                        <LoadingOverlay isLoading={isLoading} />
-                        <span className="ml-2">Generating...</span>
-                    </div>
-                ) : (
-                    ""
-                )}
-                <div>connection: {connectionId}</div>
-                <div className="grid gap-12 mb-16 grid-cols-[1fr_1fr]">
-                    <TextInputSection
-                        text={text}
-                        maxChars={maxChars}
-                        onTextChange={setText}
-                    />
-
-                    <VoiceControlsSection
-                        selectedLanguage={selectedLanguage}
-                        selectedVoice={selectedVoice}
-                        volume={volume}
-                        speed={speed}
-                        pitch={pitch}
-                        audioUrl={audioUrl}
-                        languages={languages}
-                        getVoicesForLanguage={getVoicesForLanguage}
-                        isTextValid={isTextValid()}
-                        onLanguageChange={setSelectedLanguage}
-                        onVoiceChange={setSelectedVoice}
-                        onVolumeChange={(val) => setVolume(parseFloat(val))}
-                        onSpeedChange={(val) => setSpeed(parseFloat(val))}
-                        onPitchChange={(val) => setPitch(parseFloat(val))}
-                        onGenerate={handleGenerate}
-                    />
+            {isLoading ? (
+                <div className="flex justify-center items-center mt-4">
+                    <LoadingOverlay isLoading={isLoading} />
+                    <span className="ml-2">Generating...</span>
                 </div>
+            ) : (
+                ""
+            )}
+            <div className="grid gap-12 mb-16 grid-cols-[1fr_1fr]">
+                <TextInputSection
+                    text={text}
+                    maxChars={maxChars}
+                    onTextChange={setText}
+                />
 
-                <FeatureSection />
-            </main>
+                <VoiceControlsSection
+                    selectedLanguage={selectedLanguage}
+                    selectedVoice={selectedVoice}
+                    volume={volume}
+                    speed={speed}
+                    pitch={pitch}
+                    audioUrl={audioUrl}
+                    languages={languages}
+                    getVoicesForLanguage={getVoicesForLanguage}
+                    isTextValid={isTextValid()}
+                    onLanguageChange={setSelectedLanguage}
+                    onVoiceChange={setSelectedVoice}
+                    onVolumeChange={(val) => setVolume(parseFloat(val))}
+                    onSpeedChange={(val) => setSpeed(parseFloat(val))}
+                    onPitchChange={(val) => setPitch(parseFloat(val))}
+                    onGenerate={handleGenerate}
+                />
+            </div>
 
-            <Footer />
-        </div>
+            <FeatureSection />
+        </main>
     );
 }
 

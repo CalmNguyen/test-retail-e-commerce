@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>HTML to One Line Converter</title>
+    <style>
+        textarea {
+            width: 100%;
+            height: 200px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            padding: 6px 12px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Convert HTML to One Line</h2>
+
+    <label>Paste your HTML:</label>
+    <textarea id="inputHtml"></textarea>
+
+    <button onclick="convertToOneLine()">Convert</button>
+
+    <label>One-line HTML:</label>
+    <textarea id="outputHtml" readonly></textarea>
+
+    <script>
+        function convertToOneLine() {
+            const input = document.getElementById("inputHtml").value;
+            const oneLine = input
+                .replace(/\n/g, ' ')          // remove newlines
+                .replace(/\s\s+/g, ' ')       // collapse multiple spaces
+                .replace(/>\s+</g, '><')      // remove space between tags
+                .trim();                      // remove leading/trailing spaces
+
+            document.getElementById("outputHtml").value = oneLine;
+        }
+    </script>
+
+</body>
+
+</html>

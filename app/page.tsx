@@ -1,5 +1,7 @@
 import Head from 'next/head'
 import TextToSpeech from './components/TextToSpeech'
+import { Navigation } from './components/Navigation'
+import { Footer } from './components/Footer'
 
 export default function Home() {
   return (
@@ -13,8 +15,8 @@ export default function Home() {
           data-ad-client="ca-pub-4386366125386608"
         ></script>
       </Head>
-
       <TextToSpeech />
+
     </>
   )
 }
