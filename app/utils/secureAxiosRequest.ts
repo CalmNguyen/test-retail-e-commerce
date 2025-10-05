@@ -18,35 +18,77 @@ function getHmacHeaders(secretKey: string) {
         };
     });
 }
-export async function secureAxiosRequest<T = any>(url: string, config: AxiosRequestConfig = {}): Promise<AxiosResponse<T>> {
-    const hmacHeaders = await getHmacHeaders("keycuattsforfree");
+// export async function secureAxiosRequest<T = any>(url: string, config: AxiosRequestConfig = {}): Promise<AxiosResponse<T>> {
+//     const hmacHeaders = await getHmacHeaders("keycuattsforfree");
 
-    // Gộp headers từ config và HMAC
-    const headers = {
-        ...config.headers,
-        "x-signature": hmacHeaders["x-signature"],
-        "x-timestamp": hmacHeaders["x-timestamp"],
-    };
-    const agent = new https.Agent({
-        rejectUnauthorized: false, // Bỏ qua kiểm tra SSL
+//     // Gộp headers từ config và HMAC
+//     const headers = {
+//         ...config.headers,
+//         "x-signature": hmacHeaders["x-signature"],
+//         "x-timestamp": hmacHeaders["x-timestamp"],
+//     };
+//     const agent = new https.Agent({
+//         rejectUnauthorized: false, // Bỏ qua kiểm tra SSL
+//     });
+
+//     try {
+//         const response = await axios({
+//             ...config,
+//             url,
+//             httpsAgent: agent,
+//             headers,
+//         });
+
+//         return response;
+//     } catch (error: any) {
+//         // if (error.response?.status === 401) {
+//         //     window.location.href = "/unauthorized";
+//         // } else {
+//         //     console.error("Request failed", error);
+//         // }
+//         console.log(error);
+//         throw error;
+//     }
+// }
+export async function secureAxiosRequest<T = any>(
+  url: string,
+  config: AxiosRequestConfig = {}
+): Promise<AxiosResponse<T>> {
+  const hmacHeaders = await getHmacHeaders("keycuattsforfree");
+  const token = localStorage.getItem("token") || "";
+  const headers = {
+    ...config.headers,
+    "x-signature": hmacHeaders["x-signature"],
+    "x-timestamp": hmacHeaders["x-timestamp"],
+    "Authorization": `Bearer ${token}`,
+  };
+
+  const agent = new https.Agent({ rejectUnauthorized: false });
+
+  try {
+    const response = await axios({
+      ...config,
+      url,
+      httpsAgent: agent,
+      headers,
     });
 
-    try {
-        const response = await axios({
-            ...config,
-            url,
-            httpsAgent: agent,
-            headers,
-        });
+    return response;
+  } catch (error: any) {
+    const status = error.response?.status;
 
-        return response;
-    } catch (error: any) {
-        // if (error.response?.status === 401) {
-        //     window.location.href = "/unauthorized";
-        // } else {
-        //     console.error("Request failed", error);
-        // }
-        console.log(error);
-        throw error;
+    if (status === 401) {
+      console.warn("Unauthorized — redirecting to login...");
+      localStorage.removeItem("token"); // clear invalid token
+
+      // 👇 For browser redirect
+      if (typeof window !== "undefined") {
+        window.location.href = "/login";
+      }
+    } else {
+      console.error("Request failed:", error);
     }
+
+    throw error;
+  }
 }

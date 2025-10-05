@@ -1,6 +1,7 @@
 "use client";
 import * as React from "react";
 import { PostFormData } from "./types";
+import dynamic from "next/dynamic";
 
 interface PostFormProps {
   formData: PostFormData;
@@ -12,6 +13,9 @@ interface PostFormProps {
   onImageUpload: (file: File) => void;
   onImageRemove: () => void;
 }
+// const SummaryEditor = dynamic(() => import("./TiptapSummaryEditor"), {
+//   ssr: false,
+// });
 
 export function PostForm({
   formData,
@@ -84,6 +88,25 @@ export function PostForm({
             rows={3}
             onInput={(event) => onFormDataChange({ summary: (event.target as HTMLTextAreaElement).value })}
           />
+          {/* <SummaryEditor
+            value={formData.summary}
+            onChange={(summary) => onFormDataChange({ summary })}
+          /> */}
+        </div>
+        <div>
+          <label className="block mb-1.5 text-sm font-medium text-gray-700">
+            Content
+          </label>
+          <textarea
+            className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid resize-y focus:outline-none focus:ring-2 focus:ring-blue-500"
+            value={formData.content}
+            rows={3}
+            onInput={(event) => onFormDataChange({ content: (event.target as HTMLTextAreaElement).value })}
+          />
+          {/* <SummaryEditor
+            value={formData.summary}
+            onChange={(summary) => onFormDataChange({ summary })}
+          /> */}
         </div>
 
         <div>
@@ -176,7 +199,7 @@ export function PostForm({
           />
         </div>
 
-        <div>
+        {/* <div>
           <label className="block mb-1.5 text-sm font-medium text-gray-700">
             Trạng thái
           </label>
@@ -189,7 +212,7 @@ export function PostForm({
             <option value="published">Xuất bản</option>
             <option value="archived">Lưu trữ</option>
           </select>
-        </div>
+        </div> */}
       </div>
 
       <div className="flex gap-3 justify-end mt-6">

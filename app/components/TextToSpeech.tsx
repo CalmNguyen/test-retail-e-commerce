@@ -111,7 +111,6 @@ function TextToSpeech() {
                 secureAxiosRequest(`${hostUrl}/api/common/getListVoice`),
                 secureAxiosRequest(`${hostUrl}/api/common/GetConfigMaxLength`),
             ]);
-
             const langData = langRes.data.Data;
             const voiceData = voiceRes.data.Data;
 
@@ -132,7 +131,7 @@ function TextToSpeech() {
                     FreindlyName: "",
                     Gender: "",
                     CountryName: "",
-                    VoicePersonalities: "",
+                    VoicePersonalities: voice.VoicePersonalities,
                 });
             });
             if (maxLengthVoice.data.Data != 0)
@@ -202,7 +201,7 @@ function TextToSpeech() {
             ) : (
                 ""
             )}
-            <div className="grid gap-12 mb-16 grid-cols-[1fr_1fr]">
+            <div className="grid gap-4 md:gap-12 mb-16 grid-cols-[1fr_1fr]">
                 <TextInputSection
                     text={text}
                     maxChars={maxChars}

@@ -30,16 +30,18 @@ export interface CreateTtsrequestRequest {
 }
 
 export interface BlogViewModel {
-    id: number;
-    slug: string;
-    title: string;
-    summary?: string | null;
-    content?: string | null;
-    thumbnail?: string | null;
-    date?: string | null;
-    readTime: string;
-    createdBy?: number | null;
-    avatar?: string | null;
-    createdByName?: string | null;
+    Id: number;
+    Slug: string;
+    Title: string;
+    Summary?: string | null;
+    Content?: string | null;
+    Thumbnail?: string | null;
+    Date?: string | null;
+    ReadTime: string;
+    CreatedBy?: number | null;
+    Avatar?: string | null;
+    CreatedByName?: string | null;
+    MetaDescription?: string | null;
+    MetaTitle?: string | null;
 }
 

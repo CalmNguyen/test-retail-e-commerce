@@ -8,6 +8,8 @@ import { PostList } from "./Post/PostList";
 import { Pagination } from "./Post/Pagination";
 import { PostModal } from "./Post/PostModal";
 import { BASE_URL } from "@/app/lib/api";
+import { secureAxiosRequest } from "@/app/utils/secureAxiosRequest";
+import { toast, ToastContainer } from "react-toastify";
 
 export default function PostManagement() {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -23,28 +25,33 @@ export default function PostManagement() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [uploadingImage, setUploadingImage] = useState(false);
   const hostUrl = BASE_URL;
-  const [formData, setFormData] = useState<PostFormData>({
-    slug: "",
-    title: "",
-    summary: "",
-    thumbnail: "",
-    readTime: "",
-    metaTitle: "",
-    metaDescription: "",
-    tags: "",
-    status: "draft",
-  });
+  
+  const getBaseFormData = (): PostFormData => {
+    return {
+      id: 0,
+      slug: "",
+      title: "",
+      summary: "",
+      content: "",
+      thumbnail: "",
+      readTime: "",
+      metaTitle: "",
+      metaDescription: "",
+      tags: "",
+      status: 1,
+    }
+  }
+  const [formData, setFormData] = useState<PostFormData>(getBaseFormData());
 
   const fetchPosts = async () => {
     setLoading(true);
     try {
-      const response = await fetch(
-        `${hostUrl}/api/blogs/getlist?page=${currentPage}&limit=${postsPerPage}&search=${searchTerm}&status=${statusFilter}`
+      const response = await secureAxiosRequest<any>(
+        `${hostUrl}/api/blogs/getlistManage?page=${currentPage}&limit=${postsPerPage}&search=${searchTerm}&status=${statusFilter}`
       );
-      const data: PostsResponse = await response.json();
-      setPosts(data.Data || []);
-      setTotalPages(data.totalPages || 1);
-      setTotalPosts(data.totalPosts || 1);
+      setPosts(response.data.Data || []);
+      setTotalPages(response.data.TotalPages || 1);
+      setTotalPosts(response.data.TotalPosts || 1);
     } catch (error) {
       console.error("Error fetching posts:", error);
     } finally {
@@ -54,17 +61,18 @@ export default function PostManagement() {
 
   const createPost = async () => {
     try {
-      const response = await fetch("/api/posts", {
+      const response = await secureAxiosRequest(`${hostUrl}/api/blogs/create`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        data: JSON.stringify(formData),
       });
-      if (response.ok) {
+      if (response.data.Id > 0) {
         setShowModal(false);
         resetForm();
         fetchPosts();
+        toast.success("Tạo bài viết thành công!");
       }
     } catch (error) {
       console.error("Error creating post:", error);
@@ -74,50 +82,63 @@ export default function PostManagement() {
   const updatePost = async () => {
     if (!selectedPost) return;
     try {
-      const response = await fetch(`/api/posts/${selectedPost.id}`, {
-        method: "PUT",
+      const response = await secureAxiosRequest(`${hostUrl}/api/blogs/update`, {
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
+        data: JSON.stringify(formData),
       });
-      if (response.ok) {
+      if (response.data.Id > 0) {
+        toast.success("Cập nhật bài viết thành công!");
         setShowModal(false);
         resetForm();
         fetchPosts();
+      }
+      else{
+        toast.error("Cập nhật bài viết thất bại: " + (response.data?.Message ?? "Lỗi hệ thống"));
       }
     } catch (error) {
       console.error("Error updating post:", error);
     }
   };
 
-  const deletePost = async (postId: string) => {
+  const deletePost = async (postId: number) => {
     if (!confirm("Bạn có chắc chắn muốn xóa bài viết này?")) return;
     try {
-      const response = await fetch(`/api/posts/${postId}`, {
-        method: "DELETE",
+      const response = await secureAxiosRequest(`${hostUrl}/api/Blogs/Delete`, {
+        method: "POST",
+        data: { Id: postId }
       });
-      if (response.ok) {
+      if (response.data.Id > 0) {
         fetchPosts();
+      }
+      else{
+        alert("Xóa bài viết thất bại: " + (response.data?.Message ?? "Lỗi hệ thống"));
       }
     } catch (error) {
       console.error("Error deleting post:", error);
     }
   };
 
-  const updatePostStatus = async (postId: string, newStatus: string) => {
+  const updatePostStatus = async (postId: number, isActived: boolean) => {
     try {
-      const response = await fetch(`/api/posts/${postId}/status`, {
-        method: "PATCH",
+      const response = await secureAxiosRequest(`${hostUrl}/api/blogs/ChangeStatus`, {
+        method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          status: newStatus,
-        }),
+        data: {
+          Id: postId,
+          IsActive: isActived,
+        },
       });
-      if (response.ok) {
+      if (response.data.Id > 0) {
+        toast.success("Cập nhật trạng thái thành công!");
         fetchPosts();
+      }
+      else{
+        toast.error("Cập nhật trạng thái thất bại: " + (response.data?.Message ?? "Lỗi hệ thống"));
       }
     } catch (error) {
       console.error("Error updating post status:", error);
@@ -129,13 +150,14 @@ export default function PostManagement() {
     try {
       const uploadFormData = new FormData();
       uploadFormData.append("image", file);
-      const response = await fetch("/api/upload", {
+      const response = await secureAxiosRequest(`${hostUrl}/api/UploadFile/Image`, {
         method: "POST",
-        body: uploadFormData,
+        data: uploadFormData,
       });
-      const data = await response.json();
-      if (response.ok && data.url) {
-        setFormData(prev => ({ ...prev, thumbnail: data.url }));
+      const data = response.data;
+      if (data.Data.ID > 0) {
+        toast.success("Tải ảnh lên thành công!");
+        setFormData(prev => ({ ...prev, thumbnail: data.Data.First().FileUrl }));
       }
     } catch (error) {
       console.error("Error uploading image:", error);
@@ -155,31 +177,23 @@ export default function PostManagement() {
     setModalType("edit");
     setSelectedPost(post);
     setFormData({
-      slug: post.slug,
-      title: post.title,
-      summary: post.summary,
-      thumbnail: post.thumbnail,
-      readTime: post.readTime,
-      metaTitle: post.metaTitle,
-      metaDescription: post.metaDescription,
-      tags: post.tags,
-      status: post.status,
+      id: post.Id,
+      slug: post.Slug,
+      title: post.Title,
+      summary: post.Summary,
+      content: post.Content,
+      thumbnail: post.Thumbnail,
+      readTime: post.ReadTime,
+      metaTitle: post.MetaTitle,
+      metaDescription: post.MetaDescription,
+      tags: post.Tags,
+      status: 1,
     });
     setShowModal(true);
   };
 
   const resetForm = () => {
-    setFormData({
-      slug: "",
-      title: "",
-      summary: "",
-      thumbnail: "",
-      readTime: "",
-      metaTitle: "",
-      metaDescription: "",
-      tags: "",
-      status: "draft",
-    });
+    setFormData(getBaseFormData());
   };
 
   const handlePageChange = (page: number) => {
@@ -223,6 +237,7 @@ export default function PostManagement() {
 
   return (
     <div className="min-h-screen bg-slate-50">
+      <ToastContainer position="top-right" autoClose={3000} />
       <PostHeader onAddPost={openCreateModal} />
 
       <main className="px-6 py-0 mx-auto my-0 max-w-[1200px]">

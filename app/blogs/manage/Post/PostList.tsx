@@ -7,8 +7,8 @@ interface PostListProps {
   posts: Post[];
   loading: boolean;
   onEdit: (post: Post) => void;
-  onDelete: (postId: string) => void;
-  onStatusChange: (postId: string, status: string) => void;
+  onDelete: (postId: number) => void;
+  onStatusChange: (postId: number, status: boolean) => void;
 }
 
 export function PostList({ posts, loading, onEdit, onDelete, onStatusChange }: PostListProps) {
@@ -41,7 +41,7 @@ export function PostList({ posts, loading, onEdit, onDelete, onStatusChange }: P
       </header>
       {posts.map((post) => (
         <PostRow
-          key={post.id}
+          key={post.Slug}
           post={post}
           onEdit={onEdit}
           onDelete={onDelete}

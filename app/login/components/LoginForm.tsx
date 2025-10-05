@@ -62,7 +62,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
                     name="username"
                     value={formData.username}
                     onChange={handleInputChange}
-                    className="mb-4"
+                    className="mb-4 text-stone-950"
                     required={true}
                 />
 
@@ -72,7 +72,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
                     name="password"
                     value={formData.password}
                     onChange={handleInputChange}
-                    className="mb-6"
+                    className="mb-6 text-stone-950"
                     required={true}
                 />
 
@@ -101,7 +101,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
                     className="p-2 w-full text-sm bg-transparent cursor-pointer border-[none] text-neutral-400"
                     onClick={onShowRegister}
                 >
-                    Don't have an account? Sign up
+                    Don't have an account? <span className="">Sign up</span>
                 </button>
             </form>
         </article>

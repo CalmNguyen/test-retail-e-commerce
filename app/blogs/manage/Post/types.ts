@@ -1,26 +1,30 @@
 export interface Post {
-  id: string;
-  slug: string;
-  title: string;
-  summary: string;
-  thumbnail: string;
-  readTime: string;
-  metaTitle: string;
-  metaDescription: string;
-  tags: string;
-  status: 'draft' | 'published' | 'archived';
+  Id: number;
+  Slug: string;
+  Title: string;
+  Summary: string;
+  Content: string;
+  Thumbnail: string;
+  ReadTime: string;
+  MetaTitle: string;
+  MetaDescription: string;
+  Tags: string;
+  Status: 'draft' | 'published' | 'archived';
+  IsActive: boolean;
 }
 
 export interface PostFormData {
+  id: number | 0;
   slug: string;
   title: string;
   summary: string;
+  content: string;
   thumbnail: string;
   readTime: string;
   metaTitle: string;
   metaDescription: string;
   tags: string;
-  status: 'draft' | 'published' | 'archived';
+  status: number | 1;
 }
 
 export interface PostsResponse {

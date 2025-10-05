@@ -7,6 +7,8 @@ import RegisterForm from "./RegisterForm";
 import axios from "axios";
 import { secureAxiosRequest } from "@/app/utils/secureAxiosRequest";
 import { BASE_URL } from "@/app/lib/api";
+import { authService } from "@/app/service/authService";
+import { toast, ToastContainer } from "react-toastify";
 
 export interface LoginFormData {
     username: string;
@@ -34,19 +36,13 @@ const AuthForm: React.FC = () => {
         try {
             setisLoading(true)
             // 1. Gọi API login
-            const response = await secureAxiosRequest(`${hostUrl}/api/auth/login`, {
-                method: "POST",
-                data: {
-                    Account: formData.username,
-                    Password: formData.password,
-                },
-            });
+            const response = await authService.login(formData);
 
             // 2. Nhận kết quả
             if (response.data.ID >= 1) {
                 // 3. Lưu token vào localStorage hoặc cookie
                 localStorage.setItem("token", response.data.SessionKey);
-
+                toast.success("Đăng nhập thành công!");
                 // 4. (Tuỳ) Redirect user vô trang chủ hoặc dashboard
                 window.location.href = "/";
             } else {
@@ -98,7 +94,7 @@ const AuthForm: React.FC = () => {
             setGoogleLoaded(true);
             // Initialize Google Sign-In ngay khi script load xong
             window.google.accounts.id.initialize({
-                client_id: "342233256028-4pttputj2khmmtla1t6eegj75ur6ltti.apps.googleusercontent.com",
+                client_id: "1007420853556-16ho9tip1vt512j0onhvg5dsvvr6f82p.apps.googleusercontent.com",
                 callback: async (response: { credential: any; }) => {
                     try {
                         const res = await axios.post(`${hostUrl}/auth/SignInGoogle`, {
@@ -139,6 +135,7 @@ const AuthForm: React.FC = () => {
 
     return (
         <section className="flex justify-center items-center min-h-screen bg-stone-300">
+            <ToastContainer position="top-right" autoClose={3000} />
             <LoginForm
                 onLogin={handleLogin}
                 onGoogleLogin={handleGoogleLogin}

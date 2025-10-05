@@ -21,7 +21,7 @@ const FormInput: React.FC<FormInputProps> = ({
 }) => {
     return (
         <div className={className}>
-            <label htmlFor={name} className="block mb-2 text-sm text-neutral-800">
+            <label htmlFor={name} className="block mb-2 text-sm text-neutral-800 font-medium">
                 {label}
             </label>
             <input
