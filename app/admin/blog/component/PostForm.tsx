@@ -1,13 +1,13 @@
 "use client";
 import * as React from "react";
-import { PostFormData } from "./types";
 import dynamic from "next/dynamic";
+import { Post } from "./types";
 
 interface PostFormProps {
-  formData: PostFormData;
+  formData: Post;
   modalType: "create" | "edit";
   uploadingImage: boolean;
-  onFormDataChange: (data: Partial<PostFormData>) => void;
+  onFormDataChange: (data: Partial<Post>) => void;
   onSubmit: () => void;
   onCancel: () => void;
   onImageUpload: (file: File) => void;
@@ -37,9 +37,9 @@ export function PostForm({
   };
 
   const handleTitleChange = (title: string) => {
-    const updates: Partial<PostFormData> = { title };
-    if (!formData.slug || modalType === "create") {
-      updates.slug = generateSlug(title);
+    const updates: Partial<Post> = { Title: title };
+    if (!formData.Slug || modalType === "create") {
+      updates.Slug = generateSlug(title);
     }
     onFormDataChange(updates);
   };
@@ -60,7 +60,7 @@ export function PostForm({
             className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid focus:outline-none focus:ring-2 focus:ring-blue-500"
             type="text"
             required
-            value={formData.title}
+            value={formData.Title}
             onInput={(event) => handleTitleChange((event.target as HTMLInputElement).value)}
           />
         </div>
@@ -73,8 +73,8 @@ export function PostForm({
             className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid focus:outline-none focus:ring-2 focus:ring-blue-500"
             type="text"
             required
-            value={formData.slug}
-            onInput={(event) => onFormDataChange({ slug: (event.target as HTMLInputElement).value })}
+            value={formData.Slug}
+            onInput={(event) => onFormDataChange({ Slug: (event.target as HTMLInputElement).value })}
           />
         </div>
 
@@ -84,9 +84,9 @@ export function PostForm({
           </label>
           <textarea
             className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid resize-y focus:outline-none focus:ring-2 focus:ring-blue-500"
-            value={formData.summary}
-            rows={3}
-            onInput={(event) => onFormDataChange({ summary: (event.target as HTMLTextAreaElement).value })}
+            value={formData.Summary}
+            rows={2}
+            onInput={(event) => onFormDataChange({ Summary: (event.target as HTMLTextAreaElement).value })}
           />
           {/* <SummaryEditor
             value={formData.summary}
@@ -99,9 +99,9 @@ export function PostForm({
           </label>
           <textarea
             className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid resize-y focus:outline-none focus:ring-2 focus:ring-blue-500"
-            value={formData.content}
-            rows={3}
-            onInput={(event) => onFormDataChange({ content: (event.target as HTMLTextAreaElement).value })}
+            value={formData.Content}
+            rows={7}
+            onInput={(event) => onFormDataChange({ Content: (event.target as HTMLTextAreaElement).value })}
           />
           {/* <SummaryEditor
             value={formData.summary}
@@ -131,12 +131,12 @@ export function PostForm({
               </div>
             )}
           </div>
-          {formData.thumbnail && (
+          {formData.Thumbnail && (
             <div className="flex gap-3 items-center mt-2">
               <img
                 alt="Preview"
                 className="object-cover w-20 h-20 rounded-md border border-solid border-slate-200"
-                src={formData.thumbnail}
+                src={formData.Thumbnail}
               />
               <button
                 type="button"
@@ -157,8 +157,8 @@ export function PostForm({
             className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid focus:outline-none focus:ring-2 focus:ring-blue-500"
             type="text"
             placeholder="VD: 5 phút"
-            value={formData.readTime}
-            onInput={(event) => onFormDataChange({ readTime: (event.target as HTMLInputElement).value })}
+            value={formData.ReadTime}
+            onInput={(event) => onFormDataChange({ ReadTime: (event.target as HTMLInputElement).value })}
           />
         </div>
 
@@ -169,8 +169,8 @@ export function PostForm({
           <input
             className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid focus:outline-none focus:ring-2 focus:ring-blue-500"
             type="text"
-            value={formData.metaTitle}
-            onInput={(event) => onFormDataChange({ metaTitle: (event.target as HTMLInputElement).value })}
+            value={formData.MetaTitle}
+            onInput={(event) => onFormDataChange({ MetaTitle: (event.target as HTMLInputElement).value })}
           />
         </div>
 
@@ -180,9 +180,9 @@ export function PostForm({
           </label>
           <textarea
             className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid resize-y focus:outline-none focus:ring-2 focus:ring-blue-500"
-            value={formData.metaDescription}
+            value={formData.MetaDescription}
             rows={2}
-            onInput={(event) => onFormDataChange({ metaDescription: (event.target as HTMLTextAreaElement).value })}
+            onInput={(event) => onFormDataChange({ MetaDescription: (event.target as HTMLTextAreaElement).value })}
           />
         </div>
 
@@ -194,8 +194,8 @@ export function PostForm({
             className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid focus:outline-none focus:ring-2 focus:ring-blue-500"
             type="text"
             placeholder="VD: công nghệ, lập trình, javascript"
-            value={formData.tags}
-            onInput={(event) => onFormDataChange({ tags: (event.target as HTMLInputElement).value })}
+            value={formData.Tags}
+            onInput={(event) => onFormDataChange({ Tags: (event.target as HTMLInputElement).value })}
           />
         </div>
 

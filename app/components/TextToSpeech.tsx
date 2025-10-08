@@ -5,10 +5,11 @@ import { CreateTtsrequestRequest, Language, Voice, VoiceMap } from "./types";
 import { TextInputSection } from "./TextInputSection";
 import { VoiceControlsSection } from "./VoiceControlsSection";
 import { FeatureSection } from "./FeatureSection";
-import { secureAxiosRequest } from "../utils/secureAxiosRequest";
+// import { secureAxiosRequest } from "../utils/secureAxiosRequest";
 import { LoadingSpinner, LoadingOverlay } from "../BaseComponents/LoadingSpinner";
 import * as signalR from '@microsoft/signalr';
 import { BASE_URL } from "../lib/api";
+import { secureAxiosRequestClient } from "../utils/secureAxiosRequest.client";
 
 function TextToSpeech() {
     const [text, setText] = useState<string>("");
@@ -107,9 +108,9 @@ function TextToSpeech() {
         try {
             setIsLoading(true)
             const [langRes, voiceRes, maxLengthVoice] = await Promise.all([
-                secureAxiosRequest(`${hostUrl}/api/common/getListLanguage`),
-                secureAxiosRequest(`${hostUrl}/api/common/getListVoice`),
-                secureAxiosRequest(`${hostUrl}/api/common/GetConfigMaxLength`),
+                secureAxiosRequestClient(`${hostUrl}/api/common/getListLanguage`),
+                secureAxiosRequestClient(`${hostUrl}/api/common/getListVoice`),
+                secureAxiosRequestClient(`${hostUrl}/api/common/GetConfigMaxLength`),
             ]);
             const langData = langRes.data.Data;
             const voiceData = voiceRes.data.Data;
@@ -180,7 +181,7 @@ function TextToSpeech() {
             ConnectionId: connectionId
         }
 
-        const response = await secureAxiosRequest(`${hostUrl}/api/tts/create`, {
+        const response = await secureAxiosRequestClient(`${hostUrl}/api/tts/create`, {
             method: 'POST',
             data,
             headers: {

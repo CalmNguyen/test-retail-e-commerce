@@ -17,6 +17,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Free Online Text to Speech Converter | TTSForFree",
   description: "Convert text to speech online for free. No signup needed. Supports many languages and natural voices.",
+  icons: {
+    icon: "/ico/logo.ico", // hoặc "/logo-yellow.png"
+  },
   openGraph: {
     title: "Free Text to Speech | TTSForFree",
     description: "Convert your text into voice for free online. Simple, fast, and multilingual.",

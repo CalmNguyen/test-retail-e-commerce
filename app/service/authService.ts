@@ -1,14 +1,14 @@
 import { Language, Voice } from "../components/types";
-import { secureAxiosRequest } from "../utils/secureAxiosRequest";
 import { BASE_URL } from "../lib/api";
 import { LoginFormData } from "../login/components/AuthForm";
+import { secureAxiosRequestClient } from "../utils/secureAxiosRequest.client";
 const hostUrl = BASE_URL
 export const authService = {
   /**
    * Login with username and password
    */
   login: async (formData: LoginFormData): Promise<any> => {
-    return await secureAxiosRequest(`${hostUrl}/api/auth/login`, {
+    return await secureAxiosRequestClient(`${hostUrl}/api/auth/login`, {
         method: "POST",
         data: {
           Account: formData.username,
@@ -22,7 +22,7 @@ export const authService = {
    */
   logout: async (): Promise<void> => {
     try {
-      await secureAxiosRequest(`${hostUrl}/api/auth/logout`, {
+      await secureAxiosRequestClient(`${hostUrl}/api/auth/logout`, {
         method: "POST",
       });
       localStorage.removeItem("token");
@@ -38,7 +38,7 @@ export const authService = {
     const token = localStorage.getItem("token");
     if (!token) throw new Error("No token found");
 
-    return await secureAxiosRequest(`${hostUrl}/api/auth/me`, {
+    return await secureAxiosRequestClient(`${hostUrl}/api/auth/me`, {
       method: "GET",
     });
   },

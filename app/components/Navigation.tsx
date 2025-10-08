@@ -18,9 +18,9 @@ export function Navigation() {
 
     return (
         <nav className="sticky top-0 px-0 py-5 border-b border-solid backdrop-blur-[20px] bg-neutral-10 bg-opacity-80 border-b-stone-100 border-b-opacity-10 z-[100]">
-            <div className="flex justify-between items-center px-6 py-0 mx-auto my-0 max-w-screen-lg">
+            <div  className="flex justify-between items-center px-6 py-0 mx-auto my-0 max-w-screen-lg cursor-pointer">
                 {/* Logo and Channel Name */}
-                <div className="flex items-center gap-3">
+                {/* <div className="flex items-center gap-3">
                     <div className="flex items-center justify-center w-10 h-10 bg-yellow-400 rounded-lg">
                         <svg
                             width="24"
@@ -49,6 +49,14 @@ export function Navigation() {
                         </svg>
                     </div>
                     <span className="text-lg font-[600] text-yellow-400">TTS For Free</span>
+                </div> */}
+                <div className="flex items-center gap-3">
+                    <img
+                        src="/images/logo.png" // 👈 thay bằng link thật
+                        alt="TTS For Free Logo"
+                        className="w-10 h-10 rounded-lg object-cover"
+                    />
+                    <span className="text-lg font-[600] text-yellow-400">TTS For Free</span>
                 </div>
 
                 {/* Desktop Navigation Links - hidden on mobile */}
@@ -76,6 +84,14 @@ export function Navigation() {
                             }`}
                     >
                         Blog
+                    </a>
+                    <a
+                        href="/flight"
+                        className={`text-base no-underline ${isActive('/flight') ? "font-[610] text-stone-950" :
+                            "font-[510] text-neutral-400"
+                            }`}
+                    >
+                        Lịch bay
                     </a>
                 </div>
 
@@ -145,7 +161,7 @@ export function Navigation() {
                         </svg>
                     )}
                 </button>
-            </div>
+            </div >
 
             {/* Mobile Menu - slides down when open */}
             {mobileMenuOpen && (
@@ -168,6 +184,12 @@ export function Navigation() {
                             className="text-base no-underline font-[510] text-neutral-400 py-2"
                         >
                             Blog
+                        </a>
+                        <a
+                            href="/flight"
+                            className="text-base no-underline font-[510] text-neutral-400 py-2"
+                        >
+                            Lịch bay
                         </a>
                         <button className="mt-2 w-full px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors"
                             onClick={handleLoginClick}

@@ -5,10 +5,11 @@ import { useState, useEffect } from "react";
 import LoginForm from "./LoginForm";
 import RegisterForm from "./RegisterForm";
 import axios from "axios";
-import { secureAxiosRequest } from "@/app/utils/secureAxiosRequest";
 import { BASE_URL } from "@/app/lib/api";
 import { authService } from "@/app/service/authService";
 import { toast, ToastContainer } from "react-toastify";
+import Cookies from "js-cookie";
+import { secureAxiosRequestClient } from "@/app/utils/secureAxiosRequest.client";
 
 export interface LoginFormData {
     username: string;
@@ -34,33 +35,39 @@ const AuthForm: React.FC = () => {
 
     const handleLogin = async (formData: LoginFormData) => {
         try {
-            setisLoading(true)
-            // 1. Gọi API login
+            setisLoading(true);
+
             const response = await authService.login(formData);
 
-            // 2. Nhận kết quả
             if (response.data.ID >= 1) {
-                // 3. Lưu token vào localStorage hoặc cookie
-                localStorage.setItem("token", response.data.SessionKey);
-                toast.success("Đăng nhập thành công!");
-                // 4. (Tuỳ) Redirect user vô trang chủ hoặc dashboard
-                window.location.href = "/";
+            const token = response.data.SessionKey;
+            
+            localStorage.setItem("token", response.data.SessionKey);
+            // 3️⃣ Lưu token vào cookie
+            Cookies.set("token", token, {
+                expires: 1,
+                secure: true,
+                sameSite: "strict",
+            });
+
+            toast.success("Đăng nhập thành công!");
+
+            window.location.href = "/";
             } else {
-                console.error("Login thất bại, không có token.");
+            toast.error("Đăng nhập thất bại, không có token.");
             }
         } catch (error: any) {
             console.error("Login error:", error?.response?.data?.message || error.message);
-            alert("Đăng nhập thất bại: " + (error?.response?.data?.message || "Lỗi hệ thống"));
+            toast.error("Đăng nhập thất bại!");
+        } finally {
+            setisLoading(false);
         }
-        finally {
-            setisLoading(false)
-        }
-    };
+        };
 
     const handleRegister = async (formData: RegisterFormData) => {
         try {
             // 1. Gọi API login
-            const response = await secureAxiosRequest(`${hostUrl}/api/auth/register`, {
+            const response = await secureAxiosRequestClient(`${hostUrl}/api/auth/register`, {
                 method: "POST",
                 data: {
                     Email: formData.email,

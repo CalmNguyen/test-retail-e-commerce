@@ -1,37 +1,33 @@
 "use client";
 import * as React from "react";
-import { PostFormData } from "./types";
-import { PostForm } from "./PostForm";
+import { GroupRole } from "./types";
+import { GroupRoleForm } from "./GroupRoleForm";
 
-interface PostModalProps {
+interface GroupRoleModalProps {
   isOpen: boolean;
   modalType: "create" | "edit";
-  formData: PostFormData;
-  uploadingImage: boolean;
+  formData: GroupRole;
   onClose: () => void;
-  onFormDataChange: (data: Partial<PostFormData>) => void;
+  onFormDataChange: (data: Partial<GroupRole>) => void;
   onSubmit: () => void;
-  onImageUpload: (file: File) => void;
-  onImageRemove: () => void;
 }
 
-export function PostModal({
+export function GroupRoleModal({
   isOpen,
   modalType,
   formData,
-  uploadingImage,
   onClose,
   onFormDataChange,
   onSubmit,
-  onImageUpload,
-  onImageRemove
-}: PostModalProps) {
+}: GroupRoleModalProps) {
   if (!isOpen) {
     return null;
   }
 
   return (
-    <div className="flex fixed inset-0 justify-center items-center p-4 bg-black bg-opacity-50 z-[1000]">
+    <div className="flex fixed inset-0 justify-center items-center p-4 bg-black bg-opacity-50 z-[1000] transition-opacity duration-300"
+      style={{ backgroundColor: "rgba(0,0,0,0.8)" }}
+    >
       <div className="overflow-auto w-full bg-white rounded-xl shadow-xl max-h-[90vh] max-w-[600px]">
         <header className="flex justify-between items-center px-6 py-5 border-b border-solid border-b-slate-200">
           <h2 className="m-0 text-lg font-semibold text-gray-900">
@@ -45,15 +41,12 @@ export function PostModal({
           </button>
         </header>
         <div className="p-6">
-          <PostForm
+          <GroupRoleForm
             formData={formData}
             modalType={modalType}
-            uploadingImage={uploadingImage}
             onFormDataChange={onFormDataChange}
             onSubmit={onSubmit}
             onCancel={onClose}
-            onImageUpload={onImageUpload}
-            onImageRemove={onImageRemove}
           />
         </div>
       </div>

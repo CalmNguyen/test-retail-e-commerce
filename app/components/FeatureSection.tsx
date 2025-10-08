@@ -18,10 +18,10 @@ export function FeatureSection() {
     return (
         <>
             <section className="mb-24 text-center">
-                <h2 className="mb-6 text-4xl font-[510]">
+                <h2 className="mb-6 text-4xl font-[510] text-stone-950">
                     Professional Text to Speech
                 </h2>
-                <p className="mx-auto my-0 text-lg max-w-[600px] text-neutral-400 text-stone-950">
+                <p className="mx-auto my-0 text-lg max-w-[600px] text-stone-950">
                     Access over 70+ natural-sounding voices in multiple languages.
                     Perfect for creating voiceovers, educational content, and
                     accessibility solutions.

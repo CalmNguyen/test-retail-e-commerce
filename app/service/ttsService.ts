@@ -1,7 +1,7 @@
 // services/ttsService.ts
 import { Language, Voice } from "../components/types";
-import { secureAxiosRequest } from "../utils/secureAxiosRequest";
 import { BASE_URL } from "../lib/api";
+import { secureAxiosRequestClient } from "../utils/secureAxiosRequest.client";
 
 const hostUrl = BASE_URL;
 
@@ -15,9 +15,9 @@ export const ttsService = {
   getInitialData: async (): Promise<TTSInitialData> => {
     try {
       const [langRes, voiceRes, maxLengthRes] = await Promise.all([
-        secureAxiosRequest(`${hostUrl}/api/common/getListLanguage`),
-        secureAxiosRequest(`${hostUrl}/api/common/getListVoice`),
-        secureAxiosRequest(`${hostUrl}/api/common/GetConfigMaxLength`),
+        secureAxiosRequestClient(`${hostUrl}/api/common/getListLanguage`),
+        secureAxiosRequestClient(`${hostUrl}/api/common/getListVoice`),
+        secureAxiosRequestClient(`${hostUrl}/api/common/GetConfigMaxLength`),
       ]);
 
       const languages: Language[] = langRes.data.Data.map((item: any) => ({
@@ -54,7 +54,7 @@ export const ttsService = {
   // Có thể thêm các API khác liên quan TTS
   generateSpeech: async (text: string, voiceId: string) => {
     try {
-      const res = await secureAxiosRequest(`${hostUrl}/api/tts/generate`, {
+      const res = await secureAxiosRequestClient(`${hostUrl}/api/tts/generate`, {
         method: "POST",
         data: { text, voiceId },
       });

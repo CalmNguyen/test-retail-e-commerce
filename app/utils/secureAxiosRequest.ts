@@ -1,7 +1,7 @@
 import axios, { AxiosRequestConfig, AxiosResponse } from "axios";
 import https from "https";
 
-function getHmacHeaders(secretKey: string) {
+export function getHmacHeaders(secretKey: string) {
     const timestamp = Math.floor(Date.now() / 1000); // unix timestamp
     const raw = `${timestamp}:${secretKey}`;
     const encoder = new TextEncoder();
@@ -50,45 +50,51 @@ function getHmacHeaders(secretKey: string) {
 //         throw error;
 //     }
 // }
-export async function secureAxiosRequest<T = any>(
-  url: string,
-  config: AxiosRequestConfig = {}
-): Promise<AxiosResponse<T>> {
-  const hmacHeaders = await getHmacHeaders("keycuattsforfree");
-  const token = localStorage.getItem("token") || "";
-  const headers = {
-    ...config.headers,
-    "x-signature": hmacHeaders["x-signature"],
-    "x-timestamp": hmacHeaders["x-timestamp"],
-    "Authorization": `Bearer ${token}`,
-  };
+// export async function secureAxiosRequest<T = any>(
+//   url: string,
+//   config: AxiosRequestConfig = {}
+// ): Promise<AxiosResponse<T>> {
+//   const hmacHeaders = await getHmacHeaders("keycuattsforfree");
+//   const token = localStorage.getItem("token") || "";
+//   const headers = {
+//     ...config.headers,
+//     "x-signature": hmacHeaders["x-signature"],
+//     "x-timestamp": hmacHeaders["x-timestamp"],
+//     "Authorization": `Bearer ${token}`,
+//   };
 
-  const agent = new https.Agent({ rejectUnauthorized: false });
+//   const agent = new https.Agent({ rejectUnauthorized: false });
 
-  try {
-    const response = await axios({
-      ...config,
-      url,
-      httpsAgent: agent,
-      headers,
-    });
+//   try {
+//     const response = await axios({
+//       ...config,
+//       url,
+//       httpsAgent: agent,
+//       headers,
+//     });
 
-    return response;
-  } catch (error: any) {
-    const status = error.response?.status;
+//     return response;
+//   } catch (error: any) {
+//     const status = error.response?.status;
 
-    if (status === 401) {
-      console.warn("Unauthorized — redirecting to login...");
-      localStorage.removeItem("token"); // clear invalid token
+//     if (status === 401) {
+//       console.warn("Unauthorized — redirecting to login...");
+//       localStorage.removeItem("token"); // clear invalid token
 
-      // 👇 For browser redirect
-      if (typeof window !== "undefined") {
-        window.location.href = "/login";
-      }
-    } else {
-      console.error("Request failed:", error);
-    }
+//       // 👇 For browser redirect
+//       if (typeof window !== "undefined") {
+//         window.location.href = "/login";
+//       }
+//     } else {
+//       console.error("Request failed:", error);
+//     }
 
-    throw error;
-  }
-}
+//     throw error;
+//   }
+// }
+
+// secureAxiosRequest.ts
+// export const secureAxiosRequest =
+//   typeof window === "undefined"
+//     ? (await import("./secureAxiosRequest.server")).secureAxiosRequestServer
+//     : (await import("./secureAxiosRequest.client")).secureAxiosRequest;

@@ -17,7 +17,7 @@ export function PostFilters({
   onSearch
 }: PostFiltersProps) {
   return (
-    <section className="p-4 mb-4 bg-white rounded-lg border border-solid border-slate-200">
+    <section className="p-4 mb-4 bg-white rounded-lg border border-solid border-slate-200 text-gray-700 shadow-sm">
       <div className="grid gap-3 items-center grid-cols-[1fr_auto_auto] max-sm:gap-2 max-sm:grid-cols-[1fr]">
         <input
           className="px-3 py-2 text-sm rounded-md border border-gray-300 border-solid focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -36,10 +36,9 @@ export function PostFilters({
           value={statusFilter}
           onChange={(event) => onStatusChange(event.target.value)}
         >
-          <option value="all">Tất cả trạng thái</option>
-          <option value="draft">Nháp</option>
-          <option value="published">Đã xuất bản</option>
-          <option value="archived">Lưu trữ</option>
+          <option value="-1">Tất cả trạng thái</option>
+          <option value="1">Hoạt động</option>
+          <option value="0">Không hoạt động</option>
         </select>
         <button
           className="px-4 py-2 text-sm text-white bg-gray-500 rounded-md transition-all cursor-pointer border-[none] duration-[0.2s] hover:bg-gray-600"
