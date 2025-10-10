@@ -1,5 +1,3 @@
-import { StringifyOptions } from "querystring";
-
 export interface Language {
     id: string;
     name: string;
@@ -29,19 +27,8 @@ export interface CreateTtsrequestRequest {
     ConnectionId: string;
 }
 
-export interface BlogViewModel {
-    Id: number;
-    Slug: string;
-    Title: string;
-    Summary?: string | null;
-    Content?: string | null;
-    Thumbnail?: string | null;
-    Date?: string | null;
-    ReadTime: string;
-    CreatedBy?: number | null;
-    Avatar?: string | null;
-    CreatedByName?: string | null;
-    MetaDescription?: string | null;
-    MetaTitle?: string | null;
+export interface TTSInitialData {
+  languages: Language[];
+  voices: Voice[];
+  maxChars: number;
 }
-

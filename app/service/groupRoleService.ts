@@ -1,5 +1,5 @@
-import { GroupRole } from "../admin/group-role/component/types";
 import { BASE_URL } from "../lib/api";
+import { GroupRole } from "../model/groupRole.mode";
 import { secureAxiosRequestClient } from "../utils/secureAxiosRequest.client";
 const hostUrl = BASE_URL
 export const groupRoleService = {

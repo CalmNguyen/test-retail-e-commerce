@@ -1,6 +1,6 @@
 "use client";
+import { GroupRole } from "@/app/model/groupRole.mode";
 import * as React from "react";
-import { GroupRole } from "./types";
 
 interface GroupRoleFormProps {
   formData: GroupRole;

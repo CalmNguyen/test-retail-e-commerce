@@ -1,15 +1,9 @@
 // services/ttsService.ts
-import { Language, Voice } from "../components/types";
 import { BASE_URL } from "../lib/api";
+import { Language, TTSInitialData, Voice } from "../model/tts.model";
 import { secureAxiosRequestClient } from "../utils/secureAxiosRequest.client";
 
 const hostUrl = BASE_URL;
-
-export interface TTSInitialData {
-  languages: Language[];
-  voices: Voice[];
-  maxChars: number;
-}
 
 export const ttsService = {
   getInitialData: async (): Promise<TTSInitialData> => {

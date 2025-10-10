@@ -1,5 +1,5 @@
-import { Post } from "../admin/blog/component/types";
 import { BASE_URL } from "../lib/api";
+import { Post } from "../model/blog.model";
 import { secureAxiosRequestClient } from "../utils/secureAxiosRequest.client";
 const hostUrl = BASE_URL
 export const blogService = {

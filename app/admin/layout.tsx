@@ -62,6 +62,9 @@
 
 import { ReactNode, useState } from "react";
 import Link from "next/link";
+import { ToastContainer } from "react-toastify";
+// import { useSelector } from "react-redux";
+import { RootState } from "@/store";
 
 interface AdminLayoutProps {
   children: ReactNode;
@@ -69,9 +72,12 @@ interface AdminLayoutProps {
 
 export default function AdminLayout({ children }: AdminLayoutProps) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
-
+    
+//   const user = useSelector((state: RootState) => state.user);
+//   console.log("User in AdminLayout:", user); // Debugging line
   return (
     <div className="flex min-h-screen bg-gray-100">
+        <ToastContainer position="top-right" autoClose={3000} />
       {/* Sidebar */}
       <aside className={`bg-white shadow h-screen transition-all duration-300 ${sidebarOpen ? "w-64" : "w-16"}`}>
         <div className="p-4 font-bold text-lg text-black">CMS</div>
@@ -80,6 +86,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
           <Link href="/admin/users" className="px-4 py-2 hover:bg-gray-100 rounded">Quản lý tài khoản</Link>
           <Link href="/admin/group-role" className="px-4 py-2 hover:bg-gray-100 rounded">Quản lý nhóm quyền</Link>
           <Link href="/admin/selling-account" className="px-4 py-2 hover:bg-gray-100 rounded">Quản lý tài khoản bán</Link>
+          <Link href="/admin/permission" className="px-4 py-2 hover:bg-gray-100 rounded">Quản lý quyền</Link>
         </nav>
       </aside>
 

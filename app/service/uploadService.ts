@@ -1,4 +1,3 @@
-import { Post } from "../admin/blog/component/types";
 import { BASE_URL } from "../lib/api";
 import { secureAxiosRequestClient } from "../utils/secureAxiosRequest.client";
 const hostUrl = BASE_URL

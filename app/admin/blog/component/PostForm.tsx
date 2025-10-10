@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
 import dynamic from "next/dynamic";
-import { Post } from "./types";
+import { Post } from "@/app/model/blog.model";
 
 interface PostFormProps {
   formData: Post;

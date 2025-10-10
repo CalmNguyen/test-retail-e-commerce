@@ -2,8 +2,8 @@ import React, { Suspense } from "react";
 import BlogDetailPageClient from "./BlogDetailPageClient";
 import { secureAxiosRequestServer } from "@/app/utils/secureAxiosRequest.server";
 import { BASE_URL } from "@/app/lib/api";
-import { BlogViewModel } from "@/app/components/types";
 import BlogClient from "./BlogClient";
+import { BlogViewModel } from "@/app/model/blog.model";
 
 // export default function BlogDetailPage() {
 //     return (

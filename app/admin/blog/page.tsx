@@ -1,7 +1,6 @@
 "use client";
 import * as React from "react";
 import { useState, useEffect } from "react";
-import { Post, PostsResponse } from "./component/types";
 import { PostHeader } from "./component/PostHeader";
 import { PostFilters } from "./component/PostFilters";
 import { PostList } from "./component/PostList";
@@ -11,6 +10,7 @@ import { BASE_URL } from "@/app/lib/api";
 import { toast, ToastContainer } from "react-toastify";
 import { blogService } from "@/app/service/blogService";
 import { uploadService } from "@/app/service/uploadService";
+import { Post } from "@/app/model/blog.model";
 
 export default function PostManagement() {
   const [posts, setPosts] = useState<Post[]>([]);

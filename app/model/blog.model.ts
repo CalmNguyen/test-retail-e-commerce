@@ -1,0 +1,36 @@
+export interface BlogViewModel {
+    Id: number;
+    Slug: string;
+    Title: string;
+    Summary?: string | null;
+    Content?: string | null;
+    Thumbnail?: string | null;
+    Date?: string | null;
+    ReadTime: string;
+    CreatedBy?: number | null;
+    Avatar?: string | null;
+    CreatedByName?: string | null;
+    MetaDescription?: string | null;
+    MetaTitle?: string | null;
+}
+
+export interface Post {
+  Id: number;
+  Slug: string;
+  Title: string;
+  Summary: string;
+  Content: string;
+  Thumbnail: string;
+  ReadTime: string;
+  MetaTitle: string;
+  MetaDescription: string;
+  Tags: string;
+  Status: boolean | true;
+  IsActive: boolean | true;
+}
+
+export interface PostsResponse {
+  Data: Post[];
+  totalPages: number;
+  totalPosts: number;
+}

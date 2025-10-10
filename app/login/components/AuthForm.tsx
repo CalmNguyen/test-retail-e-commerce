@@ -10,21 +10,15 @@ import { authService } from "@/app/service/authService";
 import { toast, ToastContainer } from "react-toastify";
 import Cookies from "js-cookie";
 import { secureAxiosRequestClient } from "@/app/utils/secureAxiosRequest.client";
-
-export interface LoginFormData {
-    username: string;
-    password: string;
-}
-
-export interface RegisterFormData {
-    email: string;
-    phone: string;
-    firstName: string;
-    lastName: string;
-    password: string;
-}
+import { useRouter } from 'next/navigation';
+import { LoginFormData, RegisterFormData } from "@/app/model/auth.model";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "@/store";
+import { setUser } from "@/store/userSlice";
 
 const AuthForm: React.FC = () => {
+    const dispatch = useDispatch<AppDispatch>();
+    const router = useRouter();
     const hostUrl = BASE_URL
     const [showRegisterModal, setShowRegisterModal] = useState(false);
     const [isLoading, setisLoading] = useState(false);
@@ -49,10 +43,12 @@ const AuthForm: React.FC = () => {
                 secure: true,
                 sameSite: "strict",
             });
+            dispatch(setUser(response.data));
 
             toast.success("Đăng nhập thành công!");
 
-            window.location.href = "/";
+            if (window.history.length > 1) router.back();
+            else router.push("/");
             } else {
             toast.error("Đăng nhập thất bại, không có token.");
             }

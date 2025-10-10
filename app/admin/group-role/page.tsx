@@ -1,7 +1,6 @@
 "use client";
 import * as React from "react";
 import { useState, useEffect } from "react";
-import { GroupRole } from "./component/types";
 // import { PostHeader } from "./component/PostHeader";
 // import { PostFilters } from "./component/PostFilters";
 import { Pagination } from "../../BaseComponents/Pagination";
@@ -11,6 +10,7 @@ import { groupRoleService } from "@/app/service/groupRoleService";
 import { GroupRoleHeader } from "./component/GroupRoleHeader";
 import { GroupRoleList } from "./component/GroupRoleList";
 import { GroupRoleModal } from "./component/GroupRoleModal";
+import { GroupRole } from "@/app/model/groupRole.mode";
 
 export default function PostManagement() {
   const [posts, setPosts] = useState<GroupRole[]>([]);
@@ -146,7 +146,6 @@ export default function PostManagement() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <ToastContainer position="top-right" autoClose={3000} />
       {/* <PostHeader onAddPost={openCreateModal} /> */}
 
       <main className="px-6 py-0 mx-auto my-0 max-w-[1200px]">

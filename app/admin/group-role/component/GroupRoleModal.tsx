@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { GroupRole } from "./types";
 import { GroupRoleForm } from "./GroupRoleForm";
+import { GroupRole } from "@/app/model/groupRole.mode";
 
 interface GroupRoleModalProps {
   isOpen: boolean;

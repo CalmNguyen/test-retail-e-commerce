@@ -1,5 +1,5 @@
+import { BlogViewModel } from "@/app/model/blog.model";
 import Link from "next/link";
-import { BlogViewModel } from "@/app/components/types";
 
 export default function BlogCard({ blog }: { blog: BlogViewModel }) {
     return (

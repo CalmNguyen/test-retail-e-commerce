@@ -2,8 +2,13 @@
 
 import React, { useState } from "react";
 import { useRouter, usePathname } from 'next/navigation';
+import { RootState } from "@/store";
+// import { useSelector } from "react-redux";
 
 export function Navigation() {
+    
+    // const user = useSelector((state: RootState) => state.user);
+    
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const router = useRouter();
     const pathname = usePathname();
@@ -96,9 +101,16 @@ export function Navigation() {
                 </div>
 
                 {/* Desktop Login Button - hidden on mobile */}
+                {/* {
+                    !user && (
+                        <button onClick={handleLoginClick} className="hidden md:block px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors">
+                            Login
+                        </button>
+                    )
+                } */}
                 <button onClick={handleLoginClick} className="hidden md:block px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors">
-                    Login
-                </button>
+                            Login
+                        </button>
 
                 {/* Mobile Menu Button - visible only on mobile */}
                 <button
@@ -191,11 +203,20 @@ export function Navigation() {
                         >
                             Lịch bay
                         </a>
-                        <button className="mt-2 w-full px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors"
+                        {
+                    // !user && (
+                    //     <button className="mt-2 w-full px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors"
+                    //         onClick={handleLoginClick}
+                    //     >
+                    //         Login
+                    //     </button>
+                    // )
+                    <button className="mt-2 w-full px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors"
                             onClick={handleLoginClick}
                         >
                             Login
                         </button>
+                }
                     </div>
                 </div>
             )}

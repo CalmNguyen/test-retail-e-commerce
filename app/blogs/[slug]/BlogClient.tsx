@@ -1,6 +1,7 @@
 "use client";
 
-import { BlogViewModel } from "@/app/components/types";
+import { BlogViewModel } from "@/app/model/blog.model";
+
 
 export default function BlogClient({ blog }: { blog: BlogViewModel }) {
     return (

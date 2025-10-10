@@ -1,11 +1,11 @@
 "use client";
 import React, { useState } from 'react';
-import { FlightHeader } from './FlightHeader';
-import { FlightSearchControls } from './FlightSearchControls';
-import { FlightTabs } from './FlightTabs';
-import { FlightTable } from './FlightTable';
-import { FlightModal } from './FlightModal';
-import { Flight, FlightDetails } from './types';
+import { FlightHeader } from './component/FlightHeader';
+import { FlightSearchControls } from './component/FlightSearchControls';
+import { FlightTabs } from './component/FlightTabs';
+import { FlightTable } from './component/FlightTable';
+import { FlightModal } from './component/FlightModal';
+import { Flight, FlightDetails } from '../model/flight.model';
 
 export const FlightTracker: React.FC = () => {
   const [selectedAirport, setSelectedAirport] = useState("Nội Bài");

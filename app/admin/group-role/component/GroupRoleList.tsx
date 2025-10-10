@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import {GroupRole} from "./types";
 import { GroupRoleRow } from "./GroupRoleRow";
+import { GroupRole } from "@/app/model/groupRole.mode";
 
 export interface GroupRoleProps {
   posts: GroupRole[];

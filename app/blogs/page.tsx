@@ -112,9 +112,9 @@
 
 import BlogCard from "./components/BlogCard";
 import BlogSearch from "./components/BlogSearch";
-import { BlogViewModel } from "../components/types";
 import { BASE_URL } from "../lib/api";
 import { secureAxiosRequestServer } from "../utils/secureAxiosRequest.server";
+import { BlogViewModel } from "../model/blog.model";
 
 export default async function BlogListPage() {
   const hostUrl = BASE_URL;

@@ -1,6 +1,5 @@
-import { Language, Voice } from "../components/types";
 import { BASE_URL } from "../lib/api";
-import { LoginFormData } from "../login/components/AuthForm";
+import { LoginFormData } from "../model/auth.model";
 import { secureAxiosRequestClient } from "../utils/secureAxiosRequest.client";
 const hostUrl = BASE_URL
 export const authService = {
@@ -34,12 +33,12 @@ export const authService = {
   /**
    * Get currently logged in user info
    */
-  getUserInfo: async () => {
+  getSession: async () => {
     const token = localStorage.getItem("token");
     if (!token) throw new Error("No token found");
 
-    return await secureAxiosRequestClient(`${hostUrl}/api/auth/me`, {
-      method: "GET",
+    return await secureAxiosRequestClient(`${hostUrl}/api/auth/GetSession`, {
+      method: "POST",
     });
   },
 };

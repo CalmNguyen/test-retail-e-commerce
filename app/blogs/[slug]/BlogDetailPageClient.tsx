@@ -34,9 +34,9 @@
 //     return <BlogClient blog={blog} />;
 // }
 import { BASE_URL } from "@/app/lib/api";
-import { BlogViewModel } from "@/app/components/types";
 import { secureAxiosRequestServer } from "@/app/utils/secureAxiosRequest.server";
 import BlogClient from "./BlogClient";
+import { BlogViewModel } from "@/app/model/blog.model";
 
 // ✅ Server Component (no "use client" here)
 export default async function BlogDetailPage({ searchParams }: { searchParams: { slug?: string } }) {

@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import { Post } from "./types";
 import { PostForm } from "./PostForm";
+import { Post } from "@/app/model/blog.model";
 
 interface PostModalProps {
   isOpen: boolean;

@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useState } from "react";
 import FormInput from "./FormInput";
-import { RegisterFormData } from "./AuthForm";
+import { RegisterFormData } from "@/app/model/auth.model";
 
 interface RegisterFormProps {
     onRegister: (formData: RegisterFormData) => Promise<void>;

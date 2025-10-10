@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import { Flight } from './types';
+import { Flight } from '../../model/flight.model';
 
 interface FlightTableProps {
   flights: Flight[];

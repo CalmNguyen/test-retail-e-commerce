@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { CreateTtsrequestRequest, Language, Voice, VoiceMap } from "./types";
 import { TextInputSection } from "./TextInputSection";
 import { VoiceControlsSection } from "./VoiceControlsSection";
 import { FeatureSection } from "./FeatureSection";
@@ -10,6 +9,7 @@ import { LoadingSpinner, LoadingOverlay } from "../BaseComponents/LoadingSpinner
 import * as signalR from '@microsoft/signalr';
 import { BASE_URL } from "../lib/api";
 import { secureAxiosRequestClient } from "../utils/secureAxiosRequest.client";
+import { Language, Voice } from "../model/tts.model";
 
 function TextToSpeech() {
     const [text, setText] = useState<string>("");

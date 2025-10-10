@@ -1,6 +1,6 @@
 "use client";
 import React from 'react';
-import { FlightDetails } from './types';
+import { FlightDetails } from '../../model/flight.model';
 
 interface FlightModalProps {
   isOpen: boolean;

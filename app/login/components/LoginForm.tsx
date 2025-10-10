@@ -3,8 +3,8 @@
 import * as React from "react";
 import { useState } from "react";
 import FormInput from "./FormInput";
-import { LoginFormData } from "./AuthForm";
 import { LoadingSpinner } from "@/app/BaseComponents/LoadingSpinner";
+import { LoginFormData } from "@/app/model/auth.model";
 
 interface LoginFormProps {
     onLogin: (formData: LoginFormData) => Promise<void>;
