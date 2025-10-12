@@ -17,13 +17,14 @@ export function Navigation() {
         router.push('/login');
     };
     const isActive = (href: string) => {
+        console.log('Current pathname:', pathname, 'Checking href:', href);
         if (href === "/") return pathname === "/";
         return pathname?.startsWith(href);
     };
 
     return (
         <nav className="sticky top-0 px-0 py-5 border-b border-solid backdrop-blur-[20px] bg-neutral-10 bg-opacity-80 border-b-stone-100 border-b-opacity-10 z-[100]">
-            <div  className="flex justify-between items-center px-6 py-0 mx-auto my-0 max-w-screen-lg cursor-pointer">
+            <div  className="w-full flex justify-between items-center px-6 py-0 mx-auto my-0 max-w-screen-lg cursor-pointer">
                 <div className="flex items-center gap-3">
                     <img
                         src="/images/logo.png" // 👈 thay bằng link thật

@@ -192,7 +192,7 @@ function TextToSpeech() {
     }
 
     return (
-        <main className="px-6 py-0 mx-auto my-12 max-w-screen-lg mt-20">
+        <main className="px-6 py-0 mx-auto my-12 max-w-6xl mt-20">
 
             {isLoading ? (
                 <div className="flex justify-center items-center mt-4">

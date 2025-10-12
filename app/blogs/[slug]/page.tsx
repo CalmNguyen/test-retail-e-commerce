@@ -55,7 +55,9 @@ export default async function BlogDetailPage({ params }: any) {
             return <div>Blog not found</div>;
         }
 
-        return <BlogClient blog={blog} />; // BlogClient là client component, vẫn dùng bình thường
+        return (
+            <BlogClient blog={blog} />
+        ); // BlogClient là client component, vẫn dùng bình thường
     } catch (error) {
         console.error("SSR Fetch error:", error);
         return <div>Failed to load blog</div>;
