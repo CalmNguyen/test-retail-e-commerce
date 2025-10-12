@@ -17,7 +17,7 @@ import { AppDispatch } from "@/store";
 import { setUser } from "@/store/userSlice";
 
 const AuthForm: React.FC = () => {
-    const dispatch = useDispatch<AppDispatch>();
+    // const dispatch = useDispatch<AppDispatch>();
     const router = useRouter();
     const hostUrl = BASE_URL
     const [showRegisterModal, setShowRegisterModal] = useState(false);
@@ -43,7 +43,7 @@ const AuthForm: React.FC = () => {
                 secure: true,
                 sameSite: "strict",
             });
-            dispatch(setUser(response.data));
+            // dispatch(setUser(response.data));
 
             toast.success("Đăng nhập thành công!");
 
@@ -138,7 +138,6 @@ const AuthForm: React.FC = () => {
 
     return (
         <section className="flex justify-center items-center min-h-screen bg-stone-300">
-            <ToastContainer position="top-right" autoClose={3000} />
             <LoginForm
                 onLogin={handleLogin}
                 onGoogleLogin={handleGoogleLogin}

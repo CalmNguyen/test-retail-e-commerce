@@ -9,7 +9,7 @@ import { commonService } from "@/app/service/commonService";
 import { PermissionResponse } from "@/app/model/permission.model";
 import { toast } from "react-toastify";
 
-export function PermissionsManager() {
+export default function PermissionsManager() {
   const [selectedGroupRole, setSelectedGroupRole] = useState<BaseItemDropdownListResponse>();
 
   const [roles, setRoles] = useState<BaseItemDropdownListResponse[]>();
@@ -80,4 +80,3 @@ export function PermissionsManager() {
   );
 }
 
-export default PermissionsManager;

@@ -1,6 +1,6 @@
 "use client";
+import { Post } from "@/app/model/blog.model";
 import * as React from "react";
-import { Post } from "./types";
 
 interface PostRowProps {
   post: Post;

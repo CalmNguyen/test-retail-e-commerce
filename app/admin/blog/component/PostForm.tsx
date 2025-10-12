@@ -1,7 +1,7 @@
 "use client";
 import * as React from "react";
-import dynamic from "next/dynamic";
 import { Post } from "@/app/model/blog.model";
+import Editor from "./TiptapSummaryEditor";
 
 interface PostFormProps {
   formData: Post;
@@ -13,10 +13,6 @@ interface PostFormProps {
   onImageUpload: (file: File) => void;
   onImageRemove: () => void;
 }
-// const SummaryEditor = dynamic(() => import("./TiptapSummaryEditor"), {
-//   ssr: false,
-// });
-
 export function PostForm({
   formData,
   modalType,
@@ -97,12 +93,16 @@ export function PostForm({
           <label className="block mb-1.5 text-sm font-medium text-gray-700">
             Content
           </label>
-          <textarea
+          {/* <textarea
             className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid resize-y focus:outline-none focus:ring-2 focus:ring-blue-500"
             value={formData.Content}
             rows={7}
             onInput={(event) => onFormDataChange({ Content: (event.target as HTMLTextAreaElement).value })}
-          />
+          /> */}
+          <Editor
+              content={formData.Content}
+              setContent={(value) => onFormDataChange({ Content: value })}
+            />
           {/* <SummaryEditor
             value={formData.summary}
             onChange={(summary) => onFormDataChange({ summary })}
@@ -110,7 +110,7 @@ export function PostForm({
         </div>
 
         <div>
-          <label className="block mb-1.5 text-sm font-medium text-gray-700">
+          <label className="block mb-1.5 text-sm font-medium text-gray-700 mt-8">
             Ảnh đại diện
           </label>
           <div className="flex gap-3 items-start">
@@ -164,21 +164,23 @@ export function PostForm({
 
         <div>
           <label className="block mb-1.5 text-sm font-medium text-gray-700">
-            Tiêu đề SEO (Meta Title)
+            Tiêu đề SEO (Meta Title, tối đa 60 ký tự)
           </label>
           <input
             className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid focus:outline-none focus:ring-2 focus:ring-blue-500"
             type="text"
             value={formData.MetaTitle}
+            maxLength={60}
             onInput={(event) => onFormDataChange({ MetaTitle: (event.target as HTMLInputElement).value })}
           />
         </div>
 
         <div>
           <label className="block mb-1.5 text-sm font-medium text-gray-700">
-            Mô tả SEO (Meta Description)
+            Mô tả SEO (Meta Description, tối đa 155 ký tự)
           </label>
           <textarea
+            maxLength={155}
             className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid resize-y focus:outline-none focus:ring-2 focus:ring-blue-500"
             value={formData.MetaDescription}
             rows={2}

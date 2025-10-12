@@ -9,8 +9,8 @@ export async function secureAxiosRequestServer<T = any>(
   config: AxiosRequestConfig = {}
 ): Promise<AxiosResponse<T>> {
   const hmacHeaders = await getHmacHeaders("keycuattsforfree");
-  const token = (await cookies()).get("token")?.value || "";
-
+  // const token = (await cookies()).get("token")?.value || "";
+  const token : string = "";
   const headers = {
     ...config.headers,
     "x-signature": hmacHeaders["x-signature"],
