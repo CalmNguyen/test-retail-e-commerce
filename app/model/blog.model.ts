@@ -25,7 +25,7 @@ export interface Post {
   MetaTitle: string;
   MetaDescription: string;
   Tags: string;
-  Status: boolean | true;
+  Status: number;
   IsActive: boolean | true;
 }
 

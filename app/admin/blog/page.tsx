@@ -39,7 +39,7 @@ export default function PostManagement() {
       MetaTitle: "",
       MetaDescription: "",
       Tags: "",
-      Status: true,
+      Status: 1,
       IsActive: true
     }
   }
@@ -49,7 +49,7 @@ export default function PostManagement() {
     setLoading(true);
     const pageSize = 10;
     try {
-      const response = await blogService.getList(currentPage, postsPerPage, searchTerm, statusFilter);
+      const response = await blogService.getListManage(currentPage, postsPerPage, searchTerm, statusFilter);
       setPosts(response.data.Data || []);
       setTotalPages(response.data.TotalRows/pageSize || 1);
       setTotalPosts(response.data.TotalRows || 1);
@@ -132,7 +132,7 @@ export default function PostManagement() {
       const data = response.data;
       if (data.ID > 0) {
         toast.success("Tải ảnh lên thành công!");
-        setFormData(prev => ({ ...prev, thumbnail: Array.isArray(data.Data) && data.Data.length > 0 ? data.Data[0].FileUrl : "" }));
+        setFormData(prev => ({ ...prev, Thumbnail: Array.isArray(data.Data) && data.Data.length > 0 ? data.Data[0].FileUrl : "" }));
       }
       else
       {
@@ -208,7 +208,7 @@ export default function PostManagement() {
   };
 
   const handleImageRemove = () => {
-    setFormData(prev => ({ ...prev, thumbnail: "" }));
+    setFormData(prev => ({ ...prev, Thumbnail: "" }));
   };
 
   useEffect(() => {

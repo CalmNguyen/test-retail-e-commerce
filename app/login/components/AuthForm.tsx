@@ -26,39 +26,40 @@ const AuthForm: React.FC = () => {
     const toggleRegisterModal = () => {
         setShowRegisterModal(!showRegisterModal);
     };
+    const proccessCheckLogin = async (response: any) => {
+        if (response.data.ID >= 1) {
+                const token = response.data.SessionKey;
 
+                localStorage.setItem("token", response.data.SessionKey);
+                // 3️⃣ Lưu token vào cookie
+                Cookies.set("token", token, {
+                    expires: 1,
+                    secure: true,
+                    sameSite: "strict",
+                });
+                // dispatch(setUser(response.data));
+
+                toast.success("Đăng nhập thành công!");
+
+                if (window.history.length > 1) router.back();
+                else router.push("/");
+            } else {
+                toast.error("Đăng nhập thất bại, không có token.");
+            }
+    }
     const handleLogin = async (formData: LoginFormData) => {
         try {
             setisLoading(true);
 
             const response = await authService.login(formData);
-
-            if (response.data.ID >= 1) {
-            const token = response.data.SessionKey;
-            
-            localStorage.setItem("token", response.data.SessionKey);
-            // 3️⃣ Lưu token vào cookie
-            Cookies.set("token", token, {
-                expires: 1,
-                secure: true,
-                sameSite: "strict",
-            });
-            // dispatch(setUser(response.data));
-
-            toast.success("Đăng nhập thành công!");
-
-            if (window.history.length > 1) router.back();
-            else router.push("/");
-            } else {
-            toast.error("Đăng nhập thất bại, không có token.");
-            }
+            await proccessCheckLogin(response);
         } catch (error: any) {
             console.error("Login error:", error?.response?.data?.message || error.message);
             toast.error("Đăng nhập thất bại!");
         } finally {
             setisLoading(false);
         }
-        };
+    };
 
     const handleRegister = async (formData: RegisterFormData) => {
         try {
@@ -100,15 +101,18 @@ const AuthForm: React.FC = () => {
                 client_id: "1007420853556-16ho9tip1vt512j0onhvg5dsvvr6f82p.apps.googleusercontent.com",
                 callback: async (response: { credential: any; }) => {
                     try {
-                        const res = await axios.post(`${hostUrl}/auth/SignInGoogle`, {
-                            token: response.credential,
-                        });
-                        console.log("Đăng nhập Google thành công:", res.data);
-                        // localStorage.setItem("token", res.data.token);
-                        // router.push("/dashboard");
+                        setisLoading(true);
+                        const res = await secureAxiosRequestClient(`${hostUrl}/auth/SignInGoogle`,
+                            {
+                                method: "POST",
+                                data: { token: response.credential }
+                            }
+                        );
+                        await proccessCheckLogin(response);
                     } catch (err) {
                         console.error("Lỗi khi gửi token tới server:", err);
                     }
+                    finally { setisLoading(false);}
                 },
             });
 

@@ -25,7 +25,12 @@ export async function secureAxiosRequestServer<T = any>(
       ...config,
       url,
       httpsAgent: agent,
-      headers,
+      headers: {
+        ...headers,
+        "Cache-Control": "no-cache, no-store, must-revalidate",
+        Pragma: "no-cache",
+        Expires: "0",
+      },
     });
 
     return response;

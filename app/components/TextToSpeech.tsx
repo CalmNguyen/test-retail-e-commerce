@@ -128,9 +128,9 @@ function TextToSpeech() {
                     id: voice.VoiceName,
                     name: voice.FreindlyName,
                     LanguageCode: voice.LanguageCode,
-                    LanguageName: "",
-                    FreindlyName: "",
-                    Gender: "",
+                    LanguageName: voice.LanguageName,
+                    FreindlyName: voice.FreindlyName,
+                    Gender: voice.Gender,
                     CountryName: "",
                     VoicePersonalities: voice.VoicePersonalities,
                 });

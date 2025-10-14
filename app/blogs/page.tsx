@@ -109,7 +109,8 @@
 //         </div>
 //     );
 // }
-
+// export const revalidate = 60;
+export const dynamic = "force-dynamic";
 import BlogCard from "./components/BlogCard";
 import BlogSearch from "./components/BlogSearch";
 import { BASE_URL } from "../lib/api";

@@ -7,6 +7,9 @@ export const blogService = {
    * Login with username and password
    */
   getList: async (currentPage: number, postsPerPage: number, searchTerm: string, statusFilter: string): Promise<any> => {
+    return await secureAxiosRequestClient(`${hostUrl}/api/blogs/GetList?page=${currentPage}&limit=${postsPerPage}&search=${searchTerm}&status=${statusFilter}`);
+  },
+  getListManage: async (currentPage: number, postsPerPage: number, searchTerm: string, statusFilter: string): Promise<any> => {
     return await secureAxiosRequestClient(`${hostUrl}/api/blogs/getlistManage?page=${currentPage}&limit=${postsPerPage}&search=${searchTerm}&status=${statusFilter}`);
   },
   create: async (formData: Post): Promise<any> => {

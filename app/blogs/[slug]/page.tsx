@@ -3,16 +3,16 @@ import { secureAxiosRequestServer } from "@/app/utils/secureAxiosRequest.server"
 import { BASE_URL } from "@/app/lib/api";
 import BlogClient from "./BlogClient";
 import { BlogViewModel } from "@/app/model/blog.model";
-export async function generateStaticParams() {
-  // Gọi API lấy tất cả slug của blog
-  const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/getlist`);
-  const slugs = response.data?.Data ?? [];
+// export async function generateStaticParams() {
+//   // Gọi API lấy tất cả slug của blog
+//   const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/getlist`);
+//   const slugs = response.data?.Data ?? [];
 
-  // Trả về mảng object { slug }
-  return slugs.map((blog: any) => ({ slug: blog.Slug }));
-}
+//   // Trả về mảng object { slug }
+//   return slugs.map((blog: any) => ({ slug: blog.Slug }));
+// }
 export async function generateMetadata({ params }: any) {
-    const { slug } = params;
+    const { slug } = await params;
 
     try {
         const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/detail?slug=${slug}`);
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: any) {
 
 // ✅ SSR render trang blog
 export default async function BlogDetailPage({ params }: any) {
-    const { slug } = params;
+    const { slug } = await params;
 
     if (!slug) {
         return <div>Blog not found</div>;

@@ -34,6 +34,9 @@ export async function secureAxiosRequestClient<T = any>(
       localStorage.removeItem("token");
       window.location.href = "/login";
     }
+    if (status === 403) {
+      window.location.href = "/forbiden";
+    }
     throw error;
   }
 }

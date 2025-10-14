@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { SearchableSelect } from "./SearchableSelect";
 import AudioPlayer from 'react-audio-player';
 import { Language, Voice } from "../model/tts.model";
+import { VoiceSelect } from "./VoiceSelect";
 
 interface VoiceControlsSectionProps {
     selectedLanguage: string;
@@ -56,7 +57,7 @@ export function VoiceControlsSection({
                 ariaLabel="Select language"
             />
 
-            <SearchableSelect
+            {/* <SearchableSelect
                 options={[{ id: "", name: "Select Voice" }, ...getVoicesForLanguage()]}
                 value={selectedVoice}
                 onChange={onVoiceChange}
@@ -66,6 +67,14 @@ export function VoiceControlsSection({
                     opacity: selectedLanguage ? 1 : 0.5,
                 }}
                 ariaLabel="Select voice"
+            /> */}
+            <VoiceSelect
+                options={getVoicesForLanguage()}
+                value={selectedVoice}
+                onChange={onVoiceChange}
+                placeholder="Select Voice"
+                disabled={!selectedLanguage}
+                className={selectedLanguage ? "" : "opacity-50 pointer-events-none"}
             />
 
             <div className="flex flex-col gap-4">
