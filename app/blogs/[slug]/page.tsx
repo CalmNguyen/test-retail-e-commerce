@@ -3,6 +3,7 @@ import { secureAxiosRequestServer } from "@/app/utils/secureAxiosRequest.server"
 import { BASE_URL } from "@/app/lib/api";
 import BlogClient from "./BlogClient";
 import { BlogViewModel } from "@/app/model/blog.model";
+import PostListSSR from "./PostListSSR";
 // export async function generateStaticParams() {
 //   // Gọi API lấy tất cả slug của blog
 //   const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/getlist`);
@@ -42,6 +43,14 @@ export async function generateMetadata({ params }: any) {
 // ✅ SSR render trang blog
 export default async function BlogDetailPage({ params }: any) {
     const { slug } = await params;
+    const hostUrl = BASE_URL;
+    let blogList: BlogViewModel[] = [];
+    try {
+        const response = await secureAxiosRequestServer(`${hostUrl}/api/blogs/getlist`);
+        blogList = response.data.Data;
+    } catch (error) {
+        console.error("SSR Fetch error:", error);
+    }
 
     if (!slug) {
         return <div>Blog not found</div>;
@@ -55,8 +64,13 @@ export default async function BlogDetailPage({ params }: any) {
             return <div>Blog not found</div>;
         }
 
+        blogList = blogList.filter((b) => b.Slug !== slug);
+
         return (
-            <BlogClient blog={blog} />
+            <div className="max-w-3xl mx-auto px-3">
+                <BlogClient blog={blog} />
+                <PostListSSR posts={blogList} />
+            </div>
         ); // BlogClient là client component, vẫn dùng bình thường
     } catch (error) {
         console.error("SSR Fetch error:", error);

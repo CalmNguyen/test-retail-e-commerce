@@ -17,7 +17,7 @@ export function Navigation() {
         router.push('/login');
     };
     const isActive = (href: string) => {
-        console.log('Current pathname:', pathname, 'Checking href:', href);
+        // console.log('Current pathname:', pathname, 'Checking href:', href);
         if (href === "/") return pathname === "/";
         return pathname?.startsWith(href);
     };
