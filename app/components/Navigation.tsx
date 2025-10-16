@@ -27,7 +27,7 @@ export function Navigation() {
             <div  className="w-full flex justify-between items-center px-6 py-0 mx-auto my-0 max-w-screen-lg cursor-pointer">
                 <div className="flex items-center gap-3">
                     <img
-                        src="/images/logo.png" // 👈 thay bằng link thật
+                        src="/images/logo.webp" // 👈 thay bằng link thật
                         alt="TTS For Free Logo"
                         className="w-10 h-10 rounded-lg object-cover"
                     />

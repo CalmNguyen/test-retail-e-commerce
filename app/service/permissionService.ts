@@ -1,5 +1,4 @@
 import { BASE_URL } from "../lib/api";
-import { GroupRole } from "../model/groupRole.mode";
 import { PermissionResponse } from "../model/permission.model";
 import { secureAxiosRequestClient } from "../utils/secureAxiosRequest.client";
 const hostUrl = BASE_URL
@@ -7,6 +6,9 @@ export const permissionService = {
   /**
    * Login with username and password
    */
+  getPermission: async (): Promise<any> => {
+    return await secureAxiosRequestClient(`${hostUrl}/api/Permission/GetListPermission`);
+  },
   getListRoleGroupRole: async (groupRoleId: number): Promise<any> => {
     return await secureAxiosRequestClient(`${hostUrl}/api/Permission/GetListRoleGroupRole?groupRoleId=${groupRoleId}`);
   },

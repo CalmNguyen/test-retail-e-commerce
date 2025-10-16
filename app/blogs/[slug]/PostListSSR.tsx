@@ -65,7 +65,7 @@ export default function PostListSSR({ posts, loading = false }: Props) {
               ) : null}
 
               <div className="mt-2 flex items-center gap-2 text-xs text-slate-500">
-                {post.ReadTime ? <span>{post.ReadTime}</span> : null}
+                {post.ReadTime ? <span>{parseInt(post.ReadTime)} min read</span> : null}
               </div>
             </Link>
 
@@ -108,8 +108,9 @@ export default function PostListSSR({ posts, loading = false }: Props) {
               </div>
 
               {/* Read time (desktop) */}
-              <div className="flex items-center justify-end text-sm text-slate-600">
-                {post.ReadTime ?? "-"}
+              <div className="flex flex-col items-start text-sm text-slate-600 space-y-1 justify-center">
+                <span>{post.Date}</span>
+                {post.ReadTime ? <span>{parseInt(post.ReadTime)} min read</span> : null}
               </div>
             </div>
           </li>

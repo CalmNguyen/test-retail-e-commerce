@@ -18,9 +18,9 @@ export function FeatureSection() {
     return (
         <>
             <section className="mb-24 text-center">
-                <h2 className="mb-6 text-4xl font-[510] text-stone-950">
-                    Text to Speech Free
-                </h2>
+                <h1 className="mb-6 text-4xl font-[510] text-stone-950">
+                    Text to Speech For Free
+                </h1>
                 <p className="mx-auto my-0 text-lg max-w-[600px] text-stone-950">
                     Access over 70+ natural-sounding voices in multiple languages.
                     Perfect for creating voiceovers, educational content, and
@@ -44,7 +44,7 @@ export function FeatureSection() {
                 />
             </div>
             <section className="mt-12 mb-24 max-w-6xl mx-auto px-4 text-stone-950">
-        <h3 className="text-2xl font-[510] mb-6 text-center">Frequently Asked Questions</h3>
+        <h2 className="text-2xl font-[510] mb-6 text-center">Frequently Asked Questions</h2>
 
         <div className="space-y-6">
             <div>

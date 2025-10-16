@@ -70,15 +70,10 @@ function TextToSpeech() {
         const startConnection = async (connection: signalR.HubConnection) => {
             try {
                 await connection.start();
-                console.log("SignalR Connected.");
-
-
-
                 connection.on("ReceiveTTSResult", async (data) => {
                     console.log("📥 Received TTS result......:", data);
 
                     if (data?.filePath) {
-                        console.log("v")
                         await handlePlayAndDownload(null, data.filePath)
                     }
                     setIsLoading(false);
@@ -87,7 +82,6 @@ function TextToSpeech() {
                 // Gọi đến server để lấy connectionId
                 const id = await connection.invoke<string>("GetConnectionId");
                 setConnectionId(id);
-                console.log("Connection ID:", id);
             } catch (err) {
                 console.error("Connection error:", err);
                 setTimeout(() => startConnection(connection), 5000);
