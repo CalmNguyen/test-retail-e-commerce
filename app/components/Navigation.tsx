@@ -1,14 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter, usePathname } from 'next/navigation';
 import { RootState } from "@/store";
 // import { useSelector } from "react-redux";
+import Cookies from "js-cookie";
 
 export function Navigation() {
-    
+
     // const user = useSelector((state: RootState) => state.user);
-    
+
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const router = useRouter();
     const pathname = usePathname();
@@ -21,10 +22,48 @@ export function Navigation() {
         if (href === "/") return pathname === "/";
         return pathname?.startsWith(href);
     };
+    const [user, setUser] = useState<any>(null);
+    useEffect(() => {
+        const loadUser = () => {
+            const storedUser = localStorage.getItem("userInfo");
+            if (storedUser) {
+                setUser(JSON.parse(storedUser));
+            } else {
+                const cookieUser = Cookies.get("userInfo");
+                if (cookieUser) setUser(JSON.parse(cookieUser));
+                else setUser(null);
+            }
+        };
 
+        loadUser();
+
+        // 🔁 Lắng nghe thay đổi từ localStorage (khi login/logout)
+        const handleStorageChange = (event: StorageEvent) => {
+            if (event.key === "userInfo") {
+                loadUser();
+            }
+        };
+        window.addEventListener("storage", handleStorageChange);
+        console.log("User info updated from storage event.");
+
+        // Dọn event khi unmount
+        return () => {
+            window.removeEventListener("storage", handleStorageChange);
+        };
+    }, []);
+
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("userInfo");
+        Cookies.remove("token");
+        Cookies.remove("userInfo");
+        setUser(null);
+        router.push("/");
+    };
     return (
         <nav className="sticky top-0 px-0 py-5 border-b border-solid backdrop-blur-[20px] bg-neutral-10 bg-opacity-80 border-b-stone-100 border-b-opacity-10 z-[100]">
-            <div  className="w-full flex justify-between items-center px-6 py-0 mx-auto my-0 max-w-screen-lg cursor-pointer">
+            <div className="w-full flex justify-between items-center px-6 py-0 mx-auto my-0 max-w-screen-lg cursor-pointer">
                 <div className="flex items-center gap-3">
                     <img
                         src="/images/logo.webp" // 👈 thay bằng link thật
@@ -60,14 +99,14 @@ export function Navigation() {
                     >
                         Blog
                     </a>
-                    <a
+                    {/* <a
                         href="/flight"
                         className={`text-base no-underline ${isActive('/flight') ? "font-[610] text-stone-950" :
                             "font-[510] text-neutral-400"
                             }`}
                     >
                         Lịch bay
-                    </a>
+                    </a> */}
                 </div>
 
                 {/* Desktop Login Button - hidden on mobile */}
@@ -78,9 +117,20 @@ export function Navigation() {
                         </button>
                     )
                 } */}
-                <button onClick={handleLoginClick} className="hidden md:block px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors">
-                            Login
-                        </button>
+                <div className="hidden md:flex items-center gap-3 text-black">
+                    {user ? (
+                        <>
+                            <img src={user.ProfilePictureUrl} alt="Avatar" className="w-8 h-8 rounded-full" />
+                            <span className="font-medium">{user.UserFirstname || user.UserFullname || "User"}</span>
+                            <button onClick={handleLogout} className="px-3 py-1 bg-red-600 text-white rounded-lg hover:bg-red-700">Logout</button>
+                        </>
+                    ) : (
+                        <button onClick={handleLoginClick} className="px-4 py-2 bg-zinc-800 text-white rounded-lg hover:bg-zinc-700">Login</button>
+                    )}
+                </div>
+                {/* <button onClick={handleLoginClick} className="hidden md:block px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors">
+                    Login
+                </button> */}
 
                 {/* Mobile Menu Button - visible only on mobile */}
                 <button
@@ -147,7 +197,7 @@ export function Navigation() {
 
             {/* Mobile Menu - slides down when open */}
             {mobileMenuOpen && (
-                <div className="md:hidden px-6 py-4 bg-zinc-100 border-b border-stone-300 border-opacity-10 animate-slideDown border-radius-20">
+                <div className="md:hidden px-6 py-4 bg-zinc-100 border-b border-stone-300 border-opacity-10 animate-slideDown rounded-2xl">
                     <div className="flex flex-col gap-4">
                         <a
                             href="/"
@@ -167,29 +217,39 @@ export function Navigation() {
                         >
                             Blog
                         </a>
-                        <a
-                            href="/flight"
-                            className="text-base no-underline font-[510] text-neutral-400 py-2"
-                        >
-                            Lịch bay
-                        </a>
-                        {
-                    // !user && (
-                    //     <button className="mt-2 w-full px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors"
-                    //         onClick={handleLoginClick}
-                    //     >
-                    //         Login
-                    //     </button>
-                    // )
-                    <button className="mt-2 w-full px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors"
-                            onClick={handleLoginClick}
-                        >
-                            Login
-                        </button>
-                }
+
+                        {/* --- Nếu có user thì hiện avatar + logout --- */}
+                        {user ? (
+                            <div className="flex items-center justify-between bg-white rounded-lg px-4 py-2 border border-zinc-200">
+                                <div className="flex items-center gap-3">
+                                    <img
+                                        src={user.ProfilePictureUrl || "/default-avatar.png"}
+                                        alt="Avatar"
+                                        className="w-8 h-8 rounded-full border border-zinc-300"
+                                    />
+                                    <span className="font-medium text-zinc-800">
+                                        {user.UserFirstname || user.UserFullname || "User"}
+                                    </span>
+                                </div>
+                                <button
+                                    onClick={handleLogout}
+                                    className="text-sm px-3 py-1 bg-red-600 text-white rounded-lg hover:bg-red-700 transition"
+                                >
+                                    Logout
+                                </button>
+                            </div>
+                        ) : (
+                            <button
+                                className="mt-2 w-full px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors"
+                                onClick={handleLoginClick}
+                            >
+                                Login
+                            </button>
+                        )}
                     </div>
                 </div>
             )}
+
         </nav>
     );
 }

@@ -16,29 +16,29 @@ export default function ChatPage() {
 
     const { start } = useSpeechToText(handleResult);
 
-    useEffect(() => {
-        const newConnection = new signalR.HubConnectionBuilder()
-            .withUrl('http://localhost:5000/chathub') // Thay bằng URL backend của bạn
-            .withAutomaticReconnect()
-            .build();
+    // useEffect(() => {
+    //     const newConnection = new signalR.HubConnectionBuilder()
+    //         .withUrl('http://localhost:5000/chathub') // Thay bằng URL backend của bạn
+    //         .withAutomaticReconnect()
+    //         .build();
 
-        setConnection(newConnection);
+    //     setConnection(newConnection);
 
-        newConnection
-            .start()
-            .then(() => {
-                console.log('Connected to SignalR');
+    //     newConnection
+    //         .start()
+    //         .then(() => {
+    //             // console.log('Connected to SignalR');
 
-                newConnection.on('ReceiveMessage', (message: string) => {
-                    setMessages((prev) => [...prev, `🤖: ${message}`]);
-                });
-            })
-            .catch(console.error);
+    //             newConnection.on('ReceiveMessage', (message: string) => {
+    //                 setMessages((prev) => [...prev, `🤖: ${message}`]);
+    //             });
+    //         })
+    //         .catch(console.error);
 
-        return () => {
-            newConnection.stop();
-        };
-    }, []);
+    //     return () => {
+    //         newConnection.stop();
+    //     };
+    // }, []);
 
     return (
         <div className="p-4  text-black max-w-6xl mx-auto mt-20">

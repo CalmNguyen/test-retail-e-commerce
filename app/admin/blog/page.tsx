@@ -11,6 +11,7 @@ import { toast, ToastContainer } from "react-toastify";
 import { blogService } from "@/app/service/blogService";
 import { uploadService } from "@/app/service/uploadService";
 import { Post } from "@/app/model/blog.model";
+import { LoadingOverlay } from "@/app/BaseComponents/LoadingSpinner";
 
 export default function PostManagement() {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -26,7 +27,7 @@ export default function PostManagement() {
   const [statusFilter, setStatusFilter] = useState("-1");
   const [uploadingImage, setUploadingImage] = useState(false);
   const hostUrl = BASE_URL;
-  
+
   const getBaseFormData = (): Post => {
     return {
       Id: 0,
@@ -51,7 +52,7 @@ export default function PostManagement() {
     try {
       const response = await blogService.getListManage(currentPage, postsPerPage, searchTerm, statusFilter);
       setPosts(response.data.Data || []);
-      setTotalPages(response.data.TotalRows/pageSize || 1);
+      setTotalPages(response.data.TotalRows / pageSize || 1);
       setTotalPosts(response.data.TotalRows || 1);
     } catch (error) {
       console.error("Error fetching posts:", error);
@@ -84,7 +85,7 @@ export default function PostManagement() {
         resetForm();
         fetchPosts();
       }
-      else{
+      else {
         toast.error("Cập nhật bài viết thất bại: " + (response.data?.Message ?? "Lỗi hệ thống"));
       }
     } catch (error) {
@@ -100,7 +101,7 @@ export default function PostManagement() {
         fetchPosts();
         toast.success("Xóa bài viết thành công!");
       }
-      else{
+      else {
         toast.error("Xóa bài viết thất bại: " + (response.data?.Message ?? "Lỗi hệ thống"));
       }
     } catch (error) {
@@ -115,7 +116,7 @@ export default function PostManagement() {
         toast.success("Cập nhật trạng thái thành công!");
         fetchPosts();
       }
-      else{
+      else {
         toast.error("Cập nhật trạng thái thất bại: " + (response.data?.Message ?? "Lỗi hệ thống"));
       }
     } catch (error) {
@@ -134,8 +135,7 @@ export default function PostManagement() {
         toast.success("Tải ảnh lên thành công!");
         setFormData(prev => ({ ...prev, Thumbnail: Array.isArray(data.Data) && data.Data.length > 0 ? data.Data[0].FileUrl : "" }));
       }
-      else
-      {
+      else {
         toast.error("Tải ảnh lên thất bại: " + (data?.Message ?? "Lỗi hệ thống"));
       }
     } catch (error) {
@@ -217,6 +217,14 @@ export default function PostManagement() {
 
   return (
     <div className="min-h-screen bg-slate-50">
+      {loading ? (
+        <div className="flex justify-center items-center mt-4">
+          <LoadingOverlay isLoading={loading} />
+          <span className="ml-2">Processing...</span>
+        </div>
+      ) : (
+        ""
+      )}
       <ToastContainer position="top-right" autoClose={3000} />
       <PostHeader onAddPost={openCreateModal} />
 

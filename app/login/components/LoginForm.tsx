@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useState } from "react";
 import FormInput from "./FormInput";
-import { LoadingSpinner } from "@/app/BaseComponents/LoadingSpinner";
+import { LoadingOverlay, LoadingSpinner } from "@/app/BaseComponents/LoadingSpinner";
 import { LoginFormData } from "@/app/model/auth.model";
 
 interface LoginFormProps {
@@ -43,7 +43,7 @@ const LoginForm: React.FC<LoginFormProps> = ({
                 Sign in to continue
             </h1>
 
-            {isLoading ? (
+            {/* {isLoading ? (
                 <>
                     <LoadingSpinner
                         size={20}
@@ -51,6 +51,14 @@ const LoginForm: React.FC<LoginFormProps> = ({
                     />
                     <span className="ml-2">Generating...</span>
                 </>
+            ) : (
+                ""
+            )} */}
+            {isLoading ? (
+                <div className="flex justify-center items-center mt-4">
+                    <LoadingOverlay isLoading={isLoading} />
+                    <span className="ml-2">Generating...</span>
+                </div>
             ) : (
                 ""
             )}

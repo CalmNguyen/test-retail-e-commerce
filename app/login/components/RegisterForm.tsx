@@ -37,7 +37,7 @@ const RegisterForm: React.FC<RegisterFormProps> = ({
 
     return (
         <div
-            className="flex fixed inset-0 justify-center items-center bg-stone-300 bg-opacity-80 z-[1000]"
+            className="flex fixed inset-0 justify-center items-center bg-stone-300 bg-opacity-80 z-[1000] text-black"
             role="dialog"
             aria-modal="true"
         >

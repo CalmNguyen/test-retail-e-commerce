@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Navigation } from "./components/Navigation";
 import { Footer } from "./components/Footer";
+import ShareMenu from "./components/ShareMenu";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -52,6 +53,27 @@ export default function RootLayout({
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
           data-ad-client="ca-pub-4386366125386608"
         ></script>
+        {/* {typeof window !== "undefined" && window.location.hostname === "ttsforfree.com" && (
+          <>
+            <script
+              async
+              src="https://www.googletagmanager.com/gtag/js?id=G-NZNJG78BQM"
+            ></script>
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-NZNJG78BQM', {
+            page_path: window.location.pathname,
+          });
+        `,
+              }}
+            />
+          </>
+        )} */}
+
         {/* <!-- Google tag (gtag.js) --> */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-NZNJG78BQM"></script>
         <script
@@ -72,6 +94,7 @@ export default function RootLayout({
           <Navigation />
           {children}
           <Footer />
+          <ShareMenu />
         </div>
       </body>
     </html>

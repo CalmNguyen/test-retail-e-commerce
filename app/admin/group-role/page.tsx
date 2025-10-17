@@ -11,6 +11,7 @@ import { GroupRoleHeader } from "./component/GroupRoleHeader";
 import { GroupRoleList } from "./component/GroupRoleList";
 import { GroupRoleModal } from "./component/GroupRoleModal";
 import { GroupRole } from "@/app/model/groupRole.mode";
+import { LoadingOverlay } from "@/app/BaseComponents/LoadingSpinner";
 
 export default function PostManagement() {
   const [posts, setPosts] = useState<GroupRole[]>([]);
@@ -22,7 +23,7 @@ export default function PostManagement() {
   const [showModal, setShowModal] = useState(false);
   const [modalType, setModalType] = useState<"create" | "edit">("create");
   const [selectedPost, setSelectedPost] = useState<GroupRole | null>(null);
-  
+
   const getBaseFormData = (): GroupRole => {
     return {
       Id: 0,
@@ -38,7 +39,7 @@ export default function PostManagement() {
     try {
       const response = await groupRoleService.getList(currentPage, postsPerPage);
       setPosts(response.data.Data || []);
-      setTotalPages(response.data.TotalRows/pageSize || 1);
+      setTotalPages(response.data.TotalRows / pageSize || 1);
       setTotalPosts(response.data.TotalRows || 1);
     } catch (error) {
       console.error("Error fetching posts:", error);
@@ -73,7 +74,7 @@ export default function PostManagement() {
         resetForm();
         fetchPosts();
       }
-      else{
+      else {
         toast.error("Cập nhật thất bại: " + (response.data?.Message ?? "Lỗi hệ thống"));
       }
     } catch (error) {
@@ -89,7 +90,7 @@ export default function PostManagement() {
         fetchPosts();
         toast.success("Xóa thành công!");
       }
-      else{
+      else {
         toast.error("Xóa thất bại: " + (response.data?.Message ?? "Lỗi hệ thống"));
       }
     } catch (error) {
@@ -147,15 +148,22 @@ export default function PostManagement() {
   return (
     <div className="min-h-screen bg-slate-50">
       {/* <PostHeader onAddPost={openCreateModal} /> */}
-
+      {loading ? (
+        <div className="flex justify-center items-center mt-4">
+          <LoadingOverlay isLoading={loading} />
+          <span className="ml-2">Processing...</span>
+        </div>
+      ) : (
+        ""
+      )}
       <main className="px-6 py-0 mx-auto my-0 max-w-[1200px]">
-        <GroupRoleHeader onAddPost={openCreateModal}        />
+        <GroupRoleHeader onAddPost={openCreateModal} />
 
         <GroupRoleList
-                  posts={posts}
-                  loading={loading}
-                  onEdit={openEditModal}
-                  onDelete={deletePost} post={null}        />
+          posts={posts}
+          loading={loading}
+          onEdit={openEditModal}
+          onDelete={deletePost} post={null} />
 
         <Pagination
           currentPage={currentPage}

@@ -29,17 +29,28 @@ const AuthForm: React.FC = () => {
     const proccessCheckLogin = async (response: any) => {
         if (response.data.ID >= 1) {
                 const token = response.data.SessionKey;
+                const userInfo = response.data.UserInfo;
 
-                localStorage.setItem("token", response.data.SessionKey);
-                // 3️⃣ Lưu token vào cookie
-                Cookies.set("token", token, {
-                    expires: 1,
-                    secure: true,
-                    sameSite: "strict",
-                });
+                // 1️⃣ Lưu vào localStorage
+                localStorage.setItem("token", token);
+                localStorage.setItem("userInfo", JSON.stringify(userInfo));
+
+                // 2️⃣ Lưu vào cookie (1 ngày)
+                Cookies.set("token", token, { expires: 1, secure: true, sameSite: "strict" });
+                Cookies.set("userInfo", JSON.stringify(userInfo), { expires: 1, secure: true, sameSite: "strict" });
+                window.dispatchEvent(new Event("storage"));
+
+                // localStorage.setItem("token", response.data.SessionKey);
+                // // 3️⃣ Lưu token vào cookie
+                // Cookies.set("token", token, {
+                //     expires: 1,
+                //     secure: true,
+                //     sameSite: "strict",
+                // });
                 // dispatch(setUser(response.data));
 
                 toast.success("Đăng nhập thành công!");
+                window.location.reload();
 
                 if (window.history.length > 1) router.back();
                 else router.push("/");
