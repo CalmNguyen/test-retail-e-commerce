@@ -27,3 +27,27 @@ body {
 html {
   overflow-y: scroll;
 }
+/* --------------- heart demo animations --------------- */
+@keyframes dotPulse {
+  0% { transform: translateY(0) scale(1); opacity: 0.9; }
+  50% { transform: translateY(-1.2px) scale(1.07); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 0.9; }
+}
+@keyframes fallTop {
+  0%   { top: -12%; opacity: 0; filter: blur(2px); }
+  20%  { opacity: 1; filter: blur(0); }
+  65%  { top: 45%; opacity: 1; }  /* coi như chạm tim tại đây */
+  100% { top: 55%; opacity: 0; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); } to { transform: rotate(360deg); }
+}
+@keyframes drift {
+  0% { transform: translateY(0) translateX(0); opacity: 0.25; }
+  50% { transform: translateY(-10px) translateX(7px); opacity: 0.55; }
+  100% { transform: translateY(0) translateX(0); opacity: 0.25; }
+}
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
