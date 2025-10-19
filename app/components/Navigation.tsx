@@ -84,6 +84,14 @@ export function Navigation() {
                         Home
                     </a>
                     <a
+                        href="/ocr"
+                        className={`text-base no-underline ${isActive('/ocr/') ? "font-[610] text-stone-950" :
+                            "font-[510] text-neutral-400"
+                            }`}
+                    >
+                        Image To Text
+                    </a>
+                    <a
                         href="/chatai"
                         className={`text-base no-underline ${isActive('/chatai/') ? "font-[610] text-stone-950" :
                             "font-[510] text-neutral-400"
@@ -204,6 +212,12 @@ export function Navigation() {
                             className="text-base no-underline font-[510] text-stone-950 py-2"
                         >
                             Home
+                        </a>
+                        <a
+                            href="/ocr"
+                            className="text-base no-underline font-[510] text-neutral-400 py-2"
+                        >
+                            Image To Text
                         </a>
                         <a
                             href="/chatai"

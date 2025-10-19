@@ -15,25 +15,76 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+// export const metadata: Metadata = {
+//   title: "Free Online Text to Speech Converter | TTSForFree",
+//   description: "Convert text to speech online for free. No signup needed. Supports many languages and natural voices.",
+//   icons: {
+//     icon: "/ico/logo.ico", // hoặc "/logo-yellow.png"
+//   },
+//   openGraph: {
+//     title: "Free Text to Speech | TTSForFree",
+//     description: "Convert your text into voice for free online. Simple, fast, and multilingual.",
+//     url: "https://ttsforfree.com",
+//     siteName: "TTSForFree",
+//     locale: "en_US",
+//     type: "website",
+//   },
+//   twitter: {
+//     card: "summary",
+//     title: "Free Text to Speech Online | TTSForFree",
+//     description: "Free, fast, and multilingual text-to-speech converter.",
+//   },
+// };
 export const metadata: Metadata = {
-  title: "Free Online Text to Speech Converter | TTSForFree",
-  description: "Convert text to speech online for free. No signup needed. Supports many languages and natural voices.",
-  icons: {
-    icon: "/ico/logo.ico", // hoặc "/logo-yellow.png"
+  metadataBase: new URL("https://ttsforfree.com"),
+  title: {
+    default: "Free Online Text to Speech Converter | TTSForFree",
+    template: "%s | TTSForFree",
+  },
+  description:
+    "Convert text to speech online for free. No signup needed. Supports many languages and natural voices.",
+  keywords: [
+    "tts for free",
+    "text to speech",
+    "free tts online",
+    "ai voice generator",
+    "convert text to audio",
+    "vietnamese tts",
+    "english tts",
+  ],
+  alternates: {
+    canonical: "https://ttsforfree.com/",
   },
   openGraph: {
     title: "Free Text to Speech | TTSForFree",
-    description: "Convert your text into voice for free online. Simple, fast, and multilingual.",
-    url: "https://ttsforfree.com",
+    description:
+      "Convert your text into voice for free online. Simple, fast, and multilingual.",
+    url: "https://ttsforfree.com/",
     siteName: "TTSForFree",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/og/ttsforfree-og.jpg",
+        width: 1200,
+        height: 630,
+        alt: "TTSForFree – Text to Speech Online",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Free Text to Speech Online | TTSForFree",
     description: "Free, fast, and multilingual text-to-speech converter.",
+    images: ["/og/ttsforfree-og.jpg"],
   },
+  icons: {
+    icon: "/ico/logo.ico",
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+  applicationName: "TTSForFree",
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
