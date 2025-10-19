@@ -1,23 +1,18 @@
-import Head from 'next/head'
-import TextToSpeech from './components/TextToSpeech'
-import { Navigation } from './components/Navigation'
-import { Footer } from './components/Footer'
-import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import TextToSpeechClient from './components/TextToSpeechClient';
+import { FeatureSection } from './components/FeatureSection';
+export const metadata = {
+  title: "TTS for Free – Free Online Text to Speech (AI Voices)",
+  description: "Convert text to speech for free with realistic AI voices. Download MP3 instantly.",
+  alternates: { canonical: "https://ttsforfree.com/" },
+};
 export default function Home() {
   return (
     <>
-      <Head>
-        <meta name="google-adsense-account" content="ca-pub-4386366125386608" />
-
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
-          data-ad-client="ca-pub-4386366125386608"
-        ></script>
-      </Head>
-      <TextToSpeech />
-
+      <main className="px-6 py-0 mx-auto my-12 max-w-6xl mt-20">
+            <TextToSpeechClient />
+            <FeatureSection />
+        </main>
     </>
   )
 }

@@ -1,15 +1,37 @@
 import React from "react";
-
+import Script from "next/script";
 interface FeatureCardProps {
     title: string;
     description: string;
 }
-
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "Can I create a video from very long text?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. You can log in to generate longer text (up to 100,000 characters)."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "How do I use the Text-to-Speech service?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Paste your text, choose a voice and click Generate to download the audio."
+      }
+    },
+    // … các Q&A khác
+  ]
+};
 function FeatureCard({ title, description }: FeatureCardProps) {
     return (
         <article className="p-8 rounded-2xl border border-solid bg-stone-200 border-stone-400 border-opacity-10 text-stone-950">
             <h3 className="mb-4 text-xl font-[510]">{title}</h3>
-            <p className="text-base text-neutral-400 text-stone-600">{description}</p>
+            <p className="text-base text-stone-600">{description}</p>
         </article>
     );
 }
@@ -17,6 +39,11 @@ function FeatureCard({ title, description }: FeatureCardProps) {
 export function FeatureSection() {
     return (
         <>
+            <Script
+        id="ld-faq"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }}
+      />
             <section className="mb-24 text-center">
                 <h1 className="mb-6 text-4xl font-[510] text-stone-950">
                     Text to Speech For Free

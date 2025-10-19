@@ -1,17 +1,14 @@
 "use client";
-
-import React, { useState, useEffect, useRef } from "react";
-import { TextInputSection } from "./TextInputSection";
-import { VoiceControlsSection } from "./VoiceControlsSection";
-import { FeatureSection } from "./FeatureSection";
-// import { secureAxiosRequest } from "../utils/secureAxiosRequest";
-import { LoadingSpinner, LoadingOverlay } from "../BaseComponents/LoadingSpinner";
-import * as signalR from '@microsoft/signalr';
-import { BASE_URL } from "../lib/api";
+import { useEffect, useRef, useState } from "react";
 import { secureAxiosRequestClient } from "../utils/secureAxiosRequest.client";
 import { Language, Voice } from "../model/tts.model";
+import * as signalR from '@microsoft/signalr';
+import { BASE_URL } from "../lib/api";
+import { LoadingOverlay } from "../BaseComponents/LoadingSpinner";
+import { TextInputSection } from "./TextInputSection";
+import { VoiceControlsSection } from "./VoiceControlsSection";
 
-function TextToSpeech() {
+function TextToSpeechClient() {
     const [text, setText] = useState<string>("");
     const [maxChars, setMaxChars] = useState<number>(10000);
     const [selectedLanguage, setSelectedLanguage] = useState<string>("");
@@ -184,10 +181,8 @@ function TextToSpeech() {
         });
         return response;
     }
-
     return (
-        <main className="px-6 py-0 mx-auto my-12 max-w-6xl mt-20">
-
+        <>
             {isLoading ? (
                 <div className="flex justify-center items-center mt-4">
                     <LoadingOverlay isLoading={isLoading} />
@@ -221,10 +216,7 @@ function TextToSpeech() {
                     onGenerate={handleGenerate}
                 />
             </div>
-
-            <FeatureSection />
-        </main>
-    );
+        </>
+    )
 }
-
-export default TextToSpeech;
+export default TextToSpeechClient;
