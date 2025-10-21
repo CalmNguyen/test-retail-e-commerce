@@ -12,6 +12,7 @@ export interface Voice {
     Gender: string;
     CountryName: string;
     VoicePersonalities: string;
+    ReviewAudio : string | null;
     TotalRequests: number | 0;
 }
 

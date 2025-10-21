@@ -19,6 +19,7 @@ interface VoiceControlsSectionProps {
     onVolumeChange: (volume: string) => void;
     onSpeedChange: (speed: string) => void;
     onPitchChange: (pitch: string) => void;
+    onReviewAudioChange: (pitch: string) => void;
     onGenerate: () => void;
 }
 
@@ -37,15 +38,39 @@ export function VoiceControlsSection({
     onVolumeChange,
     onSpeedChange,
     onPitchChange,
+    onReviewAudioChange,
     onGenerate,
 }: VoiceControlsSectionProps) {
     const audioRef = useRef<HTMLAudioElement | null>(null);
 
+    // useEffect(() => {
+    //     if (audioRef.current && audioUrl) {
+    //         // Đặt src mới và gọi play
+    //         audioRef.current.load();
+    //     }
+    // }, [audioUrl]);
     useEffect(() => {
-        if (audioRef.current && audioUrl) {
-            // Đặt src mới và gọi play
-            audioRef.current.load();
-        }
+        if (!audioRef.current || !audioUrl) return;
+
+        const audio = audioRef.current;
+        audio.src = audioUrl;     // cập nhật src mới
+        audio.load();
+
+        const playAudio = async () => {
+            try {
+                await audio.play();
+                console.log("🎵 Audio is playing:", audioUrl);
+            } catch (err) {
+                console.error("Error playing audio:", err);
+            }
+        };
+
+        playAudio();
+
+        // cleanup optional: dừng khi đổi URL
+        return () => {
+            audio.pause();
+        };
     }, [audioUrl]);
     return (
         <div className="flex flex-col gap-6">
@@ -72,6 +97,7 @@ export function VoiceControlsSection({
                 options={getVoicesForLanguage()}
                 value={selectedVoice}
                 onChange={onVoiceChange}
+                onReviewAudioChange={onReviewAudioChange}
                 placeholder="Select Voice"
                 disabled={!selectedLanguage}
                 className={selectedLanguage ? "" : "opacity-50 pointer-events-none"}

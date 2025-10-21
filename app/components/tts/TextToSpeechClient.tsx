@@ -30,16 +30,20 @@ function TextToSpeechClient() {
 
     const hostUrl = BASE_URL
 
+    function genFullUrlAudio(filePath: string): string {
+        return `${hostUrl}/api/tts/streamFile?filename=${encodeURIComponent(filePath)}`;
+    }
+
     const handlePlayAndDownload = async (
         e: React.MouseEvent<HTMLButtonElement> | null,
         filePath: string
     ) => {
-        const audioUrl = `${hostUrl}/api/tts/streamFile?filename=${encodeURIComponent(filePath)}`;
+        const audioUrl = genFullUrlAudio(filePath);
 
         setAudioUrl(audioUrl);
 
         // Phát audio ngay lập tức
-        const audioElement = new Audio(audioUrl);
+        // const audioElement = new Audio(audioUrl);
         try {
             //await audioElement.play();
             console.log("Audio is playing.");
@@ -125,6 +129,7 @@ function TextToSpeechClient() {
                     Gender: voice.Gender,
                     CountryName: "",
                     VoicePersonalities: voice.VoicePersonalities,
+                    ReviewAudio : voice.ReviewAudio,
                     TotalRequests: voice.TotalRequests,
                 });
             });
@@ -183,6 +188,9 @@ function TextToSpeechClient() {
         });
         return response;
     }
+    function handleReviewAudioChange(reviewAudioUrl: string) {
+        setAudioUrl(genFullUrlAudio(reviewAudioUrl));
+    }
     return (
         <>
             {isLoading ? (
@@ -215,6 +223,7 @@ function TextToSpeechClient() {
                     onSpeedChange={(val) => setSpeed(parseFloat(val))}
                     onPitchChange={(val) => setPitch(parseFloat(val))}
                     onGenerate={handleGenerate}
+                    onReviewAudioChange={handleReviewAudioChange}
                 />
             </div>
             <div className="mb-8">
