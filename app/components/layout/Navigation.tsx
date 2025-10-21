@@ -59,7 +59,7 @@ export function Navigation() {
         Cookies.remove("token");
         Cookies.remove("userInfo");
         setUser(null);
-        router.push("/");
+        window.location.reload();
     };
     return (
         <nav className="sticky top-0 px-0 py-5 border-b border-solid backdrop-blur-[20px] bg-neutral-10 bg-opacity-80 border-b-stone-100 border-b-opacity-10 z-[100]">

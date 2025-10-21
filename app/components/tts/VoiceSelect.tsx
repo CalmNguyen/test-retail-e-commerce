@@ -96,6 +96,9 @@ export function VoiceSelect({
                       {o.VoicePersonalities}
                     </div>
                   )}
+                  <div
+                    title="Total uses in the last 7 days"
+                    className="text-xs text-gray-500 font-normal ml-2">({o.TotalRequests} uses)</div>
                 </div>
               </button>
             </div>

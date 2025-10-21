@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Navigation } from "./components/Navigation";
-import { Footer } from "./components/Footer";
-import ShareMenu from "./components/ShareMenu";
+import { Navigation } from "./components/layout/Navigation";
+import { Footer } from "./components/layout/Footer";
+import ShareMenu from "./components/shareButton/ShareMenu";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     "english tts",
   ],
   alternates: {
-    canonical: "https://ttsforfree.com/",
+    canonical: "https://ttsforfree.com",
   },
   openGraph: {
     title: "Free Text to Speech | TTSForFree",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/og/ttsforfree-og.jpg",
+        url: "/images/ttsforfree-og.jpg",
         width: 1200,
         height: 630,
         alt: "TTSForFree – Text to Speech Online",
@@ -76,12 +76,12 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Free Text to Speech Online | TTSForFree",
     description: "Free, fast, and multilingual text-to-speech converter.",
-    images: ["/og/ttsforfree-og.jpg"],
+    images: ["/images/ttsforfree-og.jpg"],
   },
   icons: {
     icon: "/ico/logo.ico",
     shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    apple: "/images/logo.webp",
   },
   applicationName: "TTSForFree",
   robots: { index: true, follow: true },
@@ -104,26 +104,6 @@ export default function RootLayout({
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
           data-ad-client="ca-pub-4386366125386608"
         ></script>
-        {/* {typeof window !== "undefined" && window.location.hostname === "ttsforfree.com" && (
-          <>
-            <script
-              async
-              src="https://www.googletagmanager.com/gtag/js?id=G-NZNJG78BQM"
-            ></script>
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `
-          window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('js', new Date());
-          gtag('config', 'G-NZNJG78BQM', {
-            page_path: window.location.pathname,
-          });
-        `,
-              }}
-            />
-          </>
-        )} */}
 
         {/* <!-- Google tag (gtag.js) --> */}
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-NZNJG78BQM"></script>

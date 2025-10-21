@@ -1,4 +1,4 @@
-import { FeatureSectionOcr } from "../components/FeatureSectionOcr";
+import { FeatureSectionOcr } from "./components/FeatureSectionOcr";
 import Ocr from "./components/Index";
 type UploadedImage = {
   url: string;

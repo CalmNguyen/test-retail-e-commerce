@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from "react";
 import { SearchableSelect } from "./SearchableSelect";
 import AudioPlayer from 'react-audio-player';
-import { Language, Voice } from "../model/tts.model";
+import { Language, Voice } from "../../model/tts.model";
 import { VoiceSelect } from "./VoiceSelect";
 
 interface VoiceControlsSectionProps {

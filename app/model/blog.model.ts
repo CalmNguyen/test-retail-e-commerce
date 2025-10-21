@@ -12,6 +12,7 @@ export interface BlogViewModel {
     CreatedByName?: string | null;
     MetaDescription?: string | null;
     MetaTitle?: string | null;
+    Tags?: string | null;
 }
 
 export interface Post {

@@ -12,6 +12,7 @@ export interface Voice {
     Gender: string;
     CountryName: string;
     VoicePersonalities: string;
+    TotalRequests: number | 0;
 }
 
 export interface VoiceMap {

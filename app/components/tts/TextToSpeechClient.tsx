@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { secureAxiosRequestClient } from "../utils/secureAxiosRequest.client";
-import { Language, Voice } from "../model/tts.model";
+import { secureAxiosRequestClient } from "../../utils/secureAxiosRequest.client";
+import { Language, Voice } from "../../model/tts.model";
 import * as signalR from '@microsoft/signalr';
-import { BASE_URL } from "../lib/api";
-import { LoadingOverlay } from "../BaseComponents/LoadingSpinner";
+import { BASE_URL } from "../../lib/api";
+import { LoadingOverlay } from "../../BaseComponents/LoadingSpinner";
 import { TextInputSection } from "./TextInputSection";
 import { VoiceControlsSection } from "./VoiceControlsSection";
+import TTSHistory from "./TTSHistory";
 
 function TextToSpeechClient() {
     const [text, setText] = useState<string>("");
@@ -124,6 +125,7 @@ function TextToSpeechClient() {
                     Gender: voice.Gender,
                     CountryName: "",
                     VoicePersonalities: voice.VoicePersonalities,
+                    TotalRequests: voice.TotalRequests,
                 });
             });
             if (maxLengthVoice.data.Data != 0)
@@ -191,13 +193,12 @@ function TextToSpeechClient() {
             ) : (
                 ""
             )}
-            <div className="grid gap-4 md:gap-12 mb-16 grid-cols-[1fr_1fr]">
+            <div className="grid gap-4 md:gap-12 mb-0 grid-cols-[1fr_1fr]">
                 <TextInputSection
                     text={text}
                     maxChars={maxChars}
                     onTextChange={setText}
                 />
-
                 <VoiceControlsSection
                     selectedLanguage={selectedLanguage}
                     selectedVoice={selectedVoice}
@@ -215,6 +216,9 @@ function TextToSpeechClient() {
                     onPitchChange={(val) => setPitch(parseFloat(val))}
                     onGenerate={handleGenerate}
                 />
+            </div>
+            <div className="mb-8">
+                <TTSHistory hostUrl={hostUrl} />
             </div>
         </>
     )

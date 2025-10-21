@@ -13,7 +13,7 @@ const faqLd = {
       name: "Can I create a video from very long text?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. You can log in to generate longer text (up to 100,000 characters)."
+        text: "Yes. You can log in to generate longer text (up to 20,000 characters)."
       }
     },
     {
@@ -75,7 +75,7 @@ export function FeatureSection() {
 
         <div className="space-y-6">
             <div>
-            <p className="font-[600]">Q: Can I create a video from very long text (e.g., 100,000 characters)?</p>
+            <p className="font-[600]">Q: Can I create a video from very long text (e.g., 20,000 characters)?</p>
             <p className="text-sm text-neutral-600 mt-1">
               A: Yes. You can login to try generate more characters
             </p>

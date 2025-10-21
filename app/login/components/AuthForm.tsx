@@ -119,7 +119,7 @@ const AuthForm: React.FC = () => {
                                 data: { token: response.credential }
                             }
                         );
-                        await proccessCheckLogin(response);
+                        await proccessCheckLogin(res);
                     } catch (err) {
                         console.error("Lỗi khi gửi token tới server:", err);
                     }
