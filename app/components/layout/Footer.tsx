@@ -44,7 +44,7 @@ export function Footer() {
         <FooterLinkSection
           title="About"
           links={[
-            { name: "Company", url: "/about-us" },
+            { name: "About us", url: "/about-us" },
             { name: "Blog", url: "/blogs" },
             { name: "Careers", url: "/careers" },
           ]}
@@ -60,7 +60,7 @@ export function Footer() {
         <FooterLinkSection
           title="Help"
           links={[
-            { name: "Documentation", url: "/docs" },
+            { name: "Developer document", url: "/docs" },
             { name: "Support", url: "/contact" },
             { name: "Contact Us", url: "/contact" },
           ]}

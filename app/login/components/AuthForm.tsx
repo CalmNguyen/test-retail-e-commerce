@@ -28,35 +28,31 @@ const AuthForm: React.FC = () => {
     };
     const proccessCheckLogin = async (response: any) => {
         if (response.data.ID >= 1) {
-                const token = response.data.SessionKey;
-                const userInfo = response.data.UserInfo;
+            const token = response.data.SessionKey;
+            const refreshToken = response.data.RefreshKey;
+            const userInfo = response.data.UserInfo;
 
-                // 1️⃣ Lưu vào localStorage
-                localStorage.setItem("token", token);
-                localStorage.setItem("userInfo", JSON.stringify(userInfo));
+            // 1️⃣ Lưu vào localStorage
+            localStorage.setItem("token", token);
+            localStorage.setItem("refreshToken", refreshToken);
+            localStorage.setItem("userInfo", JSON.stringify(userInfo));
+            localStorage.setItem("userId", userInfo?.UserId);
 
-                // 2️⃣ Lưu vào cookie (1 ngày)
-                Cookies.set("token", token, { expires: 1, secure: true, sameSite: "strict" });
-                Cookies.set("userInfo", JSON.stringify(userInfo), { expires: 1, secure: true, sameSite: "strict" });
-                window.dispatchEvent(new Event("storage"));
+            // 2️⃣ Lưu vào cookie (1 ngày)
+            Cookies.set("token", token, { expires: 1, secure: true, sameSite: "strict" });
+            Cookies.set("userId", userInfo?.UserId, { expires: 1, secure: true, sameSite: "strict" });
+            Cookies.set("refreshToken", refreshToken, { expires: 1, secure: true, sameSite: "strict" });
+            Cookies.set("userInfo", JSON.stringify(userInfo), { expires: 1, secure: true, sameSite: "strict" });
+            window.dispatchEvent(new Event("storage"));
 
-                // localStorage.setItem("token", response.data.SessionKey);
-                // // 3️⃣ Lưu token vào cookie
-                // Cookies.set("token", token, {
-                //     expires: 1,
-                //     secure: true,
-                //     sameSite: "strict",
-                // });
-                // dispatch(setUser(response.data));
+            toast.success(response.data.Message);
+            window.location.reload();
 
-                toast.success("Đăng nhập thành công!");
-                window.location.reload();
-
-                if (window.history.length > 1) router.back();
-                else router.push("/");
-            } else {
-                toast.error("Đăng nhập thất bại, không có token.");
-            }
+            if (window.history.length > 1) router.back();
+            else router.push("/");
+        } else {
+            toast.error(response.data.Message);
+        }
     }
     const handleLogin = async (formData: LoginFormData) => {
         try {
@@ -66,7 +62,7 @@ const AuthForm: React.FC = () => {
             await proccessCheckLogin(response);
         } catch (error: any) {
             console.error("Login error:", error?.response?.data?.message || error.message);
-            toast.error("Đăng nhập thất bại!");
+            toast.error("Login error!");
         } finally {
             setisLoading(false);
         }
@@ -88,11 +84,11 @@ const AuthForm: React.FC = () => {
             if (response.data.ID >= 0) {
                 window.location.href = "/login";
             } else {
-                console.error("Đăng ký thất bại");
+                console.error("Register error:", response.data.Message);
             }
         } catch (error: any) {
             console.error("Login error:", error?.response?.data?.message || error.message);
-            alert("Đăng nhập thất bại: " + (error?.response?.data?.message || "Lỗi hệ thống"));
+            alert("Register error: " + (error?.response?.data?.message || "System error"));
         }
     };
 
@@ -121,9 +117,9 @@ const AuthForm: React.FC = () => {
                         );
                         await proccessCheckLogin(res);
                     } catch (err) {
-                        console.error("Lỗi khi gửi token tới server:", err);
+                        console.error("System error:", err);
                     }
-                    finally { setisLoading(false);}
+                    finally { setisLoading(false); }
                 },
             });
 

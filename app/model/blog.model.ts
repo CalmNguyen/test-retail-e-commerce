@@ -13,6 +13,9 @@ export interface BlogViewModel {
     MetaDescription?: string | null;
     MetaTitle?: string | null;
     Tags?: string | null;
+    LikeCount?: number | 0;
+    DislikeCount?: number | 0;
+    ViewCount?: number | 0;
 }
 
 export interface Post {

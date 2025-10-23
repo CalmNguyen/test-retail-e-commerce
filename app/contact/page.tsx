@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="max-w-3xl mx-auto p-6">
+    <main className="max-w-3xl mx-auto p-6 text-gray-800">
       <h1 className="text-3xl font-bold mb-4">Contact Us</h1>
       <p className="mb-4">
         If you have any questions, concerns, or requests regarding our{" "}

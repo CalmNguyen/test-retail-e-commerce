@@ -55,8 +55,10 @@ export function Navigation() {
 
     const handleLogout = () => {
         localStorage.removeItem("token");
+        localStorage.removeItem("refreshToken");
         localStorage.removeItem("userInfo");
         Cookies.remove("token");
+        Cookies.remove("refreshToken");
         Cookies.remove("userInfo");
         setUser(null);
         window.location.reload();

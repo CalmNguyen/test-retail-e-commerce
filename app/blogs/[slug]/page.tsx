@@ -4,12 +4,13 @@ import { BASE_URL } from "@/app/lib/api";
 import BlogClient from "./BlogClient";
 import { BlogViewModel } from "@/app/model/blog.model";
 import BlogListLazy from "./BlogListLazy";
+import HelpfulFeedback from "./component/HelpfulFeedback";
 export async function generateMetadata({ params }: any) {
     const { slug } = await params;
 
     try {
         const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/detail?slug=${slug}`);
-        const blog : BlogViewModel = response.data?.Data;
+        const blog: BlogViewModel = response.data?.Data;
 
         return {
             title: blog?.MetaTitle ?? "Blog detail",
@@ -54,6 +55,14 @@ export default async function BlogDetailPage({ params }: any) {
         return (
             <div className="max-w-3xl mx-auto px-3">
                 <BlogClient blog={blog} />
+                <HelpfulFeedback
+                    slug={blog.Slug}
+                    initialCounts={{
+                        likes: blog.LikeCount ?? 0, // map to your model fields if available
+                        dislikes: blog.DislikeCount ?? 0,
+                    }}
+                    className="mt-10"
+                />
                 <BlogListLazy slug={slug} />
             </div>
         );

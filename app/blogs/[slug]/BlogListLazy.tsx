@@ -5,9 +5,9 @@ import { BlogViewModel } from "@/app/model/blog.model";
 import { BASE_URL } from "@/app/lib/api";
 import { secureAxiosRequestClient } from "@/app/utils/secureAxiosRequest.client";
 
-type Props = { slug: string };
+type Props = { slug: string, pageName?: string };
 
-export default function BlogListLazy({ slug }: Props) {
+export default function BlogListLazy({ slug, pageName = "blogs" }: Props) {
   const [posts, setPosts] = useState<BlogViewModel[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const calledRef = useRef(false); // <- tránh gọi 2 lần
@@ -18,7 +18,7 @@ export default function BlogListLazy({ slug }: Props) {
 
     const fetchList = async () => {
       try {
-        const response = await secureAxiosRequestClient(`${BASE_URL}/api/blogs/getlist`);
+        const response = await secureAxiosRequestClient(`${BASE_URL}/api/${pageName}/getlist`);
         const list: BlogViewModel[] = response.data.Data || [];
         setPosts(list.filter(b => b.Slug !== slug));
       } catch (err) {

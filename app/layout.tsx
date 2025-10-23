@@ -4,6 +4,8 @@ import "./globals.css";
 import { Navigation } from "./components/layout/Navigation";
 import { Footer } from "./components/layout/Footer";
 import ShareMenu from "./components/shareButton/ShareMenu";
+// Quill theme
+import "react-quill-new/dist/quill.snow.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -106,7 +108,7 @@ export default function RootLayout({
         ></script>
 
         {/* <!-- Google tag (gtag.js) --> */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-NZNJG78BQM"></script>
+        {/* <script async src="https://www.googletagmanager.com/gtag/js?id=G-NZNJG78BQM"></script>
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -117,7 +119,7 @@ export default function RootLayout({
                 page_path: window.location.pathname});
             `,
           }}
-        />
+        /> */}
       </head>
 
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>

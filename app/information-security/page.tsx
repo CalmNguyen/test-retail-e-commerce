@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function InformationSecurityPage() {
   return (
-    <main className="max-w-3xl mx-auto p-6">
+    <main className="max-w-3xl mx-auto p-6 text-gray-800">
       <h1 className="text-3xl font-bold mb-4">Information Security</h1>
       <p className="mb-4">
         At <strong>TTS For Free</strong>, we take your data security seriously.

@@ -1,9 +1,9 @@
 import { BlogViewModel } from "@/app/model/blog.model";
 import Link from "next/link";
 
-export default function BlogCard({ blog }: { blog: BlogViewModel }) {
+export default function BlogCard({ blog, type }: { blog: BlogViewModel, type: string | "blogs" }) {
     return (
-        <Link href={`/blogs/${blog.Slug}`}>
+        <Link href={`/${type}/${blog.Slug}`}>
             <div className="rounded-lg shadow hover:shadow-xl transition overflow-hidden bg-white flex flex-col h-full">
                 <img
                     src={blog.Thumbnail ?? ""}
@@ -20,9 +20,8 @@ export default function BlogCard({ blog }: { blog: BlogViewModel }) {
 
                     <div className="mt-auto flex items-center justify-between gap-2">
                         <div className="text-xs text-gray-500">
-                            <p>{blog.Date} · {parseInt(blog.ReadTime)} min read</p>
+                            <p>{blog.Date} · {parseInt(blog.ReadTime)} min read · {blog.ViewCount} Views</p>
                         </div>
-
                         {/* Xem thêm */}
                         <span className="text-xs text-blue-500 hover:underline">Xem thêm</span>
                     </div>

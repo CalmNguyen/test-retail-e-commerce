@@ -162,12 +162,12 @@ export default function TTSHistory({
   }
   function formatDateToDDMMM(CreatedDate: string) {
     return new Date(CreatedDate).toLocaleString("en-GB", {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                      day: "2-digit",
-                      month: "short", // Jan, Feb, Mar...
-                      year: "2-digit",
-                    });
+      hour: "2-digit",
+      minute: "2-digit",
+      day: "2-digit",
+      month: "short", // Jan, Feb, Mar...
+      year: "2-digit",
+    });
   }
   return (
     <div className="mx-auto max-w-6xl p-4 text-black">
@@ -186,22 +186,56 @@ export default function TTSHistory({
       <form onSubmit={onSubmitFilter} className="mb-5 rounded-2xl border bg-white p-4 shadow-sm">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-6">
           <div className="sm:col-span-2">
-            <label className="mb-1 block text-sm font-medium">From</label>
-            <input type="date" value={fromDate} onChange={(e) => setFromDate(e.target.value)} className="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black/10" />
+            <label
+              htmlFor="fromDate"
+              className="mb-1 block text-sm font-medium"
+            >
+              From
+            </label>
+            <input
+              id="fromDate"
+              type="date"
+              value={fromDate}
+              onChange={(e) => setFromDate(e.target.value)}
+              className="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black/10"
+            />
           </div>
+
           <div className="sm:col-span-2">
-            <label className="mb-1 block text-sm font-medium">To</label>
-            <input type="date" value={toDate} onChange={(e) => setToDate(e.target.value)} className="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black/10" />
+            <label
+              htmlFor="toDate"
+              className="mb-1 block text-sm font-medium"
+            >
+              To
+            </label>
+            <input
+              id="toDate"
+              type="date"
+              value={toDate}
+              onChange={(e) => setToDate(e.target.value)}
+              className="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black/10"
+            />
           </div>
+
           <div className="sm:col-span-1">
-            <label className="mb-1 block text-sm font-medium">Page size</label>
-            <select value={pageSize} onChange={(e) => setPageSize(Number(e.target.value))} className="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black/10">
-              {[10, 20, 50, 100].map((n) => (<option key={n} value={n}>{n}</option>))}
+            <label
+              htmlFor="pageSize"
+              className="mb-1 block text-sm font-medium"
+            >
+              Page size
+            </label>
+            <select
+              id="pageSize"
+              value={pageSize}
+              onChange={(e) => setPageSize(Number(e.target.value))}
+              className="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black/10"
+            >
+              {[10, 20, 50, 100].map((n) => (
+                <option key={n} value={n}>
+                  {n}
+                </option>
+              ))}
             </select>
-          </div>
-          <div className="sm:col-span-1 flex items-end gap-2">
-            <button type="submit" className="w-full rounded-xl bg-black px-4 py-2 text-white shadow-sm hover:bg-black/90">Apply</button>
-            <button type="button" className="hidden rounded-xl border px-4 py-2 sm:block" onClick={() => { setFromDate(sevenDaysAgoIso); setToDate(todayIso); setPage(1); }}>Reset</button>
           </div>
         </div>
         <div className="mt-2 sm:hidden">
@@ -321,26 +355,26 @@ export default function TTSHistory({
                 <span className="rounded-full bg-gray-100 px-2 py-1 text-[11px]">{r.Voice}</span>
               </div>
               <div className="mb-2 text-sm text-gray-700 line-clamp-3" title={r.Text}>{r.Text}</div>
-             <div className="flex gap-2">
-  {/* Nút Play màu xanh */}
-  <button
-    className="flex-1 rounded-xl border border-green-500 text-green-600 px-3 py-2 text-sm font-medium hover:bg-green-50 transition-colors"
-    onClick={(e) => handlePlayAndDownload(e, r.FilePath, r.Id)}
-  >
-    🎧 Play
-  </button>
+              <div className="flex gap-2">
+                {/* Nút Play màu xanh */}
+                <button
+                  className="flex-1 rounded-xl border border-green-500 text-green-600 px-3 py-2 text-sm font-medium hover:bg-green-50 transition-colors"
+                  onClick={(e) => handlePlayAndDownload(e, r.FilePath, r.Id)}
+                >
+                  🎧 Play
+                </button>
 
-  {/* Nút Download màu đỏ */}
-  <button
-    className="flex-1 rounded-xl border border-red-500 text-red-600 px-3 py-2 text-sm font-medium hover:bg-red-50 transition-colors"
-    onClick={() => {
-      const url = `${hostUrl}/api/tts/streamFile?filename=${encodeURIComponent(r.FilePath)}`;
-      window.open(url, "_blank"); // 👈 mở tab mới thay vì tải trực tiếp
-    }}
-  >
-    📥 Download
-  </button>
-</div>
+                {/* Nút Download màu đỏ */}
+                <button
+                  className="flex-1 rounded-xl border border-red-500 text-red-600 px-3 py-2 text-sm font-medium hover:bg-red-50 transition-colors"
+                  onClick={() => {
+                    const url = `${hostUrl}/api/tts/streamFile?filename=${encodeURIComponent(r.FilePath)}`;
+                    window.open(url, "_blank"); // 👈 mở tab mới thay vì tải trực tiếp
+                  }}
+                >
+                  📥 Download
+                </button>
+              </div>
 
               {audioUrl && currentlyPlayingId === r.Id && (<audio controls className="mt-3 w-full" src={audioUrl} />)}
             </div>

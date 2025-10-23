@@ -111,6 +111,7 @@ export default function PostListSSR({ posts, loading = false }: Props) {
               <div className="flex flex-col items-start text-sm text-slate-600 space-y-1 justify-center">
                 <span>{post.Date}</span>
                 {post.ReadTime ? <span>{parseInt(post.ReadTime)} min read</span> : null}
+                <span>{post.ViewCount} views</span>
               </div>
             </div>
           </li>

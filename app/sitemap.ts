@@ -20,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: "https://ttsforfree.com/terms", lastModified: new Date() },
     { url: "https://ttsforfree.com/careers", lastModified: new Date() },
     { url: "https://ttsforfree.com/information-security", lastModified: new Date() },
+    { url: "https://ttsforfree.com/docs", lastModified: new Date() },
   ];
 
   return [
