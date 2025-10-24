@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { secureAxiosRequestClient } from "../../utils/secureAxiosRequest.client";
 import { Language, Voice } from "../../model/tts.model";
 import * as signalR from '@microsoft/signalr';
@@ -8,6 +8,7 @@ import { LoadingOverlay } from "../../BaseComponents/LoadingSpinner";
 import { TextInputSection } from "./TextInputSection";
 import { VoiceControlsSection } from "./VoiceControlsSection";
 import TTSHistory from "./TTSHistory";
+import { useHubEvent, useSignalR } from "@/app/lib/realtime/useSignalR";
 
 function TextToSpeechClient() {
     const [text, setText] = useState<string>("");
@@ -26,7 +27,7 @@ function TextToSpeechClient() {
     const [isLoading, setIsLoading] = useState<boolean>(false);
 
     const connectionRef = useRef<signalR.HubConnection | null>(null);
-    const [connectionId, setConnectionId] = useState<string>("");
+    // const [connectionId, setConnectionId] = useState<string>("");
 
     const hostUrl = BASE_URL
 
@@ -53,52 +54,6 @@ function TextToSpeechClient() {
     };
 
 
-    useEffect(() => {
-        const connectSignalR = async () => {
-            const connection = new signalR.HubConnectionBuilder()
-                .withUrl(`${hostUrl}/notificationHub`)
-                .configureLogging(signalR.LogLevel.Information)
-                .build();
-
-            connectionRef.current = connection;
-
-            connection.onclose(async () => {
-                await startConnection(connection);
-            });
-
-            await startConnection(connection);
-        };
-
-        const startConnection = async (connection: signalR.HubConnection) => {
-            try {
-                await connection.start();
-                connection.on("ReceiveTTSResult", async (data) => {
-                    console.log("📥 Received TTS result......:", data);
-
-                    if (data?.filePath) {
-                        await handlePlayAndDownload(null, data.filePath)
-                    }
-                    setIsLoading(false);
-                });
-
-                // Gọi đến server để lấy connectionId
-                const id = await connection.invoke<string>("GetConnectionId");
-                setConnectionId(id);
-            } catch (err) {
-                console.error("Connection error:", err);
-                setTimeout(() => startConnection(connection), 5000);
-            }
-        };
-
-        // Chỉ chạy trên client
-        if (typeof window !== 'undefined') {
-            connectSignalR();
-        }
-
-        return () => {
-            connectionRef.current?.stop();
-        };
-    }, []);
 
     const fetchData = async () => {
         try {
@@ -129,7 +84,7 @@ function TextToSpeechClient() {
                     Gender: voice.Gender,
                     CountryName: "",
                     VoicePersonalities: voice.VoicePersonalities,
-                    ReviewAudio : voice.ReviewAudio,
+                    ReviewAudio: voice.ReviewAudio,
                     TotalRequests: voice.TotalRequests,
                 });
             });
@@ -165,26 +120,60 @@ function TextToSpeechClient() {
 
 
 
-    async function handleGenerate() {
-        // In a real implementation, this would call an API to generate the speech
-        // For now, we'll just simulate it with a mock URL
-        setIsLoading(true)
+    // async function handleGenerate() {
+    //     // In a real implementation, this would call an API to generate the speech
+    //     // For now, we'll just simulate it with a mock URL
+    //     setIsLoading(true)
 
-        var data = {
+    //     var data = {
+    //         Texts: text,
+    //         Voice: selectedVoice,
+    //         Volume: volume,
+    //         Speed: speed,
+    //         Pitch: pitch,
+    //         ConnectionId: connectionId
+    //     }
+
+    //     const response = await secureAxiosRequestClient(`${hostUrl}/api/tts/create`, {
+    //         method: 'POST',
+    //         data,
+    //         headers: {
+    //             'Content-Type': 'application/json',
+    //         },
+    //     });
+    //     return response;
+    // }
+    const hubUrl = useMemo(() => `${hostUrl}/notificationHub`, [hostUrl]);
+    const { on, isConnected, connectionId, start } = useSignalR(hubUrl, { autoStart: true });
+    const canGenerate = () =>
+        isTextValid() && isConnected && !!connectionId;
+    // 2) Đăng ký event nhận kết quả (gọn + chống trùng)
+    useHubEvent(on, "ReceiveTTSResult", async (data: any) => {
+        console.log("📥 ReceiveTTSResult:", data);
+        if (data?.filePath) {
+            await handlePlayAndDownload(null, data.filePath);
+        }
+        setIsLoading(false);
+    });
+    async function handleGenerate() {
+        if (!canGenerate()) {
+            // thử start lại nếu chưa ready
+            await start();
+            if (!canGenerate()) return;
+        }
+        setIsLoading(true);
+        const data = {
             Texts: text,
             Voice: selectedVoice,
             Volume: volume,
             Speed: speed,
             Pitch: pitch,
-            ConnectionId: connectionId
-        }
-
+            ConnectionId: connectionId,
+        };
         const response = await secureAxiosRequestClient(`${hostUrl}/api/tts/create`, {
-            method: 'POST',
+            method: "POST",
             data,
-            headers: {
-                'Content-Type': 'application/json',
-            },
+            headers: { "Content-Type": "application/json" },
         });
         return response;
     }

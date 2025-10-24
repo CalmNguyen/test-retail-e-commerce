@@ -15,7 +15,7 @@ interface VoiceSelectProps {
 
 // ...imports
 
-export function VoiceSelect({...props}: VoiceSelectProps) {
+export function VoiceSelect({ ...props }: VoiceSelectProps) {
   const { options, value, onChange, onReviewAudioChange, placeholder = "Select Voice", disabled = false, className = "" } = props;
   const [search, setSearch] = useState("");
 
@@ -77,23 +77,22 @@ export function VoiceSelect({...props}: VoiceSelectProps) {
                       Play preview
                     </button> */}
                     <button
-  type="button"
-  onClick={(e) => {
-    if (!o.ReviewAudio) return; // ngắn gọn
-    e.stopPropagation();
-    onReviewAudioChange(o.ReviewAudio);
-  }}
-  disabled={disabled || !o.ReviewAudio}
-  className={`p-1 rounded flex gap-1 items-center text-xs 
-    ${
-      disabled || !o.ReviewAudio
-        ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-        : "bg-amber-100 text-gray-700 hover:bg-amber-200"
-    }`}
->
-  <Play size={14} />
-  Play preview
-</button>
+                      type="button"
+                      onClick={(e) => {
+                        if (!o.ReviewAudio) return; // ngắn gọn
+                        e.stopPropagation();
+                        onReviewAudioChange(o.ReviewAudio);
+                      }}
+                      disabled={disabled || !o.ReviewAudio}
+                      className={`p-1 rounded flex gap-1 items-center text-xs 
+    ${disabled || !o.ReviewAudio
+                          ? "bg-gray-300 text-gray-500 cursor-not-allowed"
+                          : "bg-amber-100 text-gray-700 hover:bg-amber-200"
+                        }`}
+                    >
+                      <Play size={14} />
+                      Play preview
+                    </button>
 
 
                     {o.VoicePersonalities && (
