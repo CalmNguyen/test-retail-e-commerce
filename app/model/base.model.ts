@@ -18,3 +18,6 @@ export interface BaseItemDropdownListResponse
     Name: string;
     Description?: string;
 }
+
+export type FaqItem = { q: string; a: string };
+export type Feature = { title: string; description: string };

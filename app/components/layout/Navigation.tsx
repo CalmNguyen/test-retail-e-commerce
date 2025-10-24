@@ -94,12 +94,12 @@ export function Navigation() {
                         Image To Text
                     </a>
                     <a
-                        href="/chatai"
-                        className={`text-base no-underline ${isActive('/chatai/') ? "font-[610] text-stone-950" :
+                        href="/speech-to-text"
+                        className={`text-base no-underline ${isActive('/speech-to-text/') ? "font-[610] text-stone-950" :
                             "font-[510] text-neutral-400"
                             }`}
                     >
-                        Talk with AI
+                        Speech To Text
                     </a>
                     <a
                         href="/blogs"
@@ -222,10 +222,10 @@ export function Navigation() {
                             Image To Text
                         </a>
                         <a
-                            href="/chatai"
+                            href="/speech-to-text"
                             className="text-base no-underline font-[510] text-neutral-400 py-2"
                         >
-                            Talk with AI
+                            Speech To Text
                         </a>
                         <a
                             href="/blogs"

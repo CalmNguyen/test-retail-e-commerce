@@ -1,13 +1,25 @@
 import React from "react";
 import Script from "next/script";
+import FeatureCard from "@/app/BaseComponents/FeatureCard";
+import { FaqItem, Feature } from "@/app/model/base.model";
 
-interface FeatureCardProps {
-  title: string;
-  description: string;
-}
-
-type FaqItem = { q: string; a: string };
-
+const ttsFeatures: Feature[] = [
+  {
+    title: "1,500+ Voices",
+    description:
+      "Choose from a wide selection of natural-sounding voices across multiple languages and accents.",
+  },
+  {
+    title: "Free to Use",
+    description:
+      "Convert text to speech at no cost. Great for personal projects and small businesses.",
+  },
+  {
+    title: "Easy to Use",
+    description:
+      'Simple interface with customizable voice settings. Just paste your text and click "Generate" for high-quality audio.',
+  },
+];
 // Single source of truth for FAQ (render + JSON-LD)
 const faqData: FaqItem[] = [
   {
@@ -50,15 +62,6 @@ const faqLd = {
   })),
 };
 
-function FeatureCard({ title, description }: FeatureCardProps) {
-  return (
-    <article className="p-8 rounded-2xl border border-stone-400/10 bg-stone-200 text-stone-950">
-      <h3 className="mb-4 text-xl font-[510]">{title}</h3>
-      <p className="text-base text-stone-600">{description}</p>
-    </article>
-  );
-}
-
 export function FeatureSection() {
   return (
     <>
@@ -83,18 +86,9 @@ export function FeatureSection() {
 
       {/* Features */}
       <div className="grid gap-8 mb-16 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-        <FeatureCard
-          title="1,500+ Voices"
-          description="Choose from a wide selection of natural-sounding voices across multiple languages and accents."
-        />
-        <FeatureCard
-          title="Free to Use"
-          description="Convert text to speech at no cost. Great for personal projects and small businesses."
-        />
-        <FeatureCard
-          title="Easy to Use"
-          description='Simple interface with customizable voice settings. Just paste your text and click "Generate" for high-quality audio.'
-        />
+        {ttsFeatures.map((f, i) => (
+          <FeatureCard key={i} title={f.title} description={f.description} />
+        ))}
       </div>
 
       {/* FAQ */}

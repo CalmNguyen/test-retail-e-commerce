@@ -8,19 +8,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const blogs = response.data?.Data || [];
 
   const blogUrls = blogs.map((blog: any) => ({
-    url: `https://ttsforfree.com/blogs/${blog.Slug}`,
+    url: `https://ttsforfree.com/blogs/${blog.Slug}/`,
     lastModified: new Date(blog.UpdatedDate || blog.CreatedDate || Date.now()),
   }));
 
   const staticPages = [
-    { url: "https://ttsforfree.com/ocr", lastModified: new Date() },
-    { url: "https://ttsforfree.com/contact", lastModified: new Date() },
-    { url: "https://ttsforfree.com/about-us", lastModified: new Date() },
-    { url: "https://ttsforfree.com/privacy-policy", lastModified: new Date() },
-    { url: "https://ttsforfree.com/terms", lastModified: new Date() },
-    { url: "https://ttsforfree.com/careers", lastModified: new Date() },
-    { url: "https://ttsforfree.com/information-security", lastModified: new Date() },
-    { url: "https://ttsforfree.com/docs", lastModified: new Date() },
+    { url: "https://ttsforfree.com/speech-to-text/", lastModified: new Date() },
+    { url: "https://ttsforfree.com/ocr/", lastModified: new Date() },
+    { url: "https://ttsforfree.com/contact/", lastModified: new Date() },
+    { url: "https://ttsforfree.com/about-us/", lastModified: new Date() },
+    { url: "https://ttsforfree.com/privacy-policy/", lastModified: new Date() },
+    { url: "https://ttsforfree.com/terms/", lastModified: new Date() },
+    { url: "https://ttsforfree.com/careers/", lastModified: new Date() },
+    { url: "https://ttsforfree.com/information-security/", lastModified: new Date() },
+    { url: "https://ttsforfree.com/docs/", lastModified: new Date() },
+    { url: "https://ttsforfree.com/blogs/", lastModified: new Date() },
   ];
 
   return [

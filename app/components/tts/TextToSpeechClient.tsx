@@ -9,6 +9,7 @@ import { TextInputSection } from "./TextInputSection";
 import { VoiceControlsSection } from "./VoiceControlsSection";
 import TTSHistory from "./TTSHistory";
 import { useHubEvent, useSignalR } from "@/app/lib/realtime/useSignalR";
+import { toast } from "react-toastify";
 
 function TextToSpeechClient() {
     const [text, setText] = useState<string>("");
@@ -156,26 +157,42 @@ function TextToSpeechClient() {
         setIsLoading(false);
     });
     async function handleGenerate() {
-        if (!canGenerate()) {
-            // thử start lại nếu chưa ready
-            await start();
-            if (!canGenerate()) return;
+        try {
+            if (!canGenerate()) {
+                // thử start lại nếu chưa ready
+                await start();
+                if (!canGenerate()) return;
+            }
+            setIsLoading(true);
+            const data = {
+                Texts: text,
+                Voice: selectedVoice,
+                Volume: volume,
+                Speed: speed,
+                Pitch: pitch,
+                ConnectionId: connectionId,
+            };
+            const response = await secureAxiosRequestClient(`${hostUrl}/api/tts/create`, {
+                method: "POST",
+                data,
+                headers: { "Content-Type": "application/json" },
+            });
+            if (response.data.Id < 1) {
+                setIsLoading(false);
+                toast.error(response.data.Message);
+            }
+            else if(response.data.Id >= 1 && response.data.Data){
+                setIsLoading(false);
+                handleReviewAudioChange(response.data.Data)
+            }
+            return response;
         }
-        setIsLoading(true);
-        const data = {
-            Texts: text,
-            Voice: selectedVoice,
-            Volume: volume,
-            Speed: speed,
-            Pitch: pitch,
-            ConnectionId: connectionId,
-        };
-        const response = await secureAxiosRequestClient(`${hostUrl}/api/tts/create`, {
-            method: "POST",
-            data,
-            headers: { "Content-Type": "application/json" },
-        });
-        return response;
+        catch (error) {
+            setIsLoading(false);
+            toast.error("Error generating speech: " + error);
+        }
+        finally {
+        }
     }
     function handleReviewAudioChange(reviewAudioUrl: string) {
         setAudioUrl(genFullUrlAudio(reviewAudioUrl));
@@ -190,31 +207,39 @@ function TextToSpeechClient() {
             ) : (
                 ""
             )}
-            <div className="grid gap-4 md:gap-12 mb-0 grid-cols-[1fr_1fr]">
-                <TextInputSection
-                    text={text}
-                    maxChars={maxChars}
-                    onTextChange={setText}
-                />
-                <VoiceControlsSection
-                    selectedLanguage={selectedLanguage}
-                    selectedVoice={selectedVoice}
-                    volume={volume}
-                    speed={speed}
-                    pitch={pitch}
-                    audioUrl={audioUrl}
-                    languages={languages}
-                    getVoicesForLanguage={getVoicesForLanguage}
-                    isTextValid={isTextValid()}
-                    onLanguageChange={setSelectedLanguage}
-                    onVoiceChange={setSelectedVoice}
-                    onVolumeChange={(val) => setVolume(parseFloat(val))}
-                    onSpeedChange={(val) => setSpeed(parseFloat(val))}
-                    onPitchChange={(val) => setPitch(parseFloat(val))}
-                    onGenerate={handleGenerate}
-                    onReviewAudioChange={handleReviewAudioChange}
-                />
+            <div className="grid gap-4 md:gap-12 mb-0 grid-cols-1 md:grid-cols-2">
+                {/* Text input luôn đứng trước */}
+                <div className="order-1 md:order-none">
+                    <TextInputSection
+                        text={text}
+                        maxChars={maxChars}
+                        onTextChange={setText}
+                    />
+                </div>
+
+                {/* Voice controls: mobile đưa xuống cuối */}
+                <div className="order-2 md:order-none">
+                    <VoiceControlsSection
+                        selectedLanguage={selectedLanguage}
+                        selectedVoice={selectedVoice}
+                        volume={volume}
+                        speed={speed}
+                        pitch={pitch}
+                        audioUrl={audioUrl}
+                        languages={languages}
+                        getVoicesForLanguage={getVoicesForLanguage}
+                        isTextValid={isTextValid()}
+                        onLanguageChange={setSelectedLanguage}
+                        onVoiceChange={setSelectedVoice}
+                        onVolumeChange={(val) => setVolume(parseFloat(val))}
+                        onSpeedChange={(val) => setSpeed(parseFloat(val))}
+                        onPitchChange={(val) => setPitch(parseFloat(val))}
+                        onGenerate={handleGenerate}
+                        onReviewAudioChange={handleReviewAudioChange}
+                    />
+                </div>
             </div>
+
             <div className="mb-8">
                 <TTSHistory hostUrl={hostUrl} />
             </div>

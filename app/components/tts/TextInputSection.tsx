@@ -17,7 +17,7 @@ export function TextInputSection({
         <div>
             <textarea
                 placeholder="Enter text to convert to speech..."
-                className="p-4 w-full text-base rounded-lg border-[0.5px] border-solid resize-none bg-stone-50 border-stone-400 border-opacity-50 h-[348px] text-stone-900 focus:outline-none focus:border-[0.5px] focus:border-black/50"
+                className="p-4 w-full text-base rounded-lg border-[0.5px] border-solid resize-none border-stone-400 border-opacity-50 h-[200px] sm:h-[300px] md:h-[348px] lg:h-[400px] bg-gray-100 text-stone-900 focus:outline-none focus:border-[0.5px] focus:border-black/50"
                 value={text}
                 onInput={(event) =>
                     onTextChange((event.target as HTMLTextAreaElement).value)

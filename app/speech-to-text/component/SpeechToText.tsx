@@ -3,9 +3,9 @@
 
 import { useEffect, useState } from 'react';
 import * as signalR from '@microsoft/signalr';
-import useSpeechToText from './hooks/useSpeechToText';
+import useSpeechToText from '../../hooks/useSpeechToText';
 
-export default function ChatPage() {
+export default function SpeechToText() {
     const [messages, setMessages] = useState<string[]>([]);
     const [connection, setConnection] = useState<signalR.HubConnection | null>(null);
 
