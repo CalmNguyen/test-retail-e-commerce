@@ -88,9 +88,12 @@ const ImageDropzone: React.FC<ImageDropzoneProps> = ({ onFiles, disabled }) => {
       aria-disabled={disabled}
     >
       <p className="text-sm text-gray-600">
-        Kéo & thả ảnh vào đây, hoặc bấm để chọn file
+        Drag & drop an image here, or click to select a file
       </p>
-      <p className="text-xs text-gray-400 mt-1">Hỗ trợ: JPG, PNG, WEBP…</p>
+      <p className="text-xs text-gray-400 mt-1">
+        Supported formats: JPG, PNG, WEBP…
+      </p>
+
     </div>
   );
 };

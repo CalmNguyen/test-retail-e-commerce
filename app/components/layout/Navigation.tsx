@@ -10,49 +10,125 @@ export function Navigation() {
 
     // const user = useSelector((state: RootState) => state.user);
 
-    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    // const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    // const router = useRouter();
+    // const pathname = usePathname();
+
+    // const handleLoginClick = () => {
+    //     router.push('/login');
+    // };
+    // const isActive = (href: string) => {
+    //     // console.log('Current pathname:', pathname, 'Checking href:', href);
+    //     if (href === "/") return pathname === "/";
+    //     return pathname?.startsWith(href);
+    // };
+    // const [user, setUser] = useState<any>(null);
+    // useEffect(() => {
+    //     const loadUser = () => {
+    //         const storedUser = localStorage.getItem("userInfo");
+    //         if (storedUser) {
+    //             setUser(JSON.parse(storedUser));
+    //         } else {
+    //             const cookieUser = Cookies.get("userInfo");
+    //             if (cookieUser) setUser(JSON.parse(cookieUser));
+    //             else setUser(null);
+    //         }
+    //     };
+
+    //     loadUser();
+
+    //     // 🔁 Lắng nghe thay đổi từ localStorage (khi login/logout)
+    //     const handleStorageChange = (event: StorageEvent) => {
+    //         if (event.key === "userInfo") {
+    //             loadUser();
+    //         }
+    //     };
+    //     window.addEventListener("storage", handleStorageChange);
+    //     console.log("User info updated from storage event.");
+
+    //     // Dọn event khi unmount
+    //     return () => {
+    //         window.removeEventListener("storage", handleStorageChange);
+    //     };
+    // }, []);
+
+
+    // const handleLogout = () => {
+    //     localStorage.removeItem("token");
+    //     localStorage.removeItem("refreshToken");
+    //     localStorage.removeItem("userInfo");
+    //     Cookies.remove("token");
+    //     Cookies.remove("refreshToken");
+    //     Cookies.remove("userInfo");
+    //     setUser(null);
+    //     window.location.reload();
+    // };
     const router = useRouter();
     const pathname = usePathname();
 
-    const handleLoginClick = () => {
-        router.push('/login');
-    };
-    const isActive = (href: string) => {
-        // console.log('Current pathname:', pathname, 'Checking href:', href);
-        if (href === "/") return pathname === "/";
-        return pathname?.startsWith(href);
-    };
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [user, setUser] = useState<any>(null);
-    useEffect(() => {
-        const loadUser = () => {
-            const storedUser = localStorage.getItem("userInfo");
-            if (storedUser) {
-                setUser(JSON.parse(storedUser));
-            } else {
-                const cookieUser = Cookies.get("userInfo");
-                if (cookieUser) setUser(JSON.parse(cookieUser));
-                else setUser(null);
-            }
-        };
 
+    const getUser = () => {
+        try {
+            const ls = localStorage.getItem("userInfo");
+            if (ls) return JSON.parse(ls);
+            const ck = Cookies.get("userInfo");
+            return ck ? JSON.parse(ck) : null;
+        } catch {
+            return null;
+        }
+    };
+
+    useEffect(() => {
+        const loadUser = () => setUser(getUser());
         loadUser();
 
-        // 🔁 Lắng nghe thay đổi từ localStorage (khi login/logout)
-        const handleStorageChange = (event: StorageEvent) => {
-            if (event.key === "userInfo") {
+        // 1) Cùng tab: custom event do trang /login phát ra sau khi set token
+        const onAuthChanged = (e: any) => setUser(e?.detail?.user ?? getUser());
+
+        // 2) Cross-tab fallback: storage chỉ bắn ở tab khác
+        const onStorage = (ev: StorageEvent) => {
+            if (
+                ev.key === "userInfo" ||
+                ev.key === "token" ||
+                ev.key === "refreshToken" ||
+                ev.key === null /* clear all */
+            ) {
                 loadUser();
             }
         };
-        window.addEventListener("storage", handleStorageChange);
-        console.log("User info updated from storage event.");
 
-        // Dọn event khi unmount
+        // 3) Đa tab ổn định: BroadcastChannel
+        let bc: BroadcastChannel | null = null;
+        try {
+            bc = new BroadcastChannel("auth");
+            bc.onmessage = (msg) => {
+                if (msg?.data?.type === "login" || msg?.data?.type === "logout") {
+                    loadUser();
+                }
+            };
+        } catch { }
+
+        window.addEventListener("auth:changed", onAuthChanged as any);
+        window.addEventListener("storage", onStorage);
+
         return () => {
-            window.removeEventListener("storage", handleStorageChange);
+            window.removeEventListener("auth:changed", onAuthChanged as any);
+            window.removeEventListener("storage", onStorage);
+            bc?.close();
         };
     }, []);
 
+    const handleLoginClick = () => {
+        // Đưa người dùng quay về trang hiện tại sau khi login
+        router.push(`/login?returnTo=${encodeURIComponent(pathname || "/")}`);
+    };
 
+    const isActive = (href: string) => {
+        if (href === "/") return pathname === "/";
+        return pathname?.startsWith(href);
+    };
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("refreshToken");
@@ -63,6 +139,28 @@ export function Navigation() {
         setUser(null);
         window.location.reload();
     };
+    // const handleLogout = () => {
+    //     // Xoá session
+    //     localStorage.removeItem("token");
+    //     localStorage.removeItem("refreshToken");
+    //     localStorage.removeItem("userInfo");
+    //     Cookies.remove("token");
+    //     Cookies.remove("refreshToken");
+    //     Cookies.remove("userInfo");
+
+    //     setUser(null);
+
+    //     // Phát tín hiệu cho cùng tab & đa tab
+    //     window.dispatchEvent(new CustomEvent("auth:changed", { detail: { user: null } }));
+    //     try {
+    //         const bc = new BroadcastChannel("auth");
+    //         bc.postMessage({ type: "logout" });
+    //         bc.close();
+    //     } catch { }
+
+    //     // Làm tươi data (nếu có Server Components phụ thuộc cookie)
+    //     router.refresh();
+    // };
     return (
         <nav className="sticky top-0 px-0 py-5 border-b border-solid backdrop-blur-[20px] bg-neutral-10 bg-opacity-80 border-b-stone-100 border-b-opacity-10 z-[100]">
             <div className="w-full flex justify-between items-center px-6 py-0 mx-auto my-0 max-w-screen-lg cursor-pointer">

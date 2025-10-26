@@ -4,7 +4,6 @@ import * as React from "react";
 import { useState, useEffect } from "react";
 import LoginForm from "./LoginForm";
 import RegisterForm from "./RegisterForm";
-import axios from "axios";
 import { BASE_URL } from "@/app/lib/api";
 import { authService } from "@/app/service/authService";
 import { toast, ToastContainer } from "react-toastify";
@@ -44,9 +43,13 @@ const AuthForm: React.FC = () => {
             Cookies.set("refreshToken", refreshToken, { expires: 1, secure: true, sameSite: "strict" });
             Cookies.set("userInfo", JSON.stringify(userInfo), { expires: 1, secure: true, sameSite: "strict" });
             window.dispatchEvent(new Event("storage"));
-
+            window.dispatchEvent(new CustomEvent("auth:changed", { detail: { user: userInfo } }));
+            try {
+                const bc = new BroadcastChannel("auth");
+                bc.postMessage({ type: "login", user: userInfo });
+                bc.close();
+            } catch { }
             toast.success(response.data.Message);
-            window.location.reload();
 
             if (window.history.length > 1) router.back();
             else router.push("/");

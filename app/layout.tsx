@@ -7,6 +7,7 @@ import ShareMenu from "./components/shareButton/ShareMenu";
 // Quill theme
 import "react-quill-new/dist/quill.snow.css";
 import { KEY_CLIENT_GA, KEY_CLIENT_GA_STATS } from "./lib/environment";
+import { ToastContainer } from "react-toastify";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -109,7 +110,7 @@ export default function RootLayout({
         ></script>
 
         {/* <!-- Google tag (gtag.js) --> */}
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${KEY_CLIENT_GA_STATS}`}></script>
+        {/* <script async src={`https://www.googletagmanager.com/gtag/js?id=${KEY_CLIENT_GA_STATS}`}></script>
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -120,10 +121,11 @@ export default function RootLayout({
                 page_path: window.location.pathname});
             `,
           }}
-        />
+        /> */}
       </head>
 
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <ToastContainer position="top-right" autoClose={3000} />
         <div className="min-h-screen bg-blue text-stone-50">
           <Navigation />
           {children}

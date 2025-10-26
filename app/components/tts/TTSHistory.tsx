@@ -1,5 +1,6 @@
 "use client";
 
+import { Pagination } from "@/app/BaseComponents/Pagination";
 import { secureAxiosRequestClient } from "@/app/utils/secureAxiosRequest.client";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
@@ -72,11 +73,11 @@ export default function TTSHistory({
     setLoading(true);
     setError(null);
     try {
-      const res: any = (await secureAxiosRequestClient(`${hostUrl}/api/tts/GetHistory`))?.data;
+      const res: any = (await secureAxiosRequestClient(`${hostUrl}/api/tts/GetHistory?page=${page}&pagesize=${pageSize}&fromdate=${fromDate}&todate=${toDate}`))?.data;
       if (res.Id !== 1) throw new Error(res.Message || "Failed to fetch");
       setItems(res.Data || []);
       setTotalRows(res.TotalRows || 0);
-      setTotalPages(res.TotalPages || 1);
+      setTotalPages(Math.ceil((res.TotalRows || 0) / (pageSize || 1)));
     } catch (err: any) {
       setError(err?.message || String(err));
     } finally {
@@ -86,7 +87,7 @@ export default function TTSHistory({
 
   useEffect(() => {
     fetchPage();
-  }, []);
+  }, [page]);
 
   // When date changes, reset to page 1
   useEffect(() => {
@@ -183,44 +184,86 @@ export default function TTSHistory({
       </div>
 
       {/* Filters Card */}
-      <form onSubmit={onSubmitFilter} className="mb-5 rounded-2xl border bg-white p-4 shadow-sm">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-6">
+      <form
+        onSubmit={onSubmitFilter}
+        className="mb-5 rounded-2xl border bg-white p-5 shadow-sm"
+      >
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-6">
+          {/* From date */}
           <div className="sm:col-span-2">
             <label
               htmlFor="fromDate"
-              className="mb-1 block text-sm font-medium"
+              className="mb-1 block text-sm font-semibold text-gray-700"
             >
               From
             </label>
-            <input
-              id="fromDate"
-              type="date"
-              value={fromDate}
-              onChange={(e) => setFromDate(e.target.value)}
-              className="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black/10"
-            />
+            <div className="relative">
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M8 7V3m8 4V3m-9 8h10m-9 8h8a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2z"
+                  />
+                </svg>
+              </span>
+              <input
+                id="fromDate"
+                type="date"
+                value={fromDate}
+                onChange={(e) => setFromDate(e.target.value)}
+                className="w-full rounded-xl border border-gray-300 bg-white pl-10 pr-3 py-2.5 text-sm text-gray-800 shadow-sm outline-none transition focus:border-gray-400 focus:ring-2 focus:ring-black/10"
+              />
+            </div>
           </div>
 
+          {/* To date */}
           <div className="sm:col-span-2">
             <label
               htmlFor="toDate"
-              className="mb-1 block text-sm font-medium"
+              className="mb-1 block text-sm font-semibold text-gray-700"
             >
               To
             </label>
-            <input
-              id="toDate"
-              type="date"
-              value={toDate}
-              onChange={(e) => setToDate(e.target.value)}
-              className="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black/10"
-            />
+            <div className="relative">
+              <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="h-5 w-5"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={1.5}
+                    d="M8 7V3m8 4V3m-9 8h10m-9 8h8a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2z"
+                  />
+                </svg>
+              </span>
+              <input
+                id="toDate"
+                type="date"
+                value={toDate}
+                onChange={(e) => setToDate(e.target.value)}
+                className="w-full rounded-xl border border-gray-300 bg-white pl-10 pr-3 py-2.5 text-sm text-gray-800 shadow-sm outline-none transition focus:border-gray-400 focus:ring-2 focus:ring-black/10"
+              />
+            </div>
           </div>
 
+          {/* Page size */}
           <div className="sm:col-span-1">
             <label
               htmlFor="pageSize"
-              className="mb-1 block text-sm font-medium"
+              className="mb-1 block text-sm font-semibold text-gray-700"
             >
               Page size
             </label>
@@ -228,7 +271,7 @@ export default function TTSHistory({
               id="pageSize"
               value={pageSize}
               onChange={(e) => setPageSize(Number(e.target.value))}
-              className="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-black/10"
+              className="w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-800 shadow-sm outline-none transition focus:border-gray-400 focus:ring-2 focus:ring-black/10"
             >
               {[10, 20, 50, 100].map((n) => (
                 <option key={n} value={n}>
@@ -237,11 +280,34 @@ export default function TTSHistory({
               ))}
             </select>
           </div>
+
+          {/* Apply button */}
+          <div className="flex items-end sm:col-span-1">
+            <button
+              type="submit"
+              className="w-full rounded-xl bg-black px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-neutral-800 active:scale-[0.98]"
+            >
+              Apply
+            </button>
+          </div>
         </div>
-        <div className="mt-2 sm:hidden">
-          <button type="button" className="w-full rounded-xl border px-4 py-2" onClick={() => { setFromDate(sevenDaysAgoIso); setToDate(todayIso); setPage(1); }}>Reset last 7 days</button>
+
+        {/* Reset button (mobile only) */}
+        <div className="mt-3 sm:hidden">
+          <button
+            type="button"
+            onClick={() => {
+              setFromDate(sevenDaysAgoIso);
+              setToDate(todayIso);
+              setPage(1);
+            }}
+            className="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
+          >
+            Reset last 7 days
+          </button>
         </div>
       </form>
+
       <div className="flex flex-col gap-4 my-4 w-full max-w-full overflow-hidden">
         {audioUrl && (
           <audio
@@ -258,6 +324,7 @@ export default function TTSHistory({
           <table className="w-full text-sm">
             <thead className="sticky top-0 z-10 bg-gray-50/90 backdrop-blur">
               <tr>
+                <th className="p-3 text-left font-medium">Order</th>
                 <th className="p-3 text-left font-medium">Time</th>
                 <th className="p-3 text-left font-medium">Voice</th>
                 <th className="p-3 text-left font-medium">Text</th>
@@ -268,6 +335,7 @@ export default function TTSHistory({
             <tbody>
               {loading && Array.from({ length: 6 }).map((_, i) => (
                 <tr key={`sk-${i}`} className="border-t">
+                  <td className="p-3"><div className="h-3 w-28 animate-pulse rounded bg-gray-100" /></td>
                   <td className="p-3"><div className="h-3 w-28 animate-pulse rounded bg-gray-100" /></td>
                   <td className="p-3"><div className="h-3 w-24 animate-pulse rounded bg-gray-100" /></td>
                   <td className="p-3"><div className="h-3 w-64 animate-pulse rounded bg-gray-100" /></td>
@@ -282,10 +350,11 @@ export default function TTSHistory({
                 </tr>
               )}
 
-              {items.map((r) => {
+              {items.map((r, index) => {
                 const badge = statusBadge(r.StatusId);
                 return (
                   <tr key={r.Id} className="border-t">
+                    <td className="p-3 align-top whitespace-nowrap">{index + 1 + ((page-1) * 10)}</td>
                     <td className="p-3 align-top whitespace-nowrap">{formatDateToDDMMM(r.CreatedDate)}</td>
                     <td className="p-3 align-top">
                       <span className="rounded-full bg-gray-100 px-2 py-1 text-xs">{r.Voice}</span>
@@ -381,15 +450,17 @@ export default function TTSHistory({
           );
         })}
       </div>
-
+<div className="mt-4 items-end flex justify-end">
+  <Pagination currentPage={page} totalPages={totalPages}  onPageChange={setPage}/>
+</div>
       {/* Pagination */}
-      <div className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
+      {/* <div className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
         <div className="text-sm text-gray-600">Page <b>{page}</b> / {Math.max(totalPages, 1)}</div>
         <div className="flex items-center gap-2">
           <button className="rounded-xl border px-3 py-1.5 disabled:opacity-50" disabled={!canPrev || loading} onClick={() => canPrev && setPage((p) => p - 1)}>Prev</button>
           <button className="rounded-xl border px-3 py-1.5 disabled:opacity-50" disabled={!canNext || loading} onClick={() => canNext && setPage((p) => p + 1)}>Next</button>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

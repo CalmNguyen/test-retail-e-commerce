@@ -33,7 +33,7 @@ export function TextInputSection({
                 <span>{text.length}</span>
                 <span>/</span>
                 <span>{maxChars}</span>
-                <span> characters</span>
+                <span> characters. (Login to generate longer voice files)</span>
             </div>
             <div
                 className="mt-2 text-sm"

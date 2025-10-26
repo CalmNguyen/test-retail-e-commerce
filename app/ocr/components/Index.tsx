@@ -5,23 +5,62 @@ import Button from "./ui/button";
 import ResultsList from "./ResultsList";
 import { UploadedImage, uploadFilesToCdn, validateImages } from "@/app/utils/cdn";
 import { useOcr } from "../hooks/use-ocr";
-import { log } from "console";
 import { logEvent } from "@/app/lib/ga";
+import Cookies from "js-cookie";
+import { toast } from "react-toastify";
 
-export default function Ocr(){
-    const [localFiles, setLocalFiles] = useState<File[]>([]);
+export default function Ocr() {
+  const [user, setUser] = useState<any>(null);
+  useEffect(() => {
+    const loadUser = () => {
+      const storedUser = localStorage.getItem("userInfo");
+      if (storedUser) {
+        setUser(JSON.parse(storedUser));
+      } else {
+        const cookieUser = Cookies.get("userInfo");
+        if (cookieUser) setUser(JSON.parse(cookieUser));
+        else setUser(null);
+      }
+      if (storedUser) {
+        setMaxItems(50);
+      }
+    };
+
+    loadUser();
+
+    // 🔁 Lắng nghe thay đổi từ localStorage (khi login/logout)
+    const handleStorageChange = (event: StorageEvent) => {
+      if (event.key === "userInfo") {
+        loadUser();
+      }
+    };
+    window.addEventListener("storage", handleStorageChange);
+    // console.log("User info updated from storage event.");
+
+    // Dọn event khi unmount
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+    };
+  }, []);
+  const [localFiles, setLocalFiles] = useState<File[]>([]);
   const [uploaded, setUploaded] = useState<UploadedImage[]>([]);
   const [isUploading, setIsUploading] = useState(false);
   const { items, isProcessing, process, reset, updateText } = useOcr();
+  const [maxItems, setMaxItems] = useState<number>(5);
 
   const hasSelection = localFiles.length > 0;
   const busy = isUploading || isProcessing;
 
   const onFiles = useCallback((files: File[]) => {
+    console.log("Files dropped/selected:", files.length, maxItems);
+    if (files.length > maxItems) {
+      toast.error(`You can only upload up to ${maxItems} images at a time. Please login for more features.`);
+      return;
+    }
     const accepted = validateImages(files);
     if (!accepted.length) return;
     setLocalFiles((prev) => [...prev, ...accepted]);
-  }, []);
+  }, [maxItems]);
 
   const clearAll = useCallback(() => {
     uploaded.forEach((u) => URL.revokeObjectURL(u.url));
@@ -57,9 +96,9 @@ export default function Ocr(){
   useEffect(() => {
     return () => previews.forEach((p) => URL.revokeObjectURL(p.url));
   }, [previews]);
-    return (
-        <>
-        {/* Uploader Card */}
+  return (
+    <>
+      {/* Uploader Card */}
       <section className="mt-8">
         <div className="rounded-2xl border bg-white/70 shadow-sm backdrop-blur">
           <div className="p-6">
@@ -67,17 +106,53 @@ export default function Ocr(){
 
             {/* Selection toolbar */}
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-2">
+              {/* <div className="flex items-center gap-2">
                 <span
                   className={[
                     "inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium",
                     hasSelection ? "border-indigo-200 text-indigo-700 bg-indigo-50" : "border-neutral-200 text-neutral-500 bg-neutral-50",
                   ].join(" ")}
                 >
-                  {hasSelection ? `${localFiles.length} selected` : "No images selected"}
+                  {`${localFiles.length} image${localFiles.length !== 1 ? "s" : ""} selected (Limit: ${maxItems})`}
                 </span>
                 <span className="truncate text-sm text-muted-foreground max-w-[60ch]">{selectionSummary}</span>
+              </div> */}
+              <div className="flex items-center gap-2">
+                <span
+                  className={[
+                    "inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium",
+                    hasSelection
+                      ? "border-indigo-200 text-indigo-700 bg-indigo-50"
+                      : "border-neutral-200 text-neutral-500 bg-neutral-50",
+                  ].join(" ")}
+                >
+                  {`${localFiles.length} image${localFiles.length !== 1 ? "s" : ""} selected (Limit: ${maxItems})`}
+                </span>
+
+                {/* 👉 CTA: chỉ hiện khi chưa login */}
+                {!user && (
+                  <button
+                    type="button"
+                    onClick={() => (window.location.href = "/login")} // hoặc openLoginModal()
+                    className="text-xs font-medium text-blue-600 hover:underline whitespace-nowrap"
+                  >
+                    Login to upload up to 50 images
+                  </button>
+                )}
+
+                {/* (tuỳ chọn) Cảnh báo khi chạm trần guest */}
+                {!user && localFiles.length >= maxItems && (
+                  <span className="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium border-rose-200 text-rose-700 bg-rose-50">
+                    Guest limit reached — login to unlock more
+                  </span>
+                )}
+
+                <span className="truncate text-sm text-muted-foreground max-w-[60ch]">
+                  {selectionSummary}
+                </span>
               </div>
+
+
               <div className="flex gap-2">
                 <Button
                   variant="secondary"
@@ -139,6 +214,6 @@ export default function Ocr(){
           )}
         </div>
       </section>
-        </>
-    )
+    </>
+  )
 }

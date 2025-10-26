@@ -154,7 +154,7 @@ export function VoiceControlsSection({
                         type="button"
                         className={`flex items-center justify-center gap-2 py-4 rounded-xl text-base font-medium border transition-all duration-200
       border-neutral-300 text-neutral-600 bg-white hover:bg-neutral-50 hover:border-neutral-400
-      ${showSettings ? "shadow-sm ring-1 ring-neutral-200" : ""}
+      ${showSettings ? "shadow-sm ring-1 ring-neutral-200 overflow-visible" : ""}
       flex-[4]`}  // 👈 quan trọng
                         aria-expanded={showSettings}
                         aria-controls="tts-settings-panel"
