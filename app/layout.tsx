@@ -6,6 +6,7 @@ import { Footer } from "./components/layout/Footer";
 import ShareMenu from "./components/shareButton/ShareMenu";
 // Quill theme
 import "react-quill-new/dist/quill.snow.css";
+import { KEY_CLIENT_GA, KEY_CLIENT_GA_STATS } from "./lib/environment";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -98,24 +99,24 @@ export default function RootLayout({
     <html lang="en">
       <head>
         {/* ✅ Meta Google AdSense */}
-        <meta name="google-adsense-account" content="ca-pub-4386366125386608" />
+        <meta name="google-adsense-account" content={KEY_CLIENT_GA} />
 
         {/* ✅ Script Google AdSense */}
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
-          data-ad-client="ca-pub-4386366125386608"
+          data-ad-client={KEY_CLIENT_GA}
         ></script>
 
         {/* <!-- Google tag (gtag.js) --> */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-NZNJG78BQM"></script>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${KEY_CLIENT_GA_STATS}`}></script>
         <script
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', 'G-NZNJG78BQM',{
+              gtag('config', '${KEY_CLIENT_GA_STATS}',{
                 page_path: window.location.pathname});
             `,
           }}

@@ -60,3 +60,16 @@ html {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   font-size: 0.9rem;
 }
+
+/* Cho video/quill full-width, giữ tỉ lệ 16:9 */
+.prose iframe,
+.ql-editor iframe,
+iframe.ql-video {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+  display: block;
+}
+
+/* Nếu editor chèn <p><iframe/></p>, bỏ margin thừa */
+.prose p:has(> iframe) { margin: 0; }

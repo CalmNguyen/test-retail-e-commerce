@@ -5,6 +5,7 @@ import BlogClient from "./BlogClient";
 import { BlogViewModel } from "@/app/model/blog.model";
 import BlogListLazy from "./BlogListLazy";
 import HelpfulFeedback from "./component/HelpfulFeedback";
+import RelatedPosts from "./component/RelatedPosts";
 export async function generateMetadata({ params }: any) {
     const { slug } = await params;
 
@@ -48,6 +49,12 @@ export default async function BlogDetailPage({ params }: any) {
         const blog: BlogViewModel = detailRes.data.Data;
         if (!blog) return <div>Blog not found</div>;
 
+        const res = await fetch(`${BASE_URL}/api/blogs/getlist`, {
+            next: { revalidate: 3600 },
+        });
+        const data = await res.json();
+        const allPosts: BlogViewModel[] = data?.Data ?? [];
+
         // Fire-and-forget update view
         secureAxiosRequestServer(`${hostUrl}/api/blogs/ViewCount?slug=${slug}`)
             .catch(err => console.error("ViewCount error:", err));
@@ -63,7 +70,8 @@ export default async function BlogDetailPage({ params }: any) {
                     }}
                     className="mt-10"
                 />
-                <BlogListLazy slug={slug} />
+                <RelatedPosts currentSlug={slug} currentTags={blog.Tags ?? ""} allPosts={allPosts}/>
+                <BlogListLazy slug={slug} allPosts={allPosts}/>
             </div>
         );
 

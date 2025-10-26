@@ -1,5 +1,6 @@
 "use client";
 import { BASE_URL } from "@/app/lib/api";
+import { logEvent } from "@/app/lib/ga";
 import { secureAxiosRequestClient } from "@/app/utils/secureAxiosRequest.client";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 
@@ -55,6 +56,7 @@ export default function HelpfulFeedback({
   const hasVoted = useMemo(() => choice !== null, [choice]);
 
   async function send(action: "like" | "dislike") {
+    logEvent("feedback", "blog", `Feedback action: ${action}`)
     setLoading(true);
     const optimistic: HelpfulCounts = { ...counts };
 

@@ -3,6 +3,7 @@ import { SearchableSelect } from "./SearchableSelect";
 import AudioPlayer from 'react-audio-player';
 import { Language, Voice } from "../../model/tts.model";
 import { VoiceSelect } from "./VoiceSelect";
+import { logEvent } from "@/app/lib/ga";
 
 interface VoiceControlsSectionProps {
     selectedLanguage: string;
@@ -171,7 +172,10 @@ export function VoiceControlsSection({
                                 : "bg-[#e6e6e6] text-[#888] cursor-not-allowed"}
       flex-[6]`}  // 👈 quan trọng
                         disabled={!isTextValid}
-                        onClick={onGenerate}
+                        onClick={async () => {
+                            logEvent("generate_tts", "tts", "Generate button clicked");
+                            await onGenerate();
+                        }}
                     >
                         Generate
                     </button>

@@ -14,6 +14,7 @@ export interface Voice {
     VoicePersonalities: string;
     ReviewAudio : string | null;
     TotalRequests: number | 0;
+    IsAllow: boolean | false; // Thêm trường IsAllow
 }
 
 export interface VoiceMap {

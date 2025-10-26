@@ -37,20 +37,25 @@ export function VoiceSelect({ ...props }: VoiceSelectProps) {
       <div className="max-h-60 overflow-y-auto flex flex-col gap-2 scrollbar-thin scrollbar-thumb-gray-300">
         {filtered.length > 0 ? (
           filtered.map((o: any) => {
+            const isUpgrade = o.name?.toLowerCase().includes("wavenet"); // hoặc o.isPremium
             const selected = o.id === value;
+            // const itemDisabled = disabled || isUpgrade;
+            const itemDisabled = disabled || isUpgrade || !o.IsAllow;
+
+            const isLimited = !isUpgrade && !o.IsAllow
             return (
               <div
                 key={o.id}
                 role="button"
-                tabIndex={disabled ? -1 : 0}
-                onClick={() => !disabled && onChange(o.id)}
+                tabIndex={itemDisabled ? -1 : 0}
+                onClick={() => !itemDisabled && onChange(o.id)}
                 onKeyDown={(e) => {
-                  if (disabled) return;
+                  if (itemDisabled) return;
                   if (e.key === "Enter" || e.key === " ") onChange(o.id);
                 }}
                 className={`flex items-center justify-between px-4 py-2 text-sm transition w-full rounded-lg border
                   ${selected ? "bg-blue-100 border-blue-400" : "bg-white border-gray-200"}
-                  ${disabled ? "opacity-50 cursor-not-allowed" : "hover:bg-gray-100 cursor-pointer"}
+                  ${itemDisabled ? "opacity-50 cursor-not-allowed" : "hover:bg-gray-100 cursor-pointer"}
                 `}
                 aria-pressed={selected}
               >
@@ -60,6 +65,16 @@ export function VoiceSelect({ ...props }: VoiceSelectProps) {
                       {o.Gender === "Male" ? "👨" : o.Gender === "Female" ? "👩" : "🗣️"}
                     </span>
                     <span className="font-medium">{o.name}</span>
+                    {isUpgrade && (
+                      <span className="ml-2 text-xs font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">
+                        Upgrade
+                      </span>
+                    )}
+                    {isLimited && (
+                      <span className="ml-2 text-xs font-semibold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">
+                        Limited
+                      </span>
+                    )}
                   </div>
 
                   <div className="flex items-center justify-between mt-1 w-full">

@@ -5,6 +5,8 @@ import Button from "./ui/button";
 import ResultsList from "./ResultsList";
 import { UploadedImage, uploadFilesToCdn, validateImages } from "@/app/utils/cdn";
 import { useOcr } from "../hooks/use-ocr";
+import { log } from "console";
+import { logEvent } from "@/app/lib/ga";
 
 export default function Ocr(){
     const [localFiles, setLocalFiles] = useState<File[]>([]);
@@ -86,7 +88,10 @@ export default function Ocr(){
                   Remove selection
                 </Button>
                 <Button
-                  onClick={submit}
+                  onClick={async () => {
+                    logEvent("submit_ocr", "ocr", "Submit button clicked");
+                    await submit();
+                  }}
                   disabled={!hasSelection || busy}
                   className="whitespace-nowrap"
                   aria-busy={busy}

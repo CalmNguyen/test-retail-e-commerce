@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import * as signalR from '@microsoft/signalr';
 import useSpeechToText from '../../hooks/useSpeechToText';
+import { logEvent } from '@/app/lib/ga';
 
 export default function SpeechToText() {
     const [messages, setMessages] = useState<string[]>([]);
@@ -50,9 +51,12 @@ export default function SpeechToText() {
             </div>
             <button
                 className="bg-blue-500 text-white px-4 py-2 rounded"
-                onClick={start}
+                onClick={()=>{
+                    logEvent("start_speech_to_text", "speech-to-text", "Start speech to text");
+                    start();
+                }}
             >
-                🎤 Nói
+                🎤 Talk
             </button>
         </div>
     );

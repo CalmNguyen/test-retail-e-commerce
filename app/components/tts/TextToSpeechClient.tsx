@@ -87,6 +87,7 @@ function TextToSpeechClient() {
                     VoicePersonalities: voice.VoicePersonalities,
                     ReviewAudio: voice.ReviewAudio,
                     TotalRequests: voice.TotalRequests,
+                    IsAllow: voice.IsAllow
                 });
             });
             if (maxLengthVoice.data.Data != 0)
