@@ -5,64 +5,9 @@ import { useRouter, usePathname } from 'next/navigation';
 import { RootState } from "@/store";
 // import { useSelector } from "react-redux";
 import Cookies from "js-cookie";
+import Link from "next/link";
 
 export function Navigation() {
-
-    // const user = useSelector((state: RootState) => state.user);
-
-    // const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-    // const router = useRouter();
-    // const pathname = usePathname();
-
-    // const handleLoginClick = () => {
-    //     router.push('/login');
-    // };
-    // const isActive = (href: string) => {
-    //     // console.log('Current pathname:', pathname, 'Checking href:', href);
-    //     if (href === "/") return pathname === "/";
-    //     return pathname?.startsWith(href);
-    // };
-    // const [user, setUser] = useState<any>(null);
-    // useEffect(() => {
-    //     const loadUser = () => {
-    //         const storedUser = localStorage.getItem("userInfo");
-    //         if (storedUser) {
-    //             setUser(JSON.parse(storedUser));
-    //         } else {
-    //             const cookieUser = Cookies.get("userInfo");
-    //             if (cookieUser) setUser(JSON.parse(cookieUser));
-    //             else setUser(null);
-    //         }
-    //     };
-
-    //     loadUser();
-
-    //     // 🔁 Lắng nghe thay đổi từ localStorage (khi login/logout)
-    //     const handleStorageChange = (event: StorageEvent) => {
-    //         if (event.key === "userInfo") {
-    //             loadUser();
-    //         }
-    //     };
-    //     window.addEventListener("storage", handleStorageChange);
-    //     console.log("User info updated from storage event.");
-
-    //     // Dọn event khi unmount
-    //     return () => {
-    //         window.removeEventListener("storage", handleStorageChange);
-    //     };
-    // }, []);
-
-
-    // const handleLogout = () => {
-    //     localStorage.removeItem("token");
-    //     localStorage.removeItem("refreshToken");
-    //     localStorage.removeItem("userInfo");
-    //     Cookies.remove("token");
-    //     Cookies.remove("refreshToken");
-    //     Cookies.remove("userInfo");
-    //     setUser(null);
-    //     window.location.reload();
-    // };
     const router = useRouter();
     const pathname = usePathname();
 
@@ -139,39 +84,17 @@ export function Navigation() {
         setUser(null);
         window.location.reload();
     };
-    // const handleLogout = () => {
-    //     // Xoá session
-    //     localStorage.removeItem("token");
-    //     localStorage.removeItem("refreshToken");
-    //     localStorage.removeItem("userInfo");
-    //     Cookies.remove("token");
-    //     Cookies.remove("refreshToken");
-    //     Cookies.remove("userInfo");
-
-    //     setUser(null);
-
-    //     // Phát tín hiệu cho cùng tab & đa tab
-    //     window.dispatchEvent(new CustomEvent("auth:changed", { detail: { user: null } }));
-    //     try {
-    //         const bc = new BroadcastChannel("auth");
-    //         bc.postMessage({ type: "logout" });
-    //         bc.close();
-    //     } catch { }
-
-    //     // Làm tươi data (nếu có Server Components phụ thuộc cookie)
-    //     router.refresh();
-    // };
     return (
         <nav className="sticky top-0 px-0 py-5 border-b border-solid backdrop-blur-[20px] bg-neutral-10 bg-opacity-80 border-b-stone-100 border-b-opacity-10 z-[100]">
             <div className="w-full flex justify-between items-center px-6 py-0 mx-auto my-0 max-w-screen-lg cursor-pointer">
-                <div className="flex items-center gap-3">
+                <Link href="/" className="flex items-center gap-3">
                     <img
-                        src="/images/logo.webp" // 👈 thay bằng link thật
+                        src="/images/logo.webp"
                         alt="TTS For Free Logo"
                         className="w-10 h-10 rounded-lg object-cover"
                     />
                     <span className="text-lg font-[600] text-yellow-400">TTS For Free</span>
-                </div>
+                </Link>
 
                 {/* Desktop Navigation Links - hidden on mobile */}
                 <div className="hidden md:flex gap-8">
@@ -182,6 +105,14 @@ export function Navigation() {
                             }`}
                     >
                         Home
+                    </a>
+                    <a
+                        href="/books"
+                        className={`text-base no-underline ${isActive('/books/') ? "font-[610] text-stone-950" :
+                            "font-[510] text-neutral-400"
+                            }`}
+                    >
+                        Books
                     </a>
                     <a
                         href="/ocr"
@@ -207,24 +138,8 @@ export function Navigation() {
                     >
                         Blog
                     </a>
-                    {/* <a
-                        href="/flight"
-                        className={`text-base no-underline ${isActive('/flight') ? "font-[610] text-stone-950" :
-                            "font-[510] text-neutral-400"
-                            }`}
-                    >
-                        Lịch bay
-                    </a> */}
                 </div>
 
-                {/* Desktop Login Button - hidden on mobile */}
-                {/* {
-                    !user && (
-                        <button onClick={handleLoginClick} className="hidden md:block px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors">
-                            Login
-                        </button>
-                    )
-                } */}
                 <div className="hidden md:flex items-center gap-3 text-black">
                     {user ? (
                         <>
@@ -236,9 +151,6 @@ export function Navigation() {
                         <button onClick={handleLoginClick} className="px-4 py-2 bg-zinc-800 text-white rounded-lg hover:bg-zinc-700">Login</button>
                     )}
                 </div>
-                {/* <button onClick={handleLoginClick} className="hidden md:block px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors">
-                    Login
-                </button> */}
 
                 {/* Mobile Menu Button - visible only on mobile */}
                 <button
@@ -312,6 +224,12 @@ export function Navigation() {
                             className="text-base no-underline font-[510] text-stone-950 py-2"
                         >
                             Home
+                        </a>
+                        <a
+                            href="/books"
+                            className="text-base no-underline font-[510] text-neutral-400 py-2"
+                        >
+                            Books
                         </a>
                         <a
                             href="/ocr"

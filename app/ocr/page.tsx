@@ -1,3 +1,5 @@
+import FeatureSection from "../BaseComponents/FeatureSectionBase";
+import { ocrFaq, ocrFeatures } from "../content/ocr.content";
 import { FeatureSectionOcr } from "./components/FeatureSectionOcr";
 import Ocr from "./components/Index";
 type UploadedImage = {
@@ -54,7 +56,21 @@ export default function Index() {
         </p>
       </section>
       <Ocr />
-      <FeatureSectionOcr/>
+      {/* <FeatureSectionOcr/> */}
+      <FeatureSection
+        title="Image to Text (OCR) — Free Online Converter"
+        subtitle={
+          <>
+            Extract editable text from images instantly. Upload multiple JPG, PNG or WEBP files,
+            review the results, then copy or download as <strong>.txt</strong>.
+          </>
+        }
+        features={ocrFeatures}
+        faq={ocrFaq}
+        withJsonLd
+        jsonLdId="faq-ocr"
+      />
+
     </div>
   );
 }

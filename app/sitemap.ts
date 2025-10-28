@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const staticPages = [
+    { url: "https://ttsforfree.com/books/", lastModified: new Date() },
     { url: "https://ttsforfree.com/speech-to-text/", lastModified: new Date() },
     { url: "https://ttsforfree.com/ocr/", lastModified: new Date() },
     { url: "https://ttsforfree.com/contact/", lastModified: new Date() },

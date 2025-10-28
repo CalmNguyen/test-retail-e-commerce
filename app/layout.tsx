@@ -8,6 +8,7 @@ import ShareMenu from "./components/shareButton/ShareMenu";
 import "react-quill-new/dist/quill.snow.css";
 import { KEY_CLIENT_GA, KEY_CLIENT_GA_STATS } from "./lib/environment";
 import { ToastContainer } from "react-toastify";
+import ScrollToTop from "./BaseComponents/ScrollToTop";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,77 +20,73 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// export const metadata: Metadata = {
-//   title: "Free Online Text to Speech Converter | TTSForFree",
-//   description: "Convert text to speech online for free. No signup needed. Supports many languages and natural voices.",
-//   icons: {
-//     icon: "/ico/logo.ico", // hoặc "/logo-yellow.png"
-//   },
-//   openGraph: {
-//     title: "Free Text to Speech | TTSForFree",
-//     description: "Convert your text into voice for free online. Simple, fast, and multilingual.",
-//     url: "https://ttsforfree.com",
-//     siteName: "TTSForFree",
-//     locale: "en_US",
-//     type: "website",
-//   },
-//   twitter: {
-//     card: "summary",
-//     title: "Free Text to Speech Online | TTSForFree",
-//     description: "Free, fast, and multilingual text-to-speech converter.",
-//   },
-// };
 export const metadata: Metadata = {
   metadataBase: new URL("https://ttsforfree.com"),
   title: {
-    default: "Free Online Text to Speech Converter | TTSForFree",
-    template: "%s | TTSForFree",
+    default: "Free Text-to-Speech (TTS) Online | TTS For Free",
+    template: "%s | TTS For Free",
   },
   description:
-    "Convert text to speech online for free. No signup needed. Supports many languages and natural voices.",
+    "Convert text to natural-sounding speech online for free. No sign-up, fast rendering, multilingual voices (English, Vietnamese, and more).",
   keywords: [
-    "tts for free",
-    "text to speech",
-    "free tts online",
-    "ai voice generator",
-    "convert text to audio",
-    "vietnamese tts",
-    "english tts",
+    "TTS For Free",
+    "free text to speech",
+    "TTS online",
+    "AI voice generator",
+    "convert text to speech",
+    "text to mp3",
+    "natural voices",
+    "Vietnamese TTS",
+    "English TTS"
   ],
   alternates: {
-    canonical: "https://ttsforfree.com",
+    canonical: "https://ttsforfree.com/", // giữ thống nhất có slash
+    // languages: { vi: "https://ttsforfree.com/vi/", en: "https://ttsforfree.com/" } // thêm khi có i18n
   },
   openGraph: {
-    title: "Free Text to Speech | TTSForFree",
+    title: "Free Text-to-Speech (TTS) Online | TTS For Free",
     description:
-      "Convert your text into voice for free online. Simple, fast, and multilingual.",
+      "Free, fast and multilingual text-to-speech. Create natural voices with no sign-up.",
     url: "https://ttsforfree.com/",
-    siteName: "TTSForFree",
+    siteName: "TTS For Free",
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/images/ttsforfree-og.jpg",
+        url: "https://ttsforfree.com/images/ttsforfree-og.jpg",
         width: 1200,
         height: 630,
-        alt: "TTSForFree – Text to Speech Online",
+        alt: "TTS For Free – Free Online Text-to-Speech",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Free Text to Speech Online | TTSForFree",
-    description: "Free, fast, and multilingual text-to-speech converter.",
-    images: ["/images/ttsforfree-og.jpg"],
+    title: "Free Text-to-Speech (TTS) Online | TTS For Free",
+    description:
+      "Convert text to speech online for free. Fast, no sign-up, multilingual voices.",
+    images: ["https://ttsforfree.com/images/ttsforfree-og.jpg"],
+    // site: "@yourhandle", // thêm nếu có
   },
   icons: {
-    icon: "/ico/logo.ico",
-    shortcut: "/favicon.ico",
-    apple: "/images/logo.webp",
+    icon: [
+      { url: "/ico/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/ico/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/ico/favicon.ico" }, // fallback multi-size
+    ],
+    apple: [{ url: "/ico/apple-touch-icon.png", sizes: "180x180" }],
+    shortcut: "/ico/favicon.ico",
   },
-  applicationName: "TTSForFree",
-  robots: { index: true, follow: true },
+  applicationName: "TTS For Free",
+  robots: {
+    index: true,
+    follow: true,
+    // tăng hiển thị preview ảnh lớn trên Google
+    // @ts-ignore
+    "max-image-preview": "large",
+  },
 };
+
 
 export default function RootLayout({
   children,
@@ -110,7 +107,7 @@ export default function RootLayout({
         ></script>
 
         {/* <!-- Google tag (gtag.js) --> */}
-        {/* <script async src={`https://www.googletagmanager.com/gtag/js?id=${KEY_CLIENT_GA_STATS}`}></script>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${KEY_CLIENT_GA_STATS}`}></script>
         <script
           dangerouslySetInnerHTML={{
             __html: `
@@ -121,7 +118,7 @@ export default function RootLayout({
                 page_path: window.location.pathname});
             `,
           }}
-        /> */}
+        />
       </head>
 
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
@@ -129,6 +126,7 @@ export default function RootLayout({
         <div className="min-h-screen bg-blue text-stone-50">
           <Navigation />
           {children}
+          <ScrollToTop />
           <Footer />
           <ShareMenu />
         </div>

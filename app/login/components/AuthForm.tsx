@@ -14,6 +14,7 @@ import { LoginFormData, RegisterFormData } from "@/app/model/auth.model";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/store";
 import { setUser } from "@/store/userSlice";
+import { LoadingOverlay } from "@/app/BaseComponents/LoadingSpinner";
 
 const AuthForm: React.FC = () => {
     // const dispatch = useDispatch<AppDispatch>();
@@ -73,6 +74,7 @@ const AuthForm: React.FC = () => {
 
     const handleRegister = async (formData: RegisterFormData) => {
         try {
+            setisLoading(true);
             // 1. Gọi API login
             const response = await secureAxiosRequestClient(`${hostUrl}/api/auth/register`, {
                 method: "POST",
@@ -85,13 +87,18 @@ const AuthForm: React.FC = () => {
                 },
             });
             if (response.data.ID >= 0) {
+                toast.success("Register successful! Please login.");
                 window.location.href = "/login";
             } else {
-                console.error("Register error:", response.data.Message);
+                toast.error(response.data.Message);
             }
+            
         } catch (error: any) {
             console.error("Login error:", error?.response?.data?.message || error.message);
             alert("Register error: " + (error?.response?.data?.message || "System error"));
+        }
+        finally{
+            setisLoading(false);
         }
     };
 
@@ -152,6 +159,15 @@ const AuthForm: React.FC = () => {
 
     return (
         <section className="flex justify-center items-center min-h-screen bg-stone-300">
+            
+            {isLoading ? (
+                <div className="flex justify-center items-center mt-4">
+                    <LoadingOverlay isLoading={isLoading} />
+                    <span className="ml-2">Generating...</span>
+                </div>
+            ) : (
+                ""
+            )}
             <LoginForm
                 onLogin={handleLogin}
                 onGoogleLogin={handleGoogleLogin}

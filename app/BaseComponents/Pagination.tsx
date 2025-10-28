@@ -1,47 +1,3 @@
-// "use client";
-// import * as React from "react";
-
-// interface PaginationProps {
-//   currentPage: number;
-//   totalPages: number;
-//   onPageChange: (page: number) => void;
-// }
-
-// export function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
-//   if (totalPages <= 1) {
-//     return null;
-//   }
-
-//   return (
-//     <nav className="flex gap-2 justify-center items-center mt-6">
-//       <button
-//         className="px-3 py-2 text-sm bg-white rounded-md border border-gray-300 border-solid transition-colors hover:bg-gray-50"
-//         disabled={currentPage === 1}
-//         onClick={() => onPageChange(currentPage - 1)}
-//         style={{
-//           cursor: currentPage === 1 ? "not-allowed" : "pointer",
-//           color: currentPage === 1 ? "#9ca3af" : "#374151",
-//         }}
-//       >
-//         ← Trước
-//       </button>
-//       <span className="px-4 py-0 text-sm text-gray-500">
-//         Trang {currentPage} / {totalPages}
-//       </span>
-//       <button
-//         className="px-3 py-2 text-sm bg-white rounded-md border border-gray-300 border-solid transition-colors hover:bg-gray-50"
-//         disabled={currentPage === totalPages}
-//         onClick={() => onPageChange(currentPage + 1)}
-//         style={{
-//           cursor: currentPage === totalPages ? "not-allowed" : "pointer",
-//           color: currentPage === totalPages ? "#9ca3af" : "#374151",
-//         }}
-//       >
-//         Sau →
-//       </button>
-//     </nav>
-//   );
-// }
 "use client";
 import * as React from "react";
 
@@ -78,6 +34,7 @@ function buildPages(total: number, current: number, boundaryCount = 1, siblingCo
   if (right === (end[0] ?? total) - 2) items.push((end[0] ?? total) - 1);
   if (right < (end[0] ?? total) - 2) items.push("ellipsis-right");
   items.push(...end);
+
   // de-dup in case of overlaps
   return items.filter((v, i, a) => a.indexOf(v) === i);
 }
@@ -95,20 +52,19 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
     onPageChange(p);
   };
 
+  // Responsive: nhỏ gọn trên mobile, thoáng hơn trên desktop
   const baseBtn =
-    "inline-flex items-center justify-center rounded-lg border px-3 py-2 text-sm transition-colors bg-white border-gray-300 hover:bg-gray-50";
-  const disabled =
-    "opacity-50 pointer-events-none cursor-not-allowed";
+    "inline-flex items-center justify-center rounded-lg border transition-colors bg-white border-gray-300 hover:bg-gray-50 " +
+    "px-2 py-1 text-xs md:px-3 md:py-2 md:text-sm focus:outline-none focus:ring-2 focus:ring-black/20";
+  const disabled = "opacity-50 pointer-events-none cursor-not-allowed";
   const numberBtn =
-    "min-w-9 h-9 px-3 py-2 rounded-lg border text-sm";
-  const activeNumber =
-    "bg-black text-white border-black hover:bg-black";
-  const normalNumber =
-    "bg-white text-gray-700 border-gray-300 hover:bg-gray-50";
+    "rounded-lg border transition-colors px-2 py-1 text-xs md:min-w-10 md:h-10 md:px-3 md:py-2 md:text-sm focus:outline-none focus:ring-2 focus:ring-black/20";
+  const activeNumber = "bg-black text-white border-black hover:bg-black";
+  const normalNumber = "bg-white text-gray-700 border-gray-300 hover:bg-gray-50";
 
   return (
     <nav
-      className="mt-6 flex items-center justify-center gap-2"
+      className="mt-0 flex items-center justify-center gap-2 text-gray-700"
       aria-label="Pagination"
       role="navigation"
     >
@@ -159,7 +115,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
       </div>
 
       {/* Mobile summary */}
-      <span className="md:hidden px-2 text-sm text-gray-500">
+      <span className="md:hidden px-2 text-xs text-gray-600">
         {currentPage} / {totalPages}
       </span>
 

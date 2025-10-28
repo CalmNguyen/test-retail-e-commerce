@@ -14,7 +14,7 @@ import { toast } from "react-toastify";
 function TextToSpeechClient() {
     const [text, setText] = useState<string>("");
     const [maxChars, setMaxChars] = useState<number>(10000);
-    const [selectedLanguage, setSelectedLanguage] = useState<string>("");
+    const [selectedLanguage, setSelectedLanguage] = useState<string>("en");
     const [selectedVoice, setSelectedVoice] = useState<string>("");
     const [volume, setVolume] = useState<number>(0);
     const [speed, setSpeed] = useState<number>(1);

@@ -54,6 +54,7 @@ export default function PostManagement() {
       setPosts(response.data.Data || []);
       setTotalPages(response.data.TotalRows / pageSize || 1);
       setTotalPosts(response.data.TotalRows || 1);
+      setTotalPages(Math.ceil((response.data.TotalRows || 0) / (pageSize || 1)));
     } catch (error) {
       console.error("Error fetching posts:", error);
     } finally {
@@ -245,11 +246,13 @@ export default function PostManagement() {
           onStatusChange={updatePostStatus}
         />
 
-        <Pagination
+        <div className="mt-5">
+          <Pagination
           currentPage={currentPage}
           totalPages={totalPages}
           onPageChange={handlePageChange}
         />
+        </div>
       </main>
 
       <PostModal

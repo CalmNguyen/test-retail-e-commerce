@@ -70,6 +70,7 @@ export default function TTSHistory({
   }, [hostUrl, fromDate, toDate, page, pageSize]);
 
   const fetchPage = useCallback(async () => {
+    setItems([]);
     setLoading(true);
     setError(null);
     try {
@@ -354,7 +355,7 @@ export default function TTSHistory({
                 const badge = statusBadge(r.StatusId);
                 return (
                   <tr key={r.Id} className="border-t">
-                    <td className="p-3 align-top whitespace-nowrap">{index + 1 + ((page-1) * 10)}</td>
+                    <td className="p-3 align-top whitespace-nowrap">{index + 1 + ((page - 1) * 10)}</td>
                     <td className="p-3 align-top whitespace-nowrap">{formatDateToDDMMM(r.CreatedDate)}</td>
                     <td className="p-3 align-top">
                       <span className="rounded-full bg-gray-100 px-2 py-1 text-xs">{r.Voice}</span>
@@ -450,9 +451,9 @@ export default function TTSHistory({
           );
         })}
       </div>
-<div className="mt-4 items-end flex justify-end">
-  <Pagination currentPage={page} totalPages={totalPages}  onPageChange={setPage}/>
-</div>
+      <div className="mt-4 items-end flex justify-center ">
+        <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
+      </div>
       {/* Pagination */}
       {/* <div className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
         <div className="text-sm text-gray-600">Page <b>{page}</b> / {Math.max(totalPages, 1)}</div>

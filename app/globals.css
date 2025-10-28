@@ -73,3 +73,9 @@ iframe.ql-video {
 
 /* Nếu editor chèn <p><iframe/></p>, bỏ margin thừa */
 .prose p:has(> iframe) { margin: 0; }
+
+.ql-code-block-container{
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  background-color: #f8f8f8;
+}

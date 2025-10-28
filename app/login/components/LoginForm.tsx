@@ -54,14 +54,6 @@ const LoginForm: React.FC<LoginFormProps> = ({
             ) : (
                 ""
             )} */}
-            {isLoading ? (
-                <div className="flex justify-center items-center mt-4">
-                    <LoadingOverlay isLoading={isLoading} />
-                    <span className="ml-2">Generating...</span>
-                </div>
-            ) : (
-                ""
-            )}
 
             <form onSubmit={handleSubmit}>
                 <FormInput

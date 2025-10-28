@@ -1,6 +1,8 @@
 import React from "react";
 import SpeechToText from "./component/SpeechToText";
 import { FeatureSectionSTT } from "./component/FeatureCardSTT";
+import FeatureSection from "../BaseComponents/FeatureSectionBase";
+import { sttFaq, sttFeatures } from "../content/stt.content";
 
 export const metadata = {
   title: "Speech to Text — Free Online Voice Typing | TTSForFree",
@@ -52,8 +54,21 @@ export default function Page() {
           English and Vietnamese. Perfect for dictation, transcription, and accessibility.
         </p>
       </section>
-        <SpeechToText />
-        <FeatureSectionSTT />
+      <SpeechToText />
+      <FeatureSection
+        title="Speech to Text — Free Online Voice Typing"
+        subtitle={
+          <>
+            Convert your <strong>voice into text instantly</strong> using your browser microphone. Supports{" "}
+            <strong>70+ languages</strong> including English and Vietnamese. Perfect for dictation, transcription,
+            note-taking, and accessibility.
+          </>
+        }
+        features={sttFeatures}
+        faq={sttFaq}
+        withJsonLd
+        jsonLdId="ld-faq-stt" // id riêng cho STT để tránh trùng với TTS
+      />
     </div>
   );
 }
