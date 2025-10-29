@@ -6,9 +6,7 @@ import BookCard from "./BookCard";
 import { BASE_URL } from "@/app/lib/api";
 import { LoadingOverlay } from "@/app/BaseComponents/LoadingSpinner";
 import { secureAxiosRequestClient } from "@/app/utils/secureAxiosRequest.client";
-
-// LƯU Ý: gọi API nội bộ thì dùng đường dẫn tương đối /api/books/search (không cần BASE_URL + window.origin)
-const API_PATH = "/api/book/search";
+import { logEvent } from "@/app/lib/ga";
 
 type Props = {
   initialQuery: string;
@@ -52,6 +50,7 @@ export default function SearchClient({ initialQuery, initialData, defaultPageSiz
       if (e?.name !== "AbortError") setErr(e?.message || "Search error");
     } finally {
       setLoading(false);
+      logEvent("book_search", `filter:${q.trim()}`, "Book search executed");
     }
   }
 

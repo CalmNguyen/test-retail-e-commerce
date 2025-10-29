@@ -1,11 +1,29 @@
 // export const revalidate = 60;
 export const dynamic = "force-dynamic";
 import BlogCard from "./components/BlogCard";
-import BlogSearch from "./components/BlogSearch";
 import { BASE_URL } from "../lib/api";
 import { secureAxiosRequestServer } from "../utils/secureAxiosRequest.server";
 import { BlogViewModel } from "../model/blog.model";
-
+export const metadata = {
+  title: "Blog – Guides, Tutorials & Product Updates | TTSForFree",
+  description:
+    "Read tips, tutorials, and product updates about Text-to-Speech, OCR, and Speech-to-Text. Practical guides for creators and developers.",
+  alternates: { canonical: "https://ttsforfree.com/blogs" },
+  openGraph: {
+    title: "TTSForFree Blog",
+    description:
+      "Guides and tutorials on TTS, OCR, Speech-to-Text, SEO tips, and product updates.",
+    url: "https://ttsforfree.com/blogs",
+    siteName: "TTSForFree",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TTSForFree Blog",
+    description:
+      "Tutorials and updates for creators & developers using TTS, OCR, and STT.",
+  },
+};
 export default async function BlogListPage() {
   const hostUrl = BASE_URL;
 

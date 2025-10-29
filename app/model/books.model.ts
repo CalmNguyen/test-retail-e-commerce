@@ -16,6 +16,8 @@ export type BookItem = {
   PdfAvailable?: boolean | null;
   IsEbook?: boolean | null;
 
+  Saleability?: string | null;
+
   // Cho phép TTS hay không (từ rights/info)
   TtsAllowed?: boolean | null;
 

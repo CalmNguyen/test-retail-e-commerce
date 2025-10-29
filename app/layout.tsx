@@ -95,18 +95,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <head>
-        {/* ✅ Meta Google AdSense */}
+      {/* <head>
         <meta name="google-adsense-account" content={KEY_CLIENT_GA} />
 
-        {/* ✅ Script Google AdSense */}
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
           data-ad-client={KEY_CLIENT_GA}
         ></script>
 
-        {/* <!-- Google tag (gtag.js) --> */}
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${KEY_CLIENT_GA_STATS}`}></script>
         <script
           dangerouslySetInnerHTML={{
@@ -119,7 +116,7 @@ export default function RootLayout({
             `,
           }}
         />
-      </head>
+      </head> */}
 
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ToastContainer position="top-right" autoClose={3000} />

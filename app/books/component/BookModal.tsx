@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useRef } from "react";
 import { BookItem } from "@/app/model/books.model";
 import Modal from "./Modal";
+import { logEvent } from "@/app/lib/ga";
 
 type Props = {
   open: boolean;
@@ -86,6 +86,9 @@ export default function BookModal({ open, onClose, book }: Props) {
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-lg bg-stone-900 px-3 py-1.5 text-sm text-white hover:bg-stone-800"
+              onClick={() =>{
+                logEvent("click_preview_link", book.Title)
+              }}
             >
               Preview
             </a>
@@ -96,6 +99,9 @@ export default function BookModal({ open, onClose, book }: Props) {
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-lg border px-3 py-1.5 text-sm hover:bg-stone-50"
+              onClick={() =>{
+                logEvent("click_buy_link", book.Title)
+              }}
             >
               Buy
             </a>
