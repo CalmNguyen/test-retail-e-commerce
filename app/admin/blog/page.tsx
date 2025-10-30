@@ -168,7 +168,8 @@ export default function PostManagement() {
       MetaDescription: post.MetaDescription,
       Tags: post.Tags,
       Status: post.Status,
-      IsActive: post.IsActive
+      IsActive: post.IsActive,
+      FaqsJson: post.FaqsJson,
     });
     setShowModal(true);
   };

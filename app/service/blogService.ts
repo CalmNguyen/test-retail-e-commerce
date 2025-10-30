@@ -1,14 +1,15 @@
 import { BASE_URL } from "../lib/api";
 import { Post } from "../model/blog.model";
 import { secureAxiosRequestClient } from "../utils/secureAxiosRequest.client";
+import { secureAxiosRequestServer } from "../utils/secureAxiosRequest.server";
 const hostUrl = BASE_URL
 export const blogService = {
   /**
    * Login with username and password
    */
-  getList: async (currentPage: number, postsPerPage: number, searchTerm: string, statusFilter: string): Promise<any> => {
-    return await secureAxiosRequestClient(`${hostUrl}/api/blogs/GetList?page=${currentPage}&limit=${postsPerPage}&search=${searchTerm}&status=${statusFilter}`);
-  },
+  // getListSSR: async (currentPage: number, postsPerPage: number, searchTerm: string, statusFilter: string): Promise<any> => {
+  //   return await secureAxiosRequestServer(`${hostUrl}/api/blogs/GetList?page=${currentPage}&limit=${postsPerPage}&search=${searchTerm}&status=${statusFilter}`);
+  // },
   getListManage: async (currentPage: number, postsPerPage: number, searchTerm: string, statusFilter: string): Promise<any> => {
     return await secureAxiosRequestClient(`${hostUrl}/api/blogs/getlistManage?page=${currentPage}&limit=${postsPerPage}&search=${searchTerm}&status=${statusFilter}`);
   },

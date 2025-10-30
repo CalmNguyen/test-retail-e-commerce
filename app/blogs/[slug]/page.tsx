@@ -6,6 +6,9 @@ import { BlogViewModel } from "@/app/model/blog.model";
 import BlogListLazy from "./BlogListLazy";
 import HelpfulFeedback from "./component/HelpfulFeedback";
 import RelatedPosts from "./component/RelatedPosts";
+import { FaqItem } from "@/app/model/base.model";
+import FaqJsonLd from "@/app/BaseComponents/seo/FaqJsonLd";
+import { FAQList } from "@/app/BaseComponents/faq/FAQList";
 export async function generateMetadata({ params }: any) {
     const { slug } = await params;
 
@@ -49,10 +52,30 @@ export default async function BlogDetailPage({ params }: any) {
         const blog: BlogViewModel = detailRes.data.Data;
         if (!blog) return <div>Blog not found</div>;
 
-        const res = await fetch(`${BASE_URL}/api/blogs/getlist`, {
-            next: { revalidate: 3600 },
-        });
-        const data = await res.json();
+        const faq: FaqItem[] = (() => {
+            try {
+                const raw: any[] = blog.FaqsJson ? JSON.parse(blog.FaqsJson) : [];
+                return (raw || [])
+                    .map((x, i) => ({
+                        q: String(x?.q ?? "").trim(),
+                        a: String(x?.a ?? "").trim(),
+                        order: Number.isFinite(x?.order) ? Number(x.order) : i,
+                    }))
+                    .filter(x => x.q.length > 0 && x.a.length > 0)
+                    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+            } catch {
+                return [];
+            }
+        })();
+        const withJsonLd = true;
+        const jsonLdId = `ld-faq-${slug}`; // tránh trùng id khi có nhiều script
+
+        // const res = await fetch(`${BASE_URL}/api/blogs/getlist?page=1&limit=20`, {
+        //     next: { revalidate: 3600 },
+        // });
+        // const data = await res.json();
+        const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/getlist`);
+        const data = response.data;
         const allPosts: BlogViewModel[] = data?.Data ?? [];
 
         // Fire-and-forget update view
@@ -61,7 +84,9 @@ export default async function BlogDetailPage({ params }: any) {
 
         return (
             <div className="max-w-3xl mx-auto px-3">
+                {withJsonLd && faq?.length ? <FaqJsonLd id={jsonLdId ?? "ld-faq"} items={faq} /> : null}
                 <BlogClient blog={blog} />
+                {faq?.length ? <FAQList items={faq} /> : null}
                 <HelpfulFeedback
                     slug={blog.Slug}
                     initialCounts={{
@@ -70,8 +95,8 @@ export default async function BlogDetailPage({ params }: any) {
                     }}
                     className="mt-10"
                 />
-                <RelatedPosts currentSlug={slug} currentTags={blog.Tags ?? ""} allPosts={allPosts}/>
-                <BlogListLazy slug={slug} allPosts={allPosts}/>
+                <RelatedPosts currentSlug={slug} currentTags={blog.Tags ?? ""} allPosts={allPosts} />
+                <BlogListLazy slug={slug} allPosts={allPosts} />
             </div>
         );
 

@@ -2,6 +2,7 @@
 import * as React from "react";
 import { Post } from "@/app/model/blog.model";
 import Editor from "./TiptapSummaryEditor";
+import FaqsEditor from "./FaqsEditor";
 
 interface PostFormProps {
   formData: Post;
@@ -215,6 +216,16 @@ export function PostForm({
             <option value="archived">Lưu trữ</option>
           </select>
         </div> */}
+         {/* ===== FAQs block (mới) ===== */}
+        <div className="mt-4">
+          <label className="block mb-1.5 text-sm font-medium text-gray-700">
+            FAQs
+          </label>
+          <FaqsEditor
+            value={formData.FaqsJson}
+            onChange={(json) => onFormDataChange({ FaqsJson: json })}
+          />
+        </div>
       </div>
 
       <div className="flex gap-3 justify-end mt-6">

@@ -95,7 +95,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      {/* <head>
+      <head>
         <meta name="google-adsense-account" content={KEY_CLIENT_GA} />
 
         <script
@@ -116,7 +116,7 @@ export default function RootLayout({
             `,
           }}
         />
-      </head> */}
+      </head>
 
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ToastContainer position="top-right" autoClose={3000} />
