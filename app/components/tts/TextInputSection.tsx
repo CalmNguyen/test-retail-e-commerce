@@ -5,12 +5,11 @@ interface TextInputSectionProps {
     maxChars: number;
     onTextChange: (text: string) => void;
 }
-
-export function TextInputSection({
+const TextInputSection: React.FC<TextInputSectionProps> = ({
     text,
     maxChars,
     onTextChange,
-}: TextInputSectionProps) {
+}: TextInputSectionProps) => {
     const isOverLimit = text.length > maxChars;
 
     return (
@@ -46,3 +45,4 @@ export function TextInputSection({
         </div>
     );
 }
+export default React.memo(TextInputSection);

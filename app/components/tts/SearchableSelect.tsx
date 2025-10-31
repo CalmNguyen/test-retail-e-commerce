@@ -18,7 +18,7 @@ interface SearchableSelectProps {
     ariaLabel?: string;
 }
 
-export function SearchableSelect({
+function SearchableSelect({
     options,
     value,
     onChange,
@@ -32,7 +32,7 @@ export function SearchableSelect({
     const [searchTerm, setSearchTerm] = useState("");
     const dropdownRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
-
+    console.log("SearchableSelect select language")
     // Close dropdown when clicking outside
     useEffect(() => {
         function handleClickOutside(event: MouseEvent) {
@@ -145,3 +145,4 @@ export function SearchableSelect({
         </div>
     );
 }
+export default React.memo(SearchableSelect);

@@ -18,8 +18,9 @@ export function Navigation() {
         try {
             const ls = localStorage.getItem("userInfo");
             if (ls) return JSON.parse(ls);
-            const ck = Cookies.get("userInfo");
-            return ck ? JSON.parse(ck) : null;
+            return null;
+            // const ck = Cookies.get("userInfo");
+            // return ck ? JSON.parse(ck) : null;
         } catch {
             return null;
         }

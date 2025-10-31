@@ -9,7 +9,7 @@ export default function BlogClient({ blog }: { blog: BlogViewModel }) {
             <img src={blog.Thumbnail ?? ""} alt={blog.Title} className="rounded-lg mb-6" />
 
             <div
-                className="text-lg leading-relaxed"
+                className="text-lg leading-relaxed prose max-w-none whitespace-pre-wrap break-words"
                 dangerouslySetInnerHTML={{ __html: blog.Content ?? "" }}
             />
         </div>

@@ -32,13 +32,15 @@ export type ApiResModel<T> = {
 };
 
 // ---- Component ----
-export default function TTSHistory({
+
+function TTSHistory({
   hostUrl = "",
   pageSizeDefault = 10,
 }: {
   hostUrl?: string; // e.g. "https://ttsforfree.com"
   pageSizeDefault?: number;
 }) {
+  console.log('tts hí ren')
   // Date range: default last 7 days
   const todayIso = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const sevenDaysAgoIso = useMemo(() => {
@@ -454,14 +456,7 @@ export default function TTSHistory({
       <div className="mt-4 items-end flex justify-center ">
         <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} />
       </div>
-      {/* Pagination */}
-      {/* <div className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
-        <div className="text-sm text-gray-600">Page <b>{page}</b> / {Math.max(totalPages, 1)}</div>
-        <div className="flex items-center gap-2">
-          <button className="rounded-xl border px-3 py-1.5 disabled:opacity-50" disabled={!canPrev || loading} onClick={() => canPrev && setPage((p) => p - 1)}>Prev</button>
-          <button className="rounded-xl border px-3 py-1.5 disabled:opacity-50" disabled={!canNext || loading} onClick={() => canNext && setPage((p) => p + 1)}>Next</button>
-        </div>
-      </div> */}
     </div>
   );
 }
+export default React.memo(TTSHistory);

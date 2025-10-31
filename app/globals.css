@@ -79,3 +79,14 @@ iframe.ql-video {
   border-radius: 0.5rem;
   background-color: #f8f8f8;
 }
+
+/* Giữ nguyên chuỗi nhiều space + xuống dòng trong vùng soạn thảo */
+.ql-editor { 
+  white-space: break-spaces !important;
+}
+
+/* Code block vẫn dùng pre “chuẩn” */
+.ql-editor pre, 
+.ql-editor pre * {
+  white-space: pre !important;
+}

@@ -2,9 +2,10 @@
 
 import React, { useState } from "react";
 import { Play } from "lucide-react";
+import { Voice } from "@/app/model/tts.model";
 
 interface VoiceSelectProps {
-  options: any[];
+  options: Voice[];
   value: string;
   onChange: (id: string) => void;
   onReviewAudioChange: (id: string) => void;
@@ -15,13 +16,14 @@ interface VoiceSelectProps {
 
 // ...imports
 
-export function VoiceSelect({ ...props }: VoiceSelectProps) {
+function VoiceSelect({ ...props }: VoiceSelectProps) {
   const { options, value, onChange, onReviewAudioChange, placeholder = "Select Voice", disabled = false, className = "" } = props;
   const [search, setSearch] = useState("");
 
   const filtered = options.filter((o) =>
     o.name.toLowerCase().includes(search.toLowerCase())
   );
+  console.log("voice select")
 
   return (
     <div className={`w-full ${className} text-gray-700`}>
@@ -36,11 +38,14 @@ export function VoiceSelect({ ...props }: VoiceSelectProps) {
 
       <div className="max-h-60 overflow-y-auto flex flex-col gap-2 scrollbar-thin scrollbar-thumb-gray-300">
         {filtered.length > 0 ? (
-          filtered.map((o: any) => {
-            const isUpgrade = o.name?.toLowerCase().includes("wavenet"); // hoặc o.isPremium
+          filtered.map((o) => {
+            // const isUpgrade = o.name?.toLowerCase().includes("wavenet"); // hoặc o.isPremium
+            const isUpgrade = o.MustUpgrade; // hoặc o.isPremium
             const selected = o.id === value;
             // const itemDisabled = disabled || isUpgrade;
+            // const itemDisabled = disabled || isUpgrade || !o.IsAllow;
             const itemDisabled = disabled || isUpgrade || !o.IsAllow;
+
 
             const isLimited = !isUpgrade && !o.IsAllow
             return (
@@ -133,3 +138,4 @@ export function VoiceSelect({ ...props }: VoiceSelectProps) {
     </div>
   );
 }
+export default React.memo(VoiceSelect)

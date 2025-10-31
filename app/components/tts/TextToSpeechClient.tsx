@@ -1,15 +1,15 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { secureAxiosRequestClient } from "../../utils/secureAxiosRequest.client";
 import { Language, Voice } from "../../model/tts.model";
 import * as signalR from '@microsoft/signalr';
 import { BASE_URL } from "../../lib/api";
 import { LoadingOverlay } from "../../BaseComponents/LoadingSpinner";
-import { TextInputSection } from "./TextInputSection";
-import { VoiceControlsSection } from "./VoiceControlsSection";
+import TextInputSection from "./TextInputSection";
 import TTSHistory from "./TTSHistory";
 import { useHubEvent, useSignalR } from "@/app/lib/realtime/useSignalR";
 import { toast } from "react-toastify";
+import VoiceControlsSection from "./VoiceControlsSection";
 
 function TextToSpeechClient() {
     const [text, setText] = useState<string>("");
@@ -20,6 +20,13 @@ function TextToSpeechClient() {
     const [speed, setSpeed] = useState<number>(1);
     const [pitch, setPitch] = useState<number>(0);
     const [audioUrl, setAudioUrl] = useState<string | null>(null);
+
+    const onLanguageChange = useCallback((v: string) => setSelectedLanguage(v), []);
+    const onVoiceChange = useCallback((v: string) => setSelectedVoice(v), []);
+    const onVolumeChange = useCallback((v: string) => setVolume(parseFloat(v)), []);
+    const onSpeedChange = useCallback((v: string) => setSpeed(parseFloat(v)), []);
+    const onPitchChange = useCallback((v: string) => setPitch(parseFloat(v)), []);
+
 
     const [languages, setLanguages] = useState<Language[]>([]);
     const [voices, setVoices] = useState<Voice[]>([]);
@@ -32,9 +39,13 @@ function TextToSpeechClient() {
 
     const hostUrl = BASE_URL
 
-    function genFullUrlAudio(filePath: string): string {
+    // function genFullUrlAudio(filePath: string): string {
+    //     return `${hostUrl}/api/tts/streamFile?filename=${encodeURIComponent(filePath)}`;
+    // }
+    const genFullUrlAudio = useCallback((filePath: string) => {
         return `${hostUrl}/api/tts/streamFile?filename=${encodeURIComponent(filePath)}`;
-    }
+    }, [hostUrl]);
+
 
     const handlePlayAndDownload = async (
         e: React.MouseEvent<HTMLButtonElement> | null,
@@ -87,7 +98,8 @@ function TextToSpeechClient() {
                     VoicePersonalities: voice.VoicePersonalities,
                     ReviewAudio: voice.ReviewAudio,
                     TotalRequests: voice.TotalRequests,
-                    IsAllow: voice.IsAllow
+                    IsAllow: voice.IsAllow,
+                    MustUpgrade: voice.MustUpgrade,
                 });
             });
             if (maxLengthVoice.data.Data != 0)
@@ -103,11 +115,27 @@ function TextToSpeechClient() {
             setIsLoading(false)
         }
     };
-    function getVoicesForLanguage(): Voice[] {
-        return selectedLanguage
-            ? allVoice.filter(v => v.LanguageCode === selectedLanguage)
-            : [];
-    }
+
+    // function getVoicesForLanguage(): Voice[] {
+    //     return selectedLanguage
+    //         ? allVoice.filter(v => v.LanguageCode === selectedLanguage)
+    //         : [];
+    // }
+    // Tạo map 1 lần theo allVoice
+    const voiceByLangMap = useMemo(() => {
+        const m = new Map<string, Voice[]>();
+        allVoice.forEach(v => {
+            if (!m.has(v.LanguageCode)) m.set(v.LanguageCode, []);
+            m.get(v.LanguageCode)!.push(v);
+        });
+        return m;
+    }, [allVoice]);
+
+    // Hàm ổn định (không đổi tham chiếu mỗi render)
+    const getVoicesForLanguage = useCallback(() => {
+        console.log("getVoicesForLanguage")
+        return selectedLanguage ? (voiceByLangMap.get(selectedLanguage) ?? []) : [];
+    }, [selectedLanguage, voiceByLangMap]);
     useEffect(() => {
         const fetchDataAsync = async () => {
             await fetchData();
@@ -116,39 +144,18 @@ function TextToSpeechClient() {
         fetchDataAsync();
     }, []);
 
-    function isTextValid(): boolean {
-        return text.length > 0 && text.length <= maxChars && selectedVoice.length > 0;
-    }
-
-
-
-    // async function handleGenerate() {
-    //     // In a real implementation, this would call an API to generate the speech
-    //     // For now, we'll just simulate it with a mock URL
-    //     setIsLoading(true)
-
-    //     var data = {
-    //         Texts: text,
-    //         Voice: selectedVoice,
-    //         Volume: volume,
-    //         Speed: speed,
-    //         Pitch: pitch,
-    //         ConnectionId: connectionId
-    //     }
-
-    //     const response = await secureAxiosRequestClient(`${hostUrl}/api/tts/create`, {
-    //         method: 'POST',
-    //         data,
-    //         headers: {
-    //             'Content-Type': 'application/json',
-    //         },
-    //     });
-    //     return response;
+    // function isTextValid(): boolean {
+    //     return text.length > 0 && text.length <= maxChars && selectedVoice.length > 0;
     // }
+
+    const isTextValid = useMemo(
+        () => text.length > 0 && text.length <= maxChars && !!selectedVoice,
+        [text, maxChars, selectedVoice]
+    );
     const hubUrl = useMemo(() => `${hostUrl}/notificationHub`, [hostUrl]);
     const { on, isConnected, connectionId, start } = useSignalR(hubUrl, { autoStart: true });
     const canGenerate = () =>
-        isTextValid() && isConnected && !!connectionId;
+        isTextValid && isConnected && !!connectionId;
     // 2) Đăng ký event nhận kết quả (gọn + chống trùng)
     useHubEvent(on, "ReceiveTTSResult", async (data: any) => {
         console.log("📥 ReceiveTTSResult:", data);
@@ -182,7 +189,7 @@ function TextToSpeechClient() {
                 setIsLoading(false);
                 toast.error(response.data.Message);
             }
-            else if(response.data.Id >= 1 && response.data.Data){
+            else if (response.data.Id >= 1 && response.data.Data) {
                 setIsLoading(false);
                 handleReviewAudioChange(response.data.Data)
             }
@@ -195,9 +202,12 @@ function TextToSpeechClient() {
         finally {
         }
     }
-    function handleReviewAudioChange(reviewAudioUrl: string) {
+    // function handleReviewAudioChange(reviewAudioUrl: string) {
+    //     setAudioUrl(genFullUrlAudio(reviewAudioUrl));
+    // }
+    const handleReviewAudioChange = useCallback((reviewAudioUrl: string) => {
         setAudioUrl(genFullUrlAudio(reviewAudioUrl));
-    }
+    }, [genFullUrlAudio]);
     return (
         <>
             {isLoading ? (
@@ -223,18 +233,14 @@ function TextToSpeechClient() {
                     <VoiceControlsSection
                         selectedLanguage={selectedLanguage}
                         selectedVoice={selectedVoice}
-                        volume={volume}
-                        speed={speed}
                         pitch={pitch}
                         audioUrl={audioUrl}
                         languages={languages}
                         getVoicesForLanguage={getVoicesForLanguage}
-                        isTextValid={isTextValid()}
-                        onLanguageChange={setSelectedLanguage}
-                        onVoiceChange={setSelectedVoice}
-                        onVolumeChange={(val) => setVolume(parseFloat(val))}
-                        onSpeedChange={(val) => setSpeed(parseFloat(val))}
-                        onPitchChange={(val) => setPitch(parseFloat(val))}
+                        isTextValid={isTextValid}
+                        onLanguageChange={onLanguageChange}
+                        onVoiceChange={onVoiceChange}
+                        onPitchChange={onPitchChange}
                         onGenerate={handleGenerate}
                         onReviewAudioChange={handleReviewAudioChange}
                     />

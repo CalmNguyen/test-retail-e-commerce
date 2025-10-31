@@ -204,7 +204,7 @@ export default function FaqsEditor({
     try {
       const json = JSON.stringify(items.map((x, i) => ({ q: x.q, a: x.a, order: i })));
       await navigator.clipboard.writeText(json);
-    } catch {}
+    } catch { }
   };
 
   return (
@@ -237,9 +237,9 @@ export default function FaqsEditor({
 
       {/* Quick Import box */}
       <div className="rounded-lg border p-3 bg-white/60 space-y-2">
-       <label className="block text-xs text-gray-600">
-  Dán nhanh JSON / danh sách (hỗ trợ: <code>[&#123;&#123;q,a&#125;&#125;]</code>, <code>[[q,a]]</code>, dòng kiểu <code>Q:…</code> / <code>A:…</code> hoặc <code>question - answer</code>)
-</label>
+        <label className="block text-xs text-gray-600">
+          Dán nhanh JSON / danh sách (hỗ trợ: <code>[&#123;&#123;q,a&#125;&#125;]</code>, <code>[[q,a]]</code>, dòng kiểu <code>Q:…</code> / <code>A:…</code> hoặc <code>question - answer</code>)
+        </label>
 
         <textarea
           value={quickInput}

@@ -1,15 +1,13 @@
-import React, { useEffect, useRef, useState } from "react";
-import { SearchableSelect } from "./SearchableSelect";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import AudioPlayer from 'react-audio-player';
 import { Language, Voice } from "../../model/tts.model";
-import { VoiceSelect } from "./VoiceSelect";
 import { logEvent } from "@/app/lib/ga";
+import VoiceSelect from "./VoiceSelect";
+import SearchableSelect from "./SearchableSelect";
 
 interface VoiceControlsSectionProps {
     selectedLanguage: string;
     selectedVoice: string;
-    volume: number;
-    speed: number;
     pitch: number;
     audioUrl: string | null;
     languages: Language[];
@@ -17,18 +15,14 @@ interface VoiceControlsSectionProps {
     isTextValid: boolean;
     onLanguageChange: (language: string) => void;
     onVoiceChange: (voice: string) => void;
-    onVolumeChange: (volume: string) => void;
-    onSpeedChange: (speed: string) => void;
     onPitchChange: (pitch: string) => void;
     onReviewAudioChange: (pitch: string) => void;
     onGenerate: () => void;
 }
 
-export function VoiceControlsSection({
+const VoiceControlsSection: React.FC<VoiceControlsSectionProps> = ({
     selectedLanguage,
     selectedVoice,
-    volume,
-    speed,
     pitch,
     audioUrl,
     languages,
@@ -36,16 +30,13 @@ export function VoiceControlsSection({
     isTextValid,
     onLanguageChange,
     onVoiceChange,
-    onVolumeChange,
-    onSpeedChange,
     onPitchChange,
     onReviewAudioChange,
     onGenerate,
-}: VoiceControlsSectionProps) {
+}: VoiceControlsSectionProps) => {
     const audioRef = useRef<HTMLAudioElement | null>(null);
     const [speedClient, setSpeedClient] = useState(1.0);
     const [volumeClient, setVolumeClient] = useState(100); // %
-
     // Khi audioUrl đổi → load file mới và phát
     useEffect(() => {
         if (!audioRef.current || !audioUrl) return;
@@ -99,29 +90,22 @@ export function VoiceControlsSection({
     useEffect(() => { localStorage.setItem("audioSpeed", String(speedClient)); }, [speedClient]);
     useEffect(() => { localStorage.setItem("audioVolume", String(volumeClient)); }, [volumeClient]);
     const [showSettings, setShowSettings] = useState(false);
+    const voiceOptions = useMemo(() => getVoicesForLanguage(), [getVoicesForLanguage]);
+    const languageOptions = useMemo(
+  () => [{ id: "", name: "Select Language" }, ...languages],
+  [languages]
+);
     return (
         <div className="flex flex-col gap-6">
             <SearchableSelect
-                options={[{ id: "", name: "Select Language" }, ...languages]}
+                options={languageOptions}
                 value={selectedLanguage}
                 onChange={onLanguageChange}
                 placeholder="Select Language"
                 ariaLabel="Select language"
             />
-
-            {/* <SearchableSelect
-                options={[{ id: "", name: "Select Voice" }, ...getVoicesForLanguage()]}
-                value={selectedVoice}
-                onChange={onVoiceChange}
-                placeholder="Select Voice"
-                disabled={!selectedLanguage}
-                style={{
-                    opacity: selectedLanguage ? 1 : 0.5,
-                }}
-                ariaLabel="Select voice"
-            /> */}
             <VoiceSelect
-                options={getVoicesForLanguage()}
+                options={voiceOptions}
                 value={selectedVoice}
                 onChange={onVoiceChange}
                 onReviewAudioChange={onReviewAudioChange}
@@ -243,3 +227,4 @@ export function VoiceControlsSection({
         </div>
     );
 }
+export default React.memo(VoiceControlsSection);

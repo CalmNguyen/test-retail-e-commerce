@@ -10,7 +10,7 @@ const tokenStore = {
   setRefresh: (t: string) => { if (typeof window !== "undefined") localStorage.setItem("refreshToken", t); },
   getUserId: () =>
     (typeof window === "undefined" ? null : localStorage.getItem("userId")),
-  clear: () => { if (typeof window !== "undefined") { localStorage.removeItem("token"); localStorage.removeItem("refreshToken"); } },
+  clear: () => { if (typeof window !== "undefined") { localStorage.removeItem("token"); localStorage.removeItem("refreshToken"); localStorage.removeItem("userInfo"); } },
 };
 
 let isRefreshing = false;
