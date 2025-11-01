@@ -2,8 +2,8 @@ import React, { Suspense } from "react";
 import { secureAxiosRequestServer } from "@/app/utils/secureAxiosRequest.server";
 import { BASE_URL } from "@/app/lib/api";
 import { BlogViewModel } from "@/app/model/blog.model";
-import BlogClient from "@/app/blogs/[slug]/BlogClient";
-import BlogListLazy from "@/app/blogs/[slug]/BlogListLazy";
+import BlogClient from "@/app/[lang]/blogs/[slug]/BlogClient";
+import BlogListLazy from "@/app/[lang]/blogs/[slug]/BlogListLazy";
 export async function generateMetadata({ params }: any) {
     const { slug } = await params;
 

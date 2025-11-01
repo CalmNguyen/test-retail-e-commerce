@@ -8,7 +8,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: ["/"],
-        disallow: ["/api/", "/admin/", "/vi/store/"], // chặn crawler index phần admin hoặc API
+        disallow: ["/api/", "/admin/", "/vi/store/, /favicon.ico"], // chặn crawler index phần admin hoặc API
       },
     ],
     sitemap: "https://ttsforfree.com/sitemap.xml",

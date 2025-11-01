@@ -8,8 +8,8 @@ import { Pagination } from "../../BaseComponents/Pagination";
 import { PostModal } from "./component/PostModal";
 import { BASE_URL } from "@/app/lib/api";
 import { toast, ToastContainer } from "react-toastify";
-import { blogService } from "@/app/service/blogService";
-import { uploadService } from "@/app/service/uploadService";
+import { blogService } from "@/app/[lang]/service/blogService";
+import { uploadService } from "@/app/[lang]/service/uploadService";
 import { Post } from "@/app/model/blog.model";
 import { LoadingOverlay } from "@/app/BaseComponents/LoadingSpinner";
 

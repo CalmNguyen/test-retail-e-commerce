@@ -6,7 +6,7 @@ import { useState, useEffect } from "react";
 import { Pagination } from "../../BaseComponents/Pagination";
 // import { PostModal } from "./component/PostModal";
 import { toast, ToastContainer } from "react-toastify";
-import { groupRoleService } from "@/app/service/groupRoleService";
+import { groupRoleService } from "@/app/[lang]/service/groupRoleService";
 import { GroupRoleHeader } from "./component/GroupRoleHeader";
 import { GroupRoleList } from "./component/GroupRoleList";
 import { GroupRoleModal } from "./component/GroupRoleModal";

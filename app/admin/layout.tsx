@@ -65,7 +65,7 @@ import Link from "next/link";
 import { ToastContainer } from "react-toastify";
 // import { useSelector } from "react-redux";
 import { RootState } from "@/store";
-import { permissionService } from "../service/permissionService";
+import { permissionService } from "../[lang]/service/permissionService";
 import { PermissionResponse } from "../model/permission.model";
 
 interface AdminLayoutProps {

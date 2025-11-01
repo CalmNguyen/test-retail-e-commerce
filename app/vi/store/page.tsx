@@ -1,4 +1,4 @@
-import BlogCard from "@/app/blogs/components/BlogCard";
+import BlogCard from "@/app/[lang]/blogs/components/BlogCard";
 import { BASE_URL } from "@/app/lib/api";
 import { BlogViewModel } from "@/app/model/blog.model";
 import { secureAxiosRequestServer } from "@/app/utils/secureAxiosRequest.server";

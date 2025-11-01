@@ -3,9 +3,9 @@ import * as React from "react";
 import { useState } from "react";
 import { RoleSelector } from "./component/RoleSelector";
 import { PermissionsContent } from "./component/PermissionsContent";
-import { permissionService } from "@/app/service/permissionService";
+import { permissionService } from "@/app/[lang]/service/permissionService";
 import { BaseItemDropdownListResponse } from "@/app/model/base.model";
-import { commonService } from "@/app/service/commonService";
+import { commonService } from "@/app/[lang]/service/commonService";
 import { PermissionResponse } from "@/app/model/permission.model";
 import { toast } from "react-toastify";
 

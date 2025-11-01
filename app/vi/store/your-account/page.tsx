@@ -8,10 +8,10 @@ import { Pagination } from "@/app/BaseComponents/Pagination";
 import { PostModal } from "./component/PostModal";
 import { BASE_URL } from "@/app/lib/api";
 import { toast, ToastContainer } from "react-toastify";
-import { uploadService } from "@/app/service/uploadService";
+import { uploadService } from "@/app/[lang]/service/uploadService";
 import { Post } from "@/app/model/blog.model";
 import { LoadingOverlay } from "@/app/BaseComponents/LoadingSpinner";
-import { storeService } from "@/app/service/storeService";
+import { storeService } from "@/app/[lang]/service/storeService";
 
 export default function PostManagement() {
   const [posts, setPosts] = useState<Post[]>([]);

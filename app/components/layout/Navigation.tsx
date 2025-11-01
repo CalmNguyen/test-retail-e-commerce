@@ -1,16 +1,54 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, usePathname } from 'next/navigation';
 import { RootState } from "@/store";
 // import { useSelector } from "react-redux";
 import Cookies from "js-cookie";
 import Link from "next/link";
+import { Locale } from "@/app/lib/i18n";
 
-export function Navigation() {
+type MenuItem = { href: string; label: string };
+
+function normalize(p: string) {
+    if (!p) return "/";
+    let s = p.startsWith("/") ? p : `/${p}`;
+    s = s.replace(/\/+$/, "");
+    return s === "" ? "/" : s;
+}
+
+function stripLang(pathname: string, lang?: string) {
+    const prefix = `/${lang ?? "en"}`;
+    if (pathname.startsWith(prefix)) {
+        const cut = pathname.slice(prefix.length) || "/";
+        return normalize(cut);
+    }
+    return normalize(pathname);
+}
+export function Navigation({ lang }: { lang?: Locale }) {
     const router = useRouter();
     const pathname = usePathname();
+    // 1) Tính sẵn đường dẫn "nhìn thấy" (đã bỏ /[lang])
+    const visiblePath = useMemo(() => stripLang(pathname || "/", lang), [pathname, lang]);
 
+    // 2) Khai báo menu 1 chỗ cho nhất quán (không slash cuối)
+    const items: MenuItem[] = useMemo(() => ([
+        { href: "/", label: "Home" },
+        { href: "/books/", label: "Books" },
+        { href: "/ocr/", label: "Image To Text" },
+        { href: "/speech-to-text/", label: "Speech To Text" },
+        { href: "/blogs/", label: "Blog" },
+    ]), []);
+
+    // 3) So khớp active theo segment: exact trước, rồi prefix có dấu /
+    const isHrefActive = useCallback((href: string) => {
+        const target = normalize(href);
+        if (target === "/") return visiblePath === "/";
+        if (visiblePath === target) return true;
+        return visiblePath.startsWith(target + "/");
+    }, [visiblePath]);
+
+    // 4) Log 1 lần ở ngoài (đúng thực tế)
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const [user, setUser] = useState<any>(null);
 
@@ -70,11 +108,16 @@ export function Navigation() {
         // Đưa người dùng quay về trang hiện tại sau khi login
         router.push(`/login?returnTo=${encodeURIComponent(pathname || "/")}`);
     };
+    const otherLang = lang === "en" ? "vi" : "en";
 
-    const isActive = (href: string) => {
-        if (href === "/") return pathname === "/";
-        return pathname?.startsWith(href);
-    };
+    const switchLang = useCallback((target: "en" | "vi") => {
+        const current = pathname || "/";
+        const prefix = `/${lang}`;
+        let pathWithoutPrefix = stripLang(current, lang);
+
+        const newUrl = `/${target}${pathWithoutPrefix}${window.location.search || ""}`;
+        router.push(newUrl);
+    }, [pathname, lang, router]);
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("refreshToken");
@@ -89,56 +132,48 @@ export function Navigation() {
         <nav className="sticky top-0 px-0 py-5 border-b border-solid backdrop-blur-[20px] bg-neutral-10 bg-opacity-80 border-b-stone-100 border-b-opacity-10 z-[100]">
             <div className="w-full flex justify-between items-center px-6 py-0 mx-auto my-0 max-w-screen-lg cursor-pointer">
                 <Link href="/" className="flex items-center gap-3">
-                    <img
-                        src="/images/logo.webp"
-                        alt="TTS For Free Logo"
-                        className="w-10 h-10 rounded-lg object-cover"
-                    />
+                    <img src="/images/logo.webp" alt="TTS For Free Logo" className="w-10 h-10 rounded-lg object-cover" />
                     <span className="text-lg font-[600] text-yellow-400">TTS For Free</span>
                 </Link>
 
-                {/* Desktop Navigation Links - hidden on mobile */}
-                <div className="hidden md:flex gap-8">
-                    <a
-                        href="/"
-                        className={`text-base no-underline ${isActive('/') ? "font-[610] text-stone-950" :
-                            "font-[510] text-neutral-400"
+                <div className="hidden md:flex gap-8 relative">
+                    {items.map(i => {
+                        const active = isHrefActive(i.href);
+                        return (
+                            <Link
+                                key={i.href}
+                                href={i.href}
+                                prefetch={false}
+                                className={`relative inline-flex items-center text-base no-underline ${active ? "font-[610] text-stone-950" : "font-[510] text-neutral-400"
+                                    }`}
+                            >
+                                {i.label}
+                            </Link>
+                        );
+                    })}
+                </div>
+                <div className="flex items-center gap-2 ml-2 select-none">
+                    <button
+                        onClick={() => switchLang("en")}
+                        className={`px-2 py-1 rounded-md text-sm ${lang === 'en'
+                                ? "font-bold text-stone-950 bg-white shadow"
+                                : "text-neutral-500 hover:text-stone-900"
                             }`}
                     >
-                        Home
-                    </a>
-                    <a
-                        href="/books"
-                        className={`text-base no-underline ${isActive('/books/') ? "font-[610] text-stone-950" :
-                            "font-[510] text-neutral-400"
+                        EN
+                    </button>
+
+                    <span className="text-neutral-400">|</span>
+
+                    <button
+                        onClick={() => switchLang("vi")}
+                        className={`px-2 py-1 rounded-md text-sm ${lang === 'vi'
+                                ? "font-bold text-stone-950 bg-white shadow"
+                                : "text-neutral-500 hover:text-stone-900"
                             }`}
                     >
-                        Books
-                    </a>
-                    <a
-                        href="/ocr"
-                        className={`text-base no-underline ${isActive('/ocr/') ? "font-[610] text-stone-950" :
-                            "font-[510] text-neutral-400"
-                            }`}
-                    >
-                        Image To Text
-                    </a>
-                    <a
-                        href="/speech-to-text"
-                        className={`text-base no-underline ${isActive('/speech-to-text/') ? "font-[610] text-stone-950" :
-                            "font-[510] text-neutral-400"
-                            }`}
-                    >
-                        Speech To Text
-                    </a>
-                    <a
-                        href="/blogs"
-                        className={`text-base no-underline ${isActive('/blogs') ? "font-[610] text-stone-950" :
-                            "font-[510] text-neutral-400"
-                            }`}
-                    >
-                        Blog
-                    </a>
+                        VI
+                    </button>
                 </div>
 
                 <div className="hidden md:flex items-center gap-3 text-black">
@@ -219,41 +254,30 @@ export function Navigation() {
             {/* Mobile Menu - slides down when open */}
             {mobileMenuOpen && (
                 <div className="md:hidden px-6 py-4 bg-zinc-100 border-b border-stone-300 border-opacity-10 animate-slideDown rounded-2xl">
-                    <div className="flex flex-col gap-4">
-                        <a
-                            href="/"
-                            className="text-base no-underline font-[510] text-stone-950 py-2"
-                        >
-                            Home
-                        </a>
-                        <a
-                            href="/books"
-                            className="text-base no-underline font-[510] text-neutral-400 py-2"
-                        >
-                            Books
-                        </a>
-                        <a
-                            href="/ocr"
-                            className="text-base no-underline font-[510] text-neutral-400 py-2"
-                        >
-                            Image To Text
-                        </a>
-                        <a
-                            href="/speech-to-text"
-                            className="text-base no-underline font-[510] text-neutral-400 py-2"
-                        >
-                            Speech To Text
-                        </a>
-                        <a
-                            href="/blogs"
-                            className="text-base no-underline font-[510] text-neutral-400 py-2"
-                        >
-                            Blog
-                        </a>
+                    <div className="flex flex-col gap-2 relative">
+                        {items.map((i) => {
+                            const active = isHrefActive(i.href);
+                            return (
+                                <Link
+                                    key={i.href}
+                                    href={i.href}
+                                    prefetch={false}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className={`relative inline-flex items-center justify-between rounded-lg px-3 py-2 no-underline
+              ${active ? "font-[610] text-stone-950 bg-white" : "font-[510] text-neutral-600 hover:text-stone-900"}`}
+                                >
+                                    <span>{i.label}</span>
+                                    {/* dấu > cho dễ bấm trên mobile */}
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                                        <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                                    </svg>
+                                </Link>
+                            );
+                        })}
 
                         {/* --- Nếu có user thì hiện avatar + logout --- */}
                         {user ? (
-                            <div className="flex items-center justify-between bg-white rounded-lg px-4 py-2 border border-zinc-200">
+                            <div className="mt-2 flex items-center justify-between bg-white rounded-lg px-4 py-2 border border-zinc-200">
                                 <div className="flex items-center gap-3">
                                     <img
                                         src={user.ProfilePictureUrl || "/default-avatar.png"}
@@ -273,7 +297,7 @@ export function Navigation() {
                             </div>
                         ) : (
                             <button
-                                className="mt-2 w-full px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors"
+                                className="mt-3 w-full px-4 py-2 text-sm font-[510] rounded-lg bg-zinc-800 text-stone-50 hover:bg-zinc-700 transition-colors"
                                 onClick={handleLoginClick}
                             >
                                 Login
@@ -282,6 +306,7 @@ export function Navigation() {
                     </div>
                 </div>
             )}
+
 
         </nav>
     );
