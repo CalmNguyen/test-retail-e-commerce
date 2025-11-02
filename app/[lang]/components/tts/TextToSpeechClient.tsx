@@ -1,17 +1,22 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { secureAxiosRequestClient } from "../../utils/secureAxiosRequest.client";
-import { Language, Voice } from "../../model/tts.model";
+import { secureAxiosRequestClient } from "../../../utils/secureAxiosRequest.client";
+import { Language, Voice } from "../../../model/tts.model";
 import * as signalR from '@microsoft/signalr';
-import { BASE_URL } from "../../lib/api";
-import { LoadingOverlay } from "../../BaseComponents/LoadingSpinner";
+import { BASE_URL } from "../../../lib/api";
+import { LoadingOverlay } from "../../../BaseComponents/LoadingSpinner";
 import TextInputSection from "./TextInputSection";
 import TTSHistory from "./TTSHistory";
 import { useHubEvent, useSignalR } from "@/app/lib/realtime/useSignalR";
 import { toast } from "react-toastify";
 import VoiceControlsSection from "./VoiceControlsSection";
+import { Lang } from "@/app/lib/meta-i18n";
 
-function TextToSpeechClient() {
+type Props = {
+  lang: Lang;           // ⬅️ nhận lang từ parent (server)
+};
+
+function TextToSpeechClient({ lang }: Props) {
     const [text, setText] = useState<string>("");
     const [maxChars, setMaxChars] = useState<number>(10000);
     const [selectedLanguage, setSelectedLanguage] = useState<string>("en");
@@ -225,6 +230,7 @@ function TextToSpeechClient() {
                         text={text}
                         maxChars={maxChars}
                         onTextChange={setText}
+                        lang={lang}
                     />
                 </div>
 
@@ -247,8 +253,8 @@ function TextToSpeechClient() {
                 </div>
             </div>
 
-            <div className="mb-8">
-                <TTSHistory hostUrl={hostUrl} />
+            <div className="mb-4">
+                <TTSHistory hostUrl={hostUrl} lang={lang} />
             </div>
         </>
     )

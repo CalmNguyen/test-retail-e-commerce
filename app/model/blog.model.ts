@@ -16,7 +16,8 @@ export interface BlogViewModel {
     LikeCount?: number | 0;
     DislikeCount?: number | 0;
     ViewCount?: number | 0;
-    FaqsJson?: string | null
+    FaqsJson?: string | null;
+    Language?: string | null;
 }
 
 export interface Post {
@@ -33,6 +34,7 @@ export interface Post {
   Status: number;
   IsActive: boolean | true;
   FaqsJson?: string;
+  Language: string;
 }
 
 export interface PostsResponse {

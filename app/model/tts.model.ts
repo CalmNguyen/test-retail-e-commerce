@@ -36,3 +36,15 @@ export interface TTSInitialData {
   voices: Voice[];
   maxChars: number;
 }
+
+
+
+export type TtsRequestResponse = {
+  Id: number;
+  Text: string;
+  Voice: string;
+  FilePath: string;
+  StatusId: number;
+  CreatedDate: string;
+  ModifiedDate?: string | null;
+};

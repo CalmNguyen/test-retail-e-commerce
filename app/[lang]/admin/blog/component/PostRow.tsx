@@ -8,11 +8,20 @@ interface PostRowProps {
   onDelete: (postId: number) => void;
   onStatusChange: (postId: number, status: boolean) => void;
 }
-
+export const langDisplay: Record<string, { label: string; flag: string }> = {
+  en: { label: "English", flag: "🇺🇸" },
+  vi: { label: "Tiếng Việt", flag: "🇻🇳" },
+};
+export function displayLang(lang?: string) {
+  return langDisplay[lang ?? ""] ?? { label: "Unknown", flag: "🌐" };
+}
 export function PostRow({ post, onEdit, onDelete, onStatusChange }: PostRowProps) {
   return (
     <article className="grid gap-4 items-center p-4 border-b border-solid border-b-slate-100 grid-cols-[100px_1fr_120px_100px_140px] max-md:gap-3 max-md:p-4 max-md:grid-cols-[1fr]">
       <div className="max-md:flex max-md:gap-3 max-md:items-center">
+        <span className="text-lg text-black" title={displayLang(post.Language).label}>
+          <strong>Ngôn ngữ: </strong> {displayLang(post.Language).label}
+        </span>
         {post.Thumbnail ? (
           <img
             className="object-cover rounded-md border border-solid border-slate-200 h-[60px] w-[60px]"
@@ -66,18 +75,24 @@ export function PostRow({ post, onEdit, onDelete, onStatusChange }: PostRowProps
       <div className="text-sm text-gray-500">
         {post.ReadTime || "---"}
       </div>
-      <div className="flex gap-2">
+      <div className="gap-2">
         <button
-          className="px-2.5 py-1.5 text-xs text-white bg-emerald-500 rounded transition-all cursor-pointer border-[none] duration-[0.2s] hover:bg-emerald-600"
+          className="m-2 px-2.5 py-1.5 text-xs text-white bg-emerald-500 rounded transition-all cursor-pointer border-[none] duration-[0.2s] hover:bg-emerald-600"
           onClick={() => onEdit(post)}
         >
-          Sửa
+          Cập nhật
         </button>
         <button
           className="px-2.5 py-1.5 text-xs text-white bg-red-500 rounded transition-all cursor-pointer border-[none] duration-[0.2s] hover:bg-red-600"
           onClick={() => onDelete(post.Id)}
         >
           Xóa
+        </button>
+        <button
+          className="m-2 px-2.5 py-1.5 text-xs text-white bg-amber-400 rounded transition-all duration-200 hover:bg-amber-800 active:scale-95 shadow-sm"
+          // onClick={() => onDelete(post.Id)}
+        >
+          Thêm bản dịch
         </button>
       </div>
     </article>

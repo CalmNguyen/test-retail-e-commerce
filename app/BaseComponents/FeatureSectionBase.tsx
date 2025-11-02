@@ -4,6 +4,7 @@ import { FeatureGrid } from "./FeatureGrid";
 import { FAQList } from "./faq/FAQList";
 import { Feature, FaqItem } from "@/app/model/base.model";
 import { ReactNode } from "react";
+import React from "react";
 
 type Props = {
   title: string;
@@ -14,7 +15,7 @@ type Props = {
   jsonLdId?: string;      // phòng trùng id khi nhiều section
 };
 
-export default function FeatureSection({
+function FeatureSection ({
   title,
   subtitle,
   features,
@@ -42,3 +43,4 @@ export default function FeatureSection({
     </>
   );
 }
+export default React.memo(FeatureSection)

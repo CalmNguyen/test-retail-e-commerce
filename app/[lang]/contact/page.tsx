@@ -1,4 +1,5 @@
 import { Locale } from "@/app/lib/i18n";
+import { Lang } from "@/app/lib/meta-i18n";
 import type { Metadata } from "next";
 
 export const dynamic = "force-static";
@@ -48,12 +49,17 @@ const meta: Record<Locale, Metadata> = {
   },
 };
 
-export function generateMetadata({ params }: { params: { lang: Locale } }) {
-  return meta[params.lang] ?? meta.en;
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: Locale }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  return meta[lang];
 }
 
 // ✅ Nội dung song ngữ
-const content = {
+const content : Record<Lang, { heading: string; body: string[] }> =  {
   en: {
     heading: "Contact Us",
     body: [
@@ -76,8 +82,12 @@ const content = {
   },
 };
 
-export default function ContactPage({ params }: { params: { lang: Locale } }) {
-  const lang: Locale = params.lang === "vi" ? "vi" : "en";
+export default async function ContactPage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
   const { heading, body } = content[lang];
 
   return (

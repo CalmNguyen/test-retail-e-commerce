@@ -1,4 +1,6 @@
 import { Locale } from "@/app/lib/i18n";
+import { Lang } from "@/app/lib/meta-i18n";
+import { Metadata } from "next";
 import React from "react";
 
 // ✅ Metadata theo từng ngôn ngữ ngay trong file
@@ -16,7 +18,7 @@ const aboutMeta = {
 };
 
 // ✅ Nội dung theo từng ngôn ngữ
-const aboutContent = {
+const aboutContent: Record<Lang, { heading: string; paragraphs: string[] }> = {
   en: {
     heading: "About Us",
     paragraphs: [
@@ -38,13 +40,16 @@ const aboutContent = {
 };
 
 // ✅ Tự tạo metadata theo lang
-export function generateMetadata({ params }: { params: { lang: Locale } }) {
-  const lang = params.lang === "vi" ? "vi" : "en";
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: Locale }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
   return aboutMeta[lang];
 }
-
-export default function AboutUsPage({ params }: { params: { lang: Locale } }) {
-  const lang = params.lang === "vi" ? "vi" : "en";
+export default async function AboutUsPage({ params }: { params: { lang: Lang } }) {
+  const { lang } = await params;
   const { heading, paragraphs } = aboutContent[lang];
 
   return (

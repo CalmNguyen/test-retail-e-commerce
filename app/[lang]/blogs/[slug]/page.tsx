@@ -10,7 +10,7 @@ import { FaqItem } from "@/app/model/base.model";
 import FaqJsonLd from "@/app/BaseComponents/seo/FaqJsonLd";
 import { FAQList } from "@/app/BaseComponents/faq/FAQList";
 export async function generateMetadata({ params }: any) {
-    const { slug } = await params;
+    const { slug, lang } = await params;
 
     try {
         const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/detail?slug=${slug}`);
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: any) {
             title: blog?.MetaTitle ?? "Blog detail",
             description: blog?.MetaDescription ?? "",
             keywords: blog?.Tags ?? "",
-            alternates: { canonical: `https://ttsforfree.com/blogs/${slug}` },
+            alternates: { canonical: `https://ttsforfree.com/${lang}/blogs/${slug}` },
             openGraph: {
                 title: blog?.MetaTitle,
                 description: blog?.MetaDescription,
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: any) {
 }
 
 export default async function BlogDetailPage({ params }: any) {
-    const { slug } = await params;
+    const { slug, lang } = await params;
     const hostUrl = BASE_URL;
 
     if (!slug) return <div>Blog not found</div>;
@@ -50,7 +50,7 @@ export default async function BlogDetailPage({ params }: any) {
         const detailRes = await secureAxiosRequestServer(`${hostUrl}/api/blogs/detail?slug=${slug}`);
 
         const blog: BlogViewModel = detailRes.data.Data;
-        if (!blog) return <div>Blog not found</div>;
+        if (!blog || blog.Language != lang) return <div className="text-black align-middle justify-center">Blog not found</div>;
 
         const faq: FaqItem[] = (() => {
             try {

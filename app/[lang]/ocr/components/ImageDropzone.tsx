@@ -1,11 +1,32 @@
+import { Lang } from "@/app/lib/meta-i18n";
 import { useCallback } from "react";
 
 interface ImageDropzoneProps {
   onFiles: (files: File[]) => void;
   disabled?: boolean;
+  lang: Lang;
 }
+type Dict = Record<
+  Lang,
+  {
+    hint: string;
+    formats: string;
+  }
+>;
 
-const ImageDropzone: React.FC<ImageDropzoneProps> = ({ onFiles, disabled }) => {
+const dict: Dict = {
+  en: {
+    hint: "Drag & drop an image here, or click to select a file",
+    formats: "Supported formats: JPG, PNG, WEBP…",
+  },
+  vi: {
+    hint: "Kéo & thả ảnh vào đây, hoặc bấm để chọn tệp",
+    formats: "Định dạng hỗ trợ: JPG, PNG, WEBP…",
+  },
+};
+
+const ImageDropzone: React.FC<ImageDropzoneProps> = ({ onFiles, disabled, lang }) => {
+  const d = dict[lang]
   const toImageFiles = (files: File[]) =>
     files.filter((f) => f.type.startsWith("image/"));
 
@@ -88,10 +109,10 @@ const ImageDropzone: React.FC<ImageDropzoneProps> = ({ onFiles, disabled }) => {
       aria-disabled={disabled}
     >
       <p className="text-sm text-gray-600">
-        Drag & drop an image here, or click to select a file
+        {d.hint}
       </p>
       <p className="text-xs text-gray-400 mt-1">
-        Supported formats: JPG, PNG, WEBP…
+        {d.formats}
       </p>
 
     </div>

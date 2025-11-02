@@ -48,8 +48,13 @@ const meta: Record<Locale, Metadata> = {
   },
 };
 
-export function generateMetadata({ params }: { params: { lang: Locale } }): Metadata {
-  return meta[params.lang] ?? meta.en;
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: Locale }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  return meta[lang];
 }
 
 // ✅ Nội dung song ngữ đơn giản
@@ -74,8 +79,8 @@ const content = {
   },
 };
 
-export default function CareersPage({ params }: { params: { lang: Locale } }) {
-  const lang = params.lang === "vi" ? "vi" : "en";
+export default async function CareersPage({ params }: { params: { lang: Locale } }) {
+  const { lang } = await params;
   const { heading, paras } = content[lang];
 
   return (

@@ -5,10 +5,10 @@ import "../globals.css";
 import "react-quill-new/dist/quill.snow.css";
 // import { KEY_CLIENT_GA, KEY_CLIENT_GA_STATS } from "./lib/environment";
 import { ToastContainer } from "react-toastify";
-import { Navigation } from "../components/layout/Navigation";
+import { Navigation } from "./components/layout/Navigation";
 import ScrollToTop from "../BaseComponents/ScrollToTop";
-import { Footer } from "../components/layout/Footer";
-import ShareMenu from "../components/shareButton/ShareMenu";
+import { Footer } from "./components/layout/Footer";
+import ShareMenu from "./components/shareButton/ShareMenu";
 import { isLocale, Locale } from "../lib/i18n";
 import { getSiteMetadata } from "../lib/metadata/layout";
 
@@ -75,7 +75,7 @@ export default async function LangLayout({
           <Navigation lang={lang} />
           {children}
           <ScrollToTop />
-          <Footer />
+          <Footer lang={lang} />
           <ShareMenu />
         </div>
       </body>

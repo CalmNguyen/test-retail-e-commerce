@@ -4,152 +4,148 @@ import SearchClient from "./component/SearchClient";
 import { BooksSearchResponse } from "../../model/books.model";
 import FeatureSection from "../../BaseComponents/FeatureSectionBase";
 import { booksFaq, booksFeatures } from "../content/books.content";
+import { buildMetadata, Lang } from "@/app/lib/meta-i18n";
+import { isLocale, Locale } from "@/app/lib/i18n";
+import { booksMeta } from "./books.meta";
+import Link from "next/link";
+import { JSX } from "react";
 
-export const metadata: Metadata = {
-  title: "Search Books Online | TTS For Free",
-  description:
-    "Find and explore millions of books online by title, author, or ISBN. View details, preview official links — fast and free.",
-  keywords: [
-    "book search",
-    "find books online",
-    "search by title",
-    "search by author",
-    "search by ISBN",
-    "online library",
-    "Google Books search",
-    "free book finder",
-    "read books online",
-  ],
-  alternates: {
-    canonical: "https://ttsforfree.com/books/",
-    languages: {
-      en: "https://ttsforfree.com/books/",
-      vi: "https://ttsforfree.com/vi/books/",
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: Locale }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const current = isLocale(lang) ? lang : "en";
+  return buildMetadata(booksMeta, current);
+}
+const dict: Record<Lang, {
+  heroTitle: string;
+  heroSubtitle: JSX.Element;
+  intro: { h2: string; p: string };
+  body: { p1: JSX.Element; p2: string; ctaPrefix: string; links: { tts: string; ocr: string; stt: string } };
+  howto: { h2: string; steps: string[]; ldName: string };
+}> = {
+  en: {
+    heroTitle: "Search Books Online",
+    heroSubtitle: <>Find books by <strong>title</strong>, <strong>author</strong>, or <strong>ISBN</strong>. Preview details and open the official page in one click.</>,
+    intro: {
+      h2: "What is an Online Book Search?",
+      p: "An online book search tool helps readers explore millions of books and find details such as authors, ratings, categories, preview links, and publishing information—without manually browsing store shelves.",
+    },
+    body: {
+      p1: <>At <strong>TTS For Free</strong>, you can quickly search for books by <strong>title</strong>, <strong>author</strong>, or <strong>ISBN</strong>. We fetch data from trusted providers like Google Books to ensure accurate and up-to-date results.</>,
+      p2: "This tool is ideal for students, teachers, researchers, and book lovers to discover new reading materials, preview descriptions, and access official purchase or library links.",
+      ctaPrefix: "👉 Try our other tools:",
+      links: { tts: "Text to Speech", ocr: "Image to Text (OCR)", stt: "Speech to Text" },
+    },
+    howto: {
+      h2: "How to search for books online",
+      steps: [
+        "Enter a book title, author name, or ISBN into the search bar.",
+        "Browse through results and open a book for more details.",
+        "Click preview or purchase links to continue reading."
+      ],
+      ldName: "How to search books online",
     },
   },
-  openGraph: {
-    title: "Search Books Online | TTS For Free",
-    description:
-      "Find and explore millions of books online by title, author, or ISBN. View details, preview official links — fast and free.",
-    url: "https://ttsforfree.com/books/",
-    siteName: "TTS For Free",
-    type: "website",
-    images: [
-      {
-        url: "https://ttsforfree.com/og/books-1200x630.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Search Books Online",
-      },
-    ],
+  vi: {
+    heroTitle: "Tìm Sách Trực Tuyến",
+    heroSubtitle: <>Tìm sách theo <strong>tiêu đề</strong>, <strong>tác giả</strong> hoặc <strong>ISBN</strong>. Xem chi tiết và mở trang chính thức chỉ với một cú nhấp.</>,
+    intro: {
+      h2: "Công cụ tìm sách trực tuyến là gì?",
+      p: "Công cụ tìm sách trực tuyến giúp bạn khám phá hàng triệu đầu sách và xem thông tin như tác giả, đánh giá, danh mục, liên kết xem trước và nhà xuất bản — không cần lục từng kệ sách.",
+    },
+    body: {
+      p1: <>Tại <strong>TTS For Free</strong>, bạn có thể tìm sách nhanh theo <strong>tiêu đề</strong>, <strong>tác giả</strong> hoặc <strong>ISBN</strong>. Dữ liệu lấy từ nguồn uy tín như Google Books để bảo đảm chính xác và cập nhật.</>,
+      p2: "Phù hợp cho học sinh, giáo viên, nhà nghiên cứu và người yêu sách muốn khám phá sách mới, xem mô tả và truy cập liên kết mua/chính thức.",
+      ctaPrefix: "👉 Dùng thêm công cụ:",
+      links: { tts: "Chuyển Văn Bản Thành Giọng Nói", ocr: "Ảnh sang Văn bản (OCR)", stt: "Nhận dạng giọng nói" },
+    },
+    howto: {
+      h2: "Cách tìm sách trực tuyến",
+      steps: [
+        "Nhập tiêu đề sách, tên tác giả hoặc ISBN vào ô tìm kiếm.",
+        "Duyệt kết quả và mở một đầu sách để xem chi tiết.",
+        "Nhấn liên kết xem trước hoặc mua để đọc tiếp."
+      ],
+      ldName: "Cách tìm sách trực tuyến",
+    },
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Search Books Online | TTS For Free",
-    description:
-      "Find books by title, author, or ISBN. View details, preview official links — fast and free.",
-    images: ["https://ttsforfree.com/og/books-1200x630.jpg"],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  category: "technology",
 };
 
-export default function BooksPage() {
+export default async function BooksPage({ params }: { params: { lang: Lang } }) {
+  const { lang } = await params;
+  const d = dict[lang] ?? dict.en;
+
   const q = "";
   let initialData: BooksSearchResponse | null = null;
 
   return (
     <main className="mx-auto max-w-6xl p-4 text-stone-950">
       <section className="mb-6 text-center">
-        <h1 className="mb-3 text-3xl md:text-4xl font-semibold">Search Books Online</h1>
-        <p className="mx-auto max-w-[680px] text-stone-700">
-          Find books by title, author, or ISBN. Preview details and open the official page in one click.
-        </p>
+        <h1 className="mb-3 text-3xl md:text-4xl font-semibold">{d.heroTitle}</h1>
+        <p className="mx-auto max-w-[680px] text-stone-700">{d.heroSubtitle}</p>
       </section>
 
-      <SearchClient initialQuery={q} initialData={initialData} />
+      <SearchClient initialQuery={q} initialData={initialData} lang={lang} />
 
-      {/* ✅ NEW: About Books Section */}
+      {/* About Books */}
       <section className="max-w-5xl mx-auto mt-20 px-4 mb-12">
         <div className="text-center mb-8">
-          <h2 className="text-3xl sm:text-4xl font-semibold text-stone-950 mb-4">
-            What is an Online Book Search?
-          </h2>
-          <p className="text-lg text-stone-600 max-w-2xl mx-auto text-justify">
-            An online book search tool helps readers explore millions of books and find details such as
-            authors, ratings, categories, preview links, and publishing information—without needing to browse manually through store shelves.
-          </p>
+          <h2 className="text-3xl sm:text-4xl font-semibold text-stone-950 mb-4">{d.intro.h2}</h2>
+          <p className="text-lg text-stone-600 max-w-2xl mx-auto text-justify">{d.intro.p}</p>
         </div>
 
         <div className="space-y-6 text-stone-700 leading-relaxed text-justify">
-          <p>
-            At <strong>TTSForFree.com</strong>, you can quickly search for books by{" "}
-            <strong>title</strong>, <strong>author</strong>, or <strong>ISBN</strong>.
-            We fetch data from trusted providers like Google Books to ensure accurate and up-to-date results.
-          </p>
-          <p>
-            This tool is ideal for students, teachers, researchers, and book lovers who want to discover
-            new reading materials, preview descriptions, and access official purchase or library links.
-          </p>
+          <p>{d.body.p1}</p>
+          <p>{d.body.p2}</p>
 
-          {/* Cross internal SEO links */}
+          {/* Cross internal SEO links theo ngôn ngữ */}
           <p className="text-sm text-stone-600">
-            👉 Try our other tools:{" "}
-            <a href="/tts" className="text-blue-600 underline">Text to Speech</a>,{" "}
-            <a href="/ocr" className="text-blue-600 underline">Image to Text</a>, and{" "}
-            <a href="/speech-to-text" className="text-blue-600 underline">Speech to Text</a>.
+            {d.body.ctaPrefix}{" "}
+            <Link href={lang === "en" ? "/" : "/vi/"} className="text-blue-600 underline">
+              {d.body.links.tts}
+            </Link>
+            {", "}
+            <Link href={lang === "en" ? "/ocr/" : "/vi/ocr/"} className="text-blue-600 underline">
+              {d.body.links.ocr}
+            </Link>
+            {" "}
+            {lang === "en" ? "and" : "và"}{" "}
+            <Link href={lang === "en" ? "/speech-to-text/" : "/vi/speech-to-text/"} className="text-blue-600 underline">
+              {d.body.links.stt}
+            </Link>.
           </p>
         </div>
       </section>
 
-      {/* ✅ NEW: HowTo Search Section */}
+      {/* HowTo */}
       <section className="mt-12 max-w-5xl mx-auto px-4 mb-10">
-        <h2 className="text-2xl font-semibold mb-3 text-stone-900">
-          How to search for books online
-        </h2>
+        <h2 className="text-2xl font-semibold mb-3 text-stone-900">{d.howto.h2}</h2>
         <ol className="list-decimal pl-6 space-y-2 text-stone-800">
-          <li>Enter a book title, author name, or ISBN into the search bar.</li>
-          <li>Browse through results and open a book for more details.</li>
-          <li>Click preview or purchase links to continue reading.</li>
+          {d.howto.steps.map((s, i) => <li key={i}>{s}</li>)}
         </ol>
       </section>
+
       <FeatureSection
-        title="Free Online Book Search"
-        subtitle={
-          <>
-            Search millions of books by <strong>title</strong>, <strong>author</strong>, or <strong>ISBN</strong>.{" "}
-            View detailed info, preview links, and save favorites — fast and free.
-          </>
-        }
-        features={booksFeatures}
-        faq={booksFaq}
+        title={d.heroTitle}
+        subtitle={d.heroSubtitle}
+        features={booksFeatures[lang]}
+        faq={booksFaq[lang]}
         withJsonLd
         jsonLdId="ld-faq-books"
       />
+
+      {/* HowTo JSON-LD i18n */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "HowTo",
-            name: "How to search books online",
-            step: [
-              {
-                "@type": "HowToStep",
-                text: "Enter a book title, author name, or ISBN into the search bar."
-              },
-              {
-                "@type": "HowToStep",
-                text: "Browse results and choose a book to view more details."
-              },
-              {
-                "@type": "HowToStep",
-                text: "Follow preview or purchase links for full access."
-              }
-            ]
+            name: d.howto.ldName,
+            step: d.howto.steps.map(text => ({ "@type": "HowToStep", text })),
           }),
         }}
       />

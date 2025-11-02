@@ -4,44 +4,43 @@ import BlogCard from "./components/BlogCard";
 import { BASE_URL } from "../../lib/api";
 import { secureAxiosRequestServer } from "../../utils/secureAxiosRequest.server";
 import { BlogViewModel } from "../../model/blog.model";
-import { blogService } from "../service/blogService";
 import PaginationSSR from "../../BaseComponents/PaginationSSR";
-export const metadata = {
-  title: "Blog – Guides, Tutorials & Product Updates | TTSForFree",
-  description:
-    "Read tips, tutorials, and product updates about Text-to-Speech, OCR, and Speech-to-Text. Practical guides for creators and developers.",
-  alternates: { canonical: "https://ttsforfree.com/blogs" },
-  openGraph: {
-    title: "TTSForFree Blog",
-    description:
-      "Guides and tutorials on TTS, OCR, Speech-to-Text, SEO tips, and product updates.",
-    url: "https://ttsforfree.com/blogs",
-    siteName: "TTSForFree",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "TTSForFree Blog",
-    description:
-      "Tutorials and updates for creators & developers using TTS, OCR, and STT.",
-  },
-};
+import { isLocale, Locale } from "../../lib/i18n";
+import { buildMetadata } from "../../lib/meta-i18n";
+import { blogsMeta } from "./blogs.meta";
+import { Metadata } from "next";
+
+// ❌ xoá export const metadata
+// ✅ thêm generateMetadata
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: Locale }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  const current = isLocale(lang) ? lang : "en";
+  return buildMetadata(blogsMeta, current);
+}
 // app/blogs/page.tsx
+type SP = { page?: string; limit?: string };
 
 export default async function BlogListPage({
+  params,
   searchParams,
 }: {
-  // Next 14.2+/15 có thể trả Promise cho searchParams
-  searchParams?: Promise<{ page?: string; limit?: string }>;
+  params: { lang: Locale } | Promise<{ lang: Locale }>;
+  searchParams?: SP | Promise<SP>;
 }) {
-  const sp = (await searchParams) ?? {};
+  // ✅ luôn await trước khi đọc thuộc tính
+  const { lang } = await params;
 
-  const page = Number.parseInt(sp.page ?? "1", 10);
-  const limit = Number.parseInt(sp.limit ?? "20", 10);
+  const sp = (await searchParams) ?? {};
+  const page  = Number.isFinite(+sp.page!)  ? parseInt(sp.page!, 10)  : 1;
+  const limit = Number.isFinite(+sp.limit!) ? parseInt(sp.limit!, 10) : 20;
   let blogList: BlogViewModel[] = [];
   let totalRows = 0;
   try {
-    const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/getlist?page=${page}&limit=${limit}`);
+    const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/getlist?page=${page}&limit=${limit}&language=${lang}`);
     blogList = response.data.Data;
     totalRows = response.data.TotalRows;
   } catch (error) {
@@ -53,7 +52,7 @@ export default async function BlogListPage({
     <div className="max-w-6xl mx-auto px-4 py-6">
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {blogList.map((blog) => (
-          <BlogCard key={blog.Slug} blog={blog} type="blogs" />
+          <BlogCard key={blog.Slug} blog={blog} type={`${lang}/blogs`} />
         ))}
       </div>
 

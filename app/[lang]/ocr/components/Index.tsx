@@ -8,8 +8,47 @@ import { useOcr } from "../hooks/use-ocr";
 import { logEvent } from "@/app/lib/ga";
 import Cookies from "js-cookie";
 import { toast } from "react-toastify";
+import { Lang } from "@/app/lib/meta-i18n";
+export interface OcrProps {
+  lang: Lang;
+}
+type UploaderDict = Record<
+  Lang,
+  {
+    imagesSelected: (count: number, max: number) => string;
+    loginCta: string;
+    guestLimitReached: string;
+    removeSelection: string;
+    submit: string;
+    uploading: string;
+    processing: string;
+    clearAll: string;
+  }
+>;
 
-export default function Ocr() {
+const dict: UploaderDict = {
+  en: {
+    imagesSelected: (n, max) => `${n} image${n !== 1 ? "s" : ""} selected (Limit: ${max})`,
+    loginCta: "Login to upload up to 50 images",
+    guestLimitReached: "Guest limit reached — login to unlock more",
+    removeSelection: "Remove selection",
+    submit: "Submit",
+    uploading: "Uploading…",
+    processing: "Processing…",
+    clearAll: "Clear All",
+  },
+  vi: {
+    imagesSelected: (n, max) => `${n} ảnh đã chọn (Giới hạn: ${max})`,
+    loginCta: "Đăng nhập để tải tối đa 50 ảnh",
+    guestLimitReached: "Đã đạt giới hạn cho khách — hãy đăng nhập để mở khóa",
+    removeSelection: "Xóa lựa chọn",
+    submit: "Gửi",
+    uploading: "Đang tải lên…",
+    processing: "Đang xử lý…",
+    clearAll: "Xóa tất cả",
+  },
+};
+export default function Ocr({lang} : OcrProps) {
   const [user, setUser] = useState<any>(null);
   useEffect(() => {
     const loadUser = () => {
@@ -96,13 +135,15 @@ export default function Ocr() {
   useEffect(() => {
     return () => previews.forEach((p) => URL.revokeObjectURL(p.url));
   }, [previews]);
+
+  const d = dict[lang]
   return (
     <>
       {/* Uploader Card */}
       <section className="mt-8">
         <div className="rounded-2xl border bg-white/70 shadow-sm backdrop-blur">
           <div className="p-6">
-            <ImageDropzone onFiles={onFiles} disabled={busy} />
+            <ImageDropzone lang={lang} onFiles={onFiles} disabled={busy} />
 
             {/* Selection toolbar */}
             <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -136,14 +177,14 @@ export default function Ocr() {
                     onClick={() => (window.location.href = "/login")} // hoặc openLoginModal()
                     className="text-xs font-medium text-blue-600 hover:underline whitespace-nowrap"
                   >
-                    Login to upload up to 50 images
+                    {d.loginCta}
                   </button>
                 )}
 
                 {/* (tuỳ chọn) Cảnh báo khi chạm trần guest */}
-                {!user && localFiles.length >= maxItems && (
+                {!user && localFiles.length > maxItems && (
                   <span className="inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium border-rose-200 text-rose-700 bg-rose-50">
-                    Guest limit reached — login to unlock more
+                    {d.guestLimitReached}
                   </span>
                 )}
 
@@ -160,7 +201,7 @@ export default function Ocr() {
                   disabled={!hasSelection || busy}
                   className="whitespace-nowrap"
                 >
-                  Remove selection
+                  {d.removeSelection}
                 </Button>
                 <Button
                   onClick={async () => {
@@ -171,7 +212,7 @@ export default function Ocr() {
                   className="whitespace-nowrap"
                   aria-busy={busy}
                 >
-                  {isUploading ? "Uploading…" : isProcessing ? "Processing…" : "Submit"}
+                  {isUploading ? d.uploading : isProcessing ? d.processing : d.submit}
                 </Button>
               </div>
             </div>
@@ -207,7 +248,7 @@ export default function Ocr() {
             <div className="sticky bottom-4 mt-6 flex justify-end">
               <div className="rounded-xl border bg-white/80 px-3 py-2 shadow-sm backdrop-blur">
                 <Button variant="destructive" onClick={clearAll}>
-                  Clear All
+                  {d.clearAll}
                 </Button>
               </div>
             </div>

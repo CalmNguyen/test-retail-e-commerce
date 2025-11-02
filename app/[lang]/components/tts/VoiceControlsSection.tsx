@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import AudioPlayer from 'react-audio-player';
-import { Language, Voice } from "../../model/tts.model";
+import { Language, Voice } from "../../../model/tts.model";
 import { logEvent } from "@/app/lib/ga";
 import VoiceSelect from "./VoiceSelect";
 import SearchableSelect from "./SearchableSelect";

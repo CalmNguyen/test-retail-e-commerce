@@ -33,20 +33,30 @@ export function Navigation({ lang }: { lang?: Locale }) {
 
     // 2) Khai báo menu 1 chỗ cho nhất quán (không slash cuối)
     const items: MenuItem[] = useMemo(() => ([
-        { href: "/", label: "Home" },
-        { href: "/books/", label: "Books" },
-        { href: "/ocr/", label: "Image To Text" },
-        { href: "/speech-to-text/", label: "Speech To Text" },
-        { href: "/blogs/", label: "Blog" },
+        { href: `/${lang}/`, label: "Home" },
+        { href: `/${lang}/books/`, label: "Books" },
+        { href: `/${lang}/ocr/`, label: "Image To Text" },
+        { href: `/${lang}/speech-to-text/`, label: "Speech To Text" },
+        { href: `/${lang}/blogs/`, label: "Blog" },
     ]), []);
 
     // 3) So khớp active theo segment: exact trước, rồi prefix có dấu /
-    const isHrefActive = useCallback((href: string) => {
-        const target = normalize(href);
-        if (target === "/") return visiblePath === "/";
-        if (visiblePath === target) return true;
-        return visiblePath.startsWith(target + "/");
-    }, [visiblePath]);
+    const isHrefActive = useCallback(
+        (href: string) => {
+            // target nhìn thấy (đã bỏ /[lang] và slash cuối)
+            const targetVisible = stripLang(href, lang); // ví dụ: "/", "/books", "/blogs"
+            if (targetVisible === "/") {
+                // Home chỉ active đúng trang chủ
+                return visiblePath === "/";
+            }
+            // Exact hoặc prefix theo segment
+            return (
+                visiblePath === targetVisible ||
+                visiblePath.startsWith(targetVisible + "/")
+            );
+        },
+        [visiblePath, lang]
+    );
 
     // 4) Log 1 lần ở ngoài (đúng thực tế)
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -156,8 +166,8 @@ export function Navigation({ lang }: { lang?: Locale }) {
                     <button
                         onClick={() => switchLang("en")}
                         className={`px-2 py-1 rounded-md text-sm ${lang === 'en'
-                                ? "font-bold text-stone-950 bg-white shadow"
-                                : "text-neutral-500 hover:text-stone-900"
+                            ? "font-bold text-stone-950 bg-white shadow"
+                            : "text-neutral-500 hover:text-stone-900"
                             }`}
                     >
                         EN
@@ -168,8 +178,8 @@ export function Navigation({ lang }: { lang?: Locale }) {
                     <button
                         onClick={() => switchLang("vi")}
                         className={`px-2 py-1 rounded-md text-sm ${lang === 'vi'
-                                ? "font-bold text-stone-950 bg-white shadow"
-                                : "text-neutral-500 hover:text-stone-900"
+                            ? "font-bold text-stone-950 bg-white shadow"
+                            : "text-neutral-500 hover:text-stone-900"
                             }`}
                     >
                         VI

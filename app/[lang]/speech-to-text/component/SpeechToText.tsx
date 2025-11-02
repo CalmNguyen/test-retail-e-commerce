@@ -42,7 +42,7 @@ export default function SpeechToText() {
     // }, []);
 
     return (
-        <div className="p-4  text-black max-w-6xl mx-auto mt-20">
+        <div className="p-4  text-black max-w-6xl mx-auto mt-5">
             <h1 className="text-xl font-bold mb-2">🎙️ AI Chat Voice</h1>
             <div className="border rounded p-2 h-60 overflow-y-scroll mb-2">
                 {messages.map((msg, i) => (

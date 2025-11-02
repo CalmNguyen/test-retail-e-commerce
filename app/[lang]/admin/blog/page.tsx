@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { PostHeader } from "./component/PostHeader";
 import { PostFilters } from "./component/PostFilters";
 import { PostList } from "./component/PostList";
-import { Pagination } from "../../BaseComponents/Pagination";
 import { PostModal } from "./component/PostModal";
 import { BASE_URL } from "@/app/lib/api";
 import { toast, ToastContainer } from "react-toastify";
@@ -12,6 +11,7 @@ import { blogService } from "@/app/[lang]/service/blogService";
 import { uploadService } from "@/app/[lang]/service/uploadService";
 import { Post } from "@/app/model/blog.model";
 import { LoadingOverlay } from "@/app/BaseComponents/LoadingSpinner";
+import { Pagination } from "@/app/BaseComponents/Pagination";
 
 export default function PostManagement() {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -41,7 +41,8 @@ export default function PostManagement() {
       MetaDescription: "",
       Tags: "",
       Status: 1,
-      IsActive: true
+      IsActive: true,
+      Language : "en"
     }
   }
   const [formData, setFormData] = useState<Post>(getBaseFormData());
@@ -170,6 +171,7 @@ export default function PostManagement() {
       Status: post.Status,
       IsActive: post.IsActive,
       FaqsJson: post.FaqsJson,
+      Language: post.Language,
     });
     setShowModal(true);
   };

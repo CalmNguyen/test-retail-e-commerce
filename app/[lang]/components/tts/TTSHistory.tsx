@@ -1,46 +1,87 @@
 "use client";
 
 import { Pagination } from "@/app/BaseComponents/Pagination";
+import { Lang } from "@/app/lib/meta-i18n";
+import { TtsRequestResponse } from "@/app/model/tts.model";
 import { secureAxiosRequestClient } from "@/app/utils/secureAxiosRequest.client";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+type HistoryTexts = {
+  title: string;
+  subtitle: string;
+  loading: string;
+  total: string;
+  items: string;
+  loginCta: string;
+  from: string;
+  to: string;
+  pageSize: string;
 
-// Simple fetcher
-async function getJson<T>(url: string): Promise<T> {
-  const res = await fetch(url, { credentials: "include" });
-  if (!res.ok) throw new Error(await res.text());
-  return res.json();
-}
-
-export type TtsRequestResponse = {
-  Id: number;
-  Text: string;
-  Voice: string;
-  FilePath: string;
-  StatusId: number;
-  CreatedDate: string;
-  ModifiedDate?: string | null;
+  // Bổ sung thêm cột
+  order: string;
+  time: string;
+  voice: string;
+  text: string;
+  status: string;
+  actions: string;
+  noItems: string;
+  apply: string;
+  resetAfter7d: string;
 };
 
-export type ApiResModel<T> = {
-  Id: number; // ResultID
-  Message?: string;
-  Data: T;
-  TotalRows?: number;
-  Page?: number;
-  PageSize?: number;
-  TotalPages?: number;
-};
+export const translations: Record<Lang, HistoryTexts> = {
+  en: {
+    title: "My TTS History (Login to use this feature)",
+    subtitle: "Review, play and download your generated audios.",
+    loading: "Loading…",
+    total: "Total",
+    items: "items",
+    loginCta: "Login",
+    from: "From",
+    to: "To",
+    pageSize: "Page size",
 
-// ---- Component ----
+    order: "Order",
+    time: "Time",
+    voice: "Voice",
+    text: "Text",
+    status: "Status",
+    actions: "Actions",
+    noItems:"No items",
+    apply: "Apply",
+    resetAfter7d: "Reset last 7 days",
+  },
+  vi: {
+    title: "Lịch sử TTS (Đăng nhập để sử dụng tính năng này)",
+    subtitle: "Xem lại, phát và tải xuống các file giọng đọc bạn đã tạo.",
+    loading: "Đang tải…",
+    total: "Tổng",
+    items: "mục",
+    loginCta: "Đăng nhập",
+    from: "Từ",
+    to: "Đến",
+    pageSize: "Kích thước trang",
 
+    order: "Thứ tự",
+    time: "Thời gian",
+    voice: "Giọng đọc",
+    text: "Nội dung",
+    status: "Trạng thái",
+    actions: "Thao tác",
+    noItems:"Dữ liệu trống",
+    apply: "Áp dụng",
+    resetAfter7d: "Đặt về 7 ngày",
+  }
+} as const;
 function TTSHistory({
   hostUrl = "",
   pageSizeDefault = 10,
+  lang
 }: {
   hostUrl?: string; // e.g. "https://ttsforfree.com"
   pageSizeDefault?: number;
+  lang: string
 }) {
-  console.log('tts hí ren')
+  const d = translations[lang]
   // Date range: default last 7 days
   const todayIso = useMemo(() => new Date().toISOString().slice(0, 10), []);
   const sevenDaysAgoIso = useMemo(() => {
@@ -140,24 +181,11 @@ function TTSHistory({
     [hostUrl]
   );
 
-  const handleDownload = useCallback((filePath: string) => {
-    const url = `${hostUrl || ""}/api/tts/streamFile?filename=${encodeURIComponent(filePath)}`;
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filePath; // let browser decide filename
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  }, [hostUrl]);
-
   // UI helpers
   const onSubmitFilter = (e: React.FormEvent) => {
     e.preventDefault();
     fetchPage();
   };
-
-  const canPrev = page > 1;
-  const canNext = page < totalPages;
   function statusBadge(statusId: number) {
     // map status to styles
     if (statusId === 200) return { label: "Done", cls: "bg-emerald-50 text-emerald-700 border-emerald-200" };
@@ -178,11 +206,11 @@ function TTSHistory({
       {/* Header */}
       <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight">My TTS History (Login to using this feature)</h2>
-          <p className="text-sm text-gray-500">Review, play and download your generated audios.</p>
+          <h2 className="text-2xl font-bold tracking-tight">{d.title}</h2>
+          <p className="text-sm text-gray-500">{d.subtitle}</p>
         </div>
         <div className="flex items-center gap-2 text-sm text-gray-600">
-          {loading ? <span className="animate-pulse">Loading…</span> : error ? <span className="text-red-600">{error}</span> : <span>Total: <b>{totalRows}</b> items</span>}
+          {loading ? <span className="animate-pulse">{d.loading}</span> : error ? <span className="text-red-600">{error}</span> : <span>{d.total}: <b>{totalRows}</b> {d.items}</span>}
         </div>
       </div>
 
@@ -198,7 +226,7 @@ function TTSHistory({
               htmlFor="fromDate"
               className="mb-1 block text-sm font-semibold text-gray-700"
             >
-              From
+              {d.from}
             </label>
             <div className="relative">
               <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
@@ -233,7 +261,7 @@ function TTSHistory({
               htmlFor="toDate"
               className="mb-1 block text-sm font-semibold text-gray-700"
             >
-              To
+              {d.to}
             </label>
             <div className="relative">
               <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
@@ -268,7 +296,7 @@ function TTSHistory({
               htmlFor="pageSize"
               className="mb-1 block text-sm font-semibold text-gray-700"
             >
-              Page size
+              {d.pageSize}
             </label>
             <select
               id="pageSize"
@@ -290,7 +318,7 @@ function TTSHistory({
               type="submit"
               className="w-full rounded-xl bg-black px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-neutral-800 active:scale-[0.98]"
             >
-              Apply
+              {d.apply}
             </button>
           </div>
         </div>
@@ -306,7 +334,7 @@ function TTSHistory({
             }}
             className="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
           >
-            Reset last 7 days
+            {d.resetAfter7d}
           </button>
         </div>
       </form>
@@ -327,12 +355,12 @@ function TTSHistory({
           <table className="w-full text-sm">
             <thead className="sticky top-0 z-10 bg-gray-50/90 backdrop-blur">
               <tr>
-                <th className="p-3 text-left font-medium">Order</th>
-                <th className="p-3 text-left font-medium">Time</th>
-                <th className="p-3 text-left font-medium">Voice</th>
-                <th className="p-3 text-left font-medium">Text</th>
-                <th className="p-3 text-left font-medium">Status</th>
-                <th className="p-3 text-left font-medium">Actions</th>
+                <th className="p-3 text-left font-medium">{d.order}</th>
+                <th className="p-3 text-left font-medium">{d.time}</th>
+                <th className="p-3 text-left font-medium">{d.voice}</th>
+                <th className="p-3 text-left font-medium">{d.text}</th>
+                <th className="p-3 text-left font-medium">{d.status}</th>
+                <th className="p-3 text-left font-medium">{d.actions}</th>
               </tr>
             </thead>
             <tbody>
@@ -349,7 +377,7 @@ function TTSHistory({
 
               {!loading && items.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="p-8 text-center text-gray-500">No items</td>
+                  <td colSpan={6} className="p-8 text-center text-gray-500">{d.noItems}</td>
                 </tr>
               )}
 
@@ -412,7 +440,7 @@ function TTSHistory({
         ))}
 
         {!loading && items.length === 0 && (
-          <div className="rounded-2xl border bg-white p-6 text-center text-gray-500 shadow-sm">No items</div>
+          <div className="rounded-2xl border bg-white p-6 text-center text-gray-500 shadow-sm">{d.noItems}</div>
         )}
 
         {items.map((r) => {

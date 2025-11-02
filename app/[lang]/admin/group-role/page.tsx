@@ -3,7 +3,6 @@ import * as React from "react";
 import { useState, useEffect } from "react";
 // import { PostHeader } from "./component/PostHeader";
 // import { PostFilters } from "./component/PostFilters";
-import { Pagination } from "../../BaseComponents/Pagination";
 // import { PostModal } from "./component/PostModal";
 import { toast, ToastContainer } from "react-toastify";
 import { groupRoleService } from "@/app/[lang]/service/groupRoleService";
@@ -12,6 +11,7 @@ import { GroupRoleList } from "./component/GroupRoleList";
 import { GroupRoleModal } from "./component/GroupRoleModal";
 import { GroupRole } from "@/app/model/groupRole.mode";
 import { LoadingOverlay } from "@/app/BaseComponents/LoadingSpinner";
+import { Pagination } from "@/app/BaseComponents/Pagination";
 
 export default function PostManagement() {
   const [posts, setPosts] = useState<GroupRole[]>([]);

@@ -23,8 +23,6 @@ function VoiceSelect({ ...props }: VoiceSelectProps) {
   const filtered = options.filter((o) =>
     o.name.toLowerCase().includes(search.toLowerCase())
   );
-  console.log("voice select")
-
   return (
     <div className={`w-full ${className} text-gray-700`}>
       <input

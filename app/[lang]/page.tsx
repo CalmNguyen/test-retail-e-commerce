@@ -1,5 +1,5 @@
 import "react-toastify/dist/ReactToastify.css";
-import TextToSpeechClient from "../components/tts/TextToSpeechClient";
+import TextToSpeechClient from "./components/tts/TextToSpeechClient";
 import FeatureSection from "../BaseComponents/FeatureSectionBase";
 import { ttsFaq, ttsFeatures } from "./content/tts.content";
 import { isLocale, Locale } from "../lib/i18n";
@@ -7,11 +7,8 @@ import { Metadata } from "next";
 import { buildMetadata, Lang } from "../lib/meta-i18n";
 import { homeMeta } from "./home.meta";
 import Link from "next/link";
-// export const metadata = {
-//   title: "TTS for Free – Free Online Text to Speech (AI Voices)",
-//   description: "Convert text to speech for free with realistic AI voices. Download MP3 instantly.",
-//   alternates: { canonical: "https://ttsforfree.com/" },
-// };
+import StepsGuide from "../BaseComponents/StepsGuide";
+import { StepsGuideModel } from "../model/guide.model";
 export async function generateMetadata({
   params,
 }: {
@@ -30,7 +27,6 @@ const dict: Record<Lang, {
     lead?: string;
   };
   features: { title: string; description: string }[];
-  faq: { q: string; a: string }[];
 }> = {
   en: {
     heroTitle: "Text to Speech For Free",
@@ -48,10 +44,6 @@ const dict: Record<Lang, {
       { title: "70+ languages", description: "From English and Vietnamese to Japanese, Arabic, and more." },
       { title: "1,500+ voices", description: "Neural voices from leading providers with natural prosody." },
       { title: "Free MP3 export", description: "Preview and download instantly with no watermark." },
-    ],
-    faq: [
-      { q: "Is it really free?", a: "Yes. We offer a generous free tier suitable for most personal use cases." },
-      { q: "Can I use the audio on YouTube?", a: "Yes, but always check the voice provider's terms for commercial usage." },
     ],
   },
   vi: {
@@ -71,29 +63,78 @@ const dict: Record<Lang, {
       { title: "1.500+ giọng", description: "Giọng neural tự nhiên, ngữ điệu tốt từ nhiều nhà cung cấp." },
       { title: "Tải MP3 miễn phí", description: "Xem trước và tải ngay không watermark." },
     ],
-    faq: [
-      { q: "Có miễn phí thật không?", a: "Có. Chúng tôi cung cấp mức miễn phí phù hợp nhu cầu cá nhân phổ biến." },
-      { q: "Dùng cho YouTube được không?", a: "Được, nhưng hãy kiểm tra điều khoản của từng nhà cung cấp giọng." },
-    ],
   },
 };
+export const dictStepsGuide: Record<Lang, StepsGuideModel> = {
+  vi: {
+    title: "Hướng dẫn nhanh",
+    subtitle: "Làm theo các bước dưới đây để tạo giọng đọc AI.",
+    steps: [
+      {
+        title: "Bước 1: Chọn ngôn ngữ",
+        description: "Hãy chọn ngôn ngữ đầu ra phù hợp (ví dụ: Tiếng Việt hoặc Tiếng Anh).",
+      },
+      {
+        title: "Bước 2: Chọn giọng nói",
+        description: "Nhấn Review để nghe thử. Sau đó chỉnh volume, speed, pitch cho phù hợp.",
+      },
+      {
+        title: "Bước 3: Nhập text",
+        description: "Nếu giữ nguyên icon/emoji, TTS có thể sẽ diễn tả/đọc các icon đó.",
+      },
+      {
+        title: "Bước 4: Ấn Generate",
+        description: "Chờ hệ thống xử lý, sau đó nghe thử và tải về.",
+      },
+    ],
+    tip: <>💡 Mẹo: Thử rút gọn câu hoặc thêm dấu câu nếu phát âm chưa tự nhiên.</>,
+  },
+
+  en: {
+    title: "Quick guide",
+    subtitle: "Follow the steps below to create AI speech.",
+    steps: [
+      {
+        title: "Step 1: Choose language",
+        description: "Pick your output language (e.g., Vietnamese or English).",
+      },
+      {
+        title: "Step 2: Choose a voice",
+        description: "Click Review to preview. Then tune volume, speed, and pitch.",
+      },
+      {
+        title: "Step 3: Enter text",
+        description: "If you keep emojis, TTS may try to verbalize/describe them.",
+      },
+      {
+        title: "Step 4: Generate",
+        description: "Wait for processing, then preview and download.",
+      },
+    ],
+    tip: <>💡 Tip: Try shorter sentences or add punctuation if it sounds off.</>,
+  },
+};
+
 
 export default async function Home({ params }: { params: { lang: Lang } }) {
   const { lang } = await params;
   const d = dict[lang];
-
+  const step = dictStepsGuide[lang]
   return (
     <main className="px-6 py-0 mx-auto my-12 max-w-6xl mt-20">
-      <TextToSpeechClient />
-
+      <TextToSpeechClient lang={lang} />
+      <div className="mx-auto max-w-5xl px-4 py-8">
+        <StepsGuide className="" model={step} />
+        {/* hoặc tuỳ biến */}
+        {/* <StepsGuide steps={[{ title: "Bước 1: ...", description: "..." }, ...]} /> */}
+      </div>
       <FeatureSection
         title={d.heroTitle}
         subtitle={<span dangerouslySetInnerHTML={{ __html: d.heroSubtitleHtml }} />}
-        features={d.features}
-        faq={d.faq}
+        features={ttsFeatures[lang]}
+        faq={ttsFaq[lang]}
         withJsonLd
       />
-
       <section className="max-w-5xl mx-auto mt-20 px-4">
         <div className="text-center mb-10">
           <h2 className="text-3xl sm:text-4xl font-semibold text-stone-950 mb-4">
