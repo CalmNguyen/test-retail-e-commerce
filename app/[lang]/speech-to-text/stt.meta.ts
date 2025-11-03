@@ -42,5 +42,4 @@ export const sttMeta: I18nMetaInput = {
     en: "Instantly convert voice to text online. No registration required. Multi-language support.",
     vi: "Chuyển giọng nói thành văn bản trực tuyến tức thì. Không cần đăng ký. Hỗ trợ đa ngôn ngữ.",
   },
-  image: "https://ttsforfree.com/og/stt-1200x630.jpg",
 };

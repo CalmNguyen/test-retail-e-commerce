@@ -53,5 +53,4 @@ export const ocrMeta: I18nMetaInput = {
     en: "AI-powered OCR tool to extract text from images online. Fast, accurate, and free.",
     vi: "Công cụ OCR AI chuyển ảnh thành văn bản trực tuyến. Nhanh, chính xác và miễn phí.",
   },
-  image: "https://ttsforfree.com/og/ocr-1200x630.jpg",
 };
