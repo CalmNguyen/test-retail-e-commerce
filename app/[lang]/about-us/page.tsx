@@ -1,21 +1,9 @@
-import { Locale } from "@/app/lib/i18n";
-import { Lang } from "@/app/lib/meta-i18n";
+import { isLocale, Locale } from "@/app/lib/i18n";
+import { buildMetadata, Lang } from "@/app/lib/meta-i18n";
 import { Metadata } from "next";
 import React from "react";
-
-// ✅ Metadata theo từng ngôn ngữ ngay trong file
-const aboutMeta = {
-  en: {
-    title: "About Us | TTS For Free",
-    description:
-      "Learn more about TTS For Free — a platform dedicated to making text-to-speech simple, accessible, and high-quality for everyone.",
-  },
-  vi: {
-    title: "Về Chúng Tôi | TTS For Free",
-    description:
-      "Tìm hiểu về TTS For Free — nền tảng giúp chuyển văn bản thành giọng nói dễ dùng, chất lượng cao và miễn phí cho mọi người.",
-  },
-};
+import { aboutMeta } from "./about-us";
+import { ParamsLanguage } from "@/app/model/base.model";
 
 // ✅ Nội dung theo từng ngôn ngữ
 const aboutContent: Record<Lang, { heading: string; paragraphs: string[] }> = {
@@ -38,17 +26,18 @@ const aboutContent: Record<Lang, { heading: string; paragraphs: string[] }> = {
     ],
   },
 };
-
 // ✅ Tự tạo metadata theo lang
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: Locale }>;
-}): Promise<Metadata> {
+// ✅ generateMetadata: thêm canonical + hreflang (+ OG url)
+export async function generateMetadata({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
-  return aboutMeta[lang];
+  return buildMetadata(aboutMeta, lang);
 }
-export default async function AboutUsPage({ params }: { params: { lang: Lang } }) {
+
+// (khuyến nghị) build SSG cho 2 locale
+export function generateStaticParams() {
+  return [{ lang: "en" }, { lang: "vi" }];
+}
+export default async function AboutUsPage({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
   const { heading, paragraphs } = aboutContent[lang];
 

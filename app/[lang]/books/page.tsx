@@ -9,12 +9,9 @@ import { isLocale, Locale } from "@/app/lib/i18n";
 import { booksMeta } from "./books.meta";
 import Link from "next/link";
 import { JSX } from "react";
+import { ParamsLanguage } from "@/app/model/base.model";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: Locale }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
   const current = isLocale(lang) ? lang : "en";
   return buildMetadata(booksMeta, current);
@@ -74,7 +71,7 @@ const dict: Record<Lang, {
   },
 };
 
-export default async function BooksPage({ params }: { params: { lang: Lang } }) {
+export default async function BooksPage({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
   const d = dict[lang] ?? dict.en;
 

@@ -41,7 +41,8 @@ export default function PostManagement() {
       MetaDescription: "",
       Tags: "",
       Status: 1,
-      IsActive: true
+      IsActive: true,
+      Language: "en"
     }
   }
   const [formData, setFormData] = useState<Post>(getBaseFormData());
@@ -167,7 +168,8 @@ export default function PostManagement() {
       MetaDescription: post.MetaDescription,
       Tags: post.Tags,
       Status: post.Status,
-      IsActive: post.IsActive
+      IsActive: post.IsActive,
+      Language: post.Language
     });
     setShowModal(true);
   };

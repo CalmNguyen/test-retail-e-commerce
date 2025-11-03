@@ -2,48 +2,43 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const PUBLIC_FILE = /\.(.*)$/;
-// Ngôn ngữ hỗ trợ
 const LOCALES = ["en", "vi"] as const;
+// Tất cả đuôi tĩnh cần bỏ qua (ảnh, font, css/js, manifest, map, pdf,…)
+const STATIC_EXT = /\.(?:png|jpg|jpeg|gif|webp|svg|ico|bmp|mp4|webm|mov|mp3|ogg|css|js|json|map|txt|xml|pdf|woff|woff2|ttf|eot|webmanifest)$/i;
 
 export function middleware(req: NextRequest) {
   const url = req.nextUrl;
-  const { pathname, search } = url;
-
-  // Bỏ qua asset, api, file tĩnh
+  const { pathname, search } = url
+  console.log(pathname)
+  // 1) Bỏ qua asset/API/admin/file tĩnh
   if (
     pathname.startsWith("/_next") ||
     pathname.startsWith("/api") ||
-    pathname.startsWith("/admin") ||
-    PUBLIC_FILE.test(pathname)
+    pathname.startsWith("/admin") ||   // nếu muốn chạy i18n cho /admin thì bỏ dòng này
+    STATIC_EXT.test(pathname)
   ) {
-    return;
+    return NextResponse.next();
   }
 
-  // Nếu đã có prefix locale (/en, /vi) -> cho qua
+  // 2) Nếu đã có prefix locale (/en|/vi) → cho qua
   const firstSeg = pathname.split("/")[1];
   if (LOCALES.includes(firstSeg as any)) {
-    return;
+    return NextResponse.next(); // ✅ đừng return trống
   }
 
-  // Chọn locale mặc định (SEO-stable: en). Bạn có thể đổi thành 'vi' nếu muốn.
+  // 3) Redirect thêm prefix locale mặc định
   const locale = "en";
-
-  // Redirect giữ nguyên path & query:
-  // "/"        -> "/en"
-  // "/x"       -> "/en/x"
-  // "/a/b?c=1" -> "/en/a/b?c=1"
   const redirectURL = new URL(url);
-  redirectURL.pathname = pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
+  redirectURL.pathname =
+    pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
   redirectURL.search = search;
 
   return NextResponse.redirect(redirectURL);
 }
 
-// Khuyên dùng matcher để middleware chỉ chạy cho các route page
+// 4) Matcher: chỉ chạy middleware cho “page routes”, bỏ qua tất cả file tĩnh
 export const config = {
   matcher: [
-    // loại trừ _next, api, và file có dấu chấm (.*)
-    "/((?!_next|api|.*\\..*).*)",
+    "/((?!_next|api|admin|sitemap\\.xml|sitemap-.*\\.xml|robots\\.txt|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|bmp|mp4|webm|mov|mp3|ogg|css|js|json|map|txt|xml|pdf|woff|woff2|ttf|eot|webmanifest)).*)",
   ],
 };

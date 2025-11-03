@@ -1,5 +1,7 @@
 // app/[lang]/information-security/page.tsx
-import { Lang } from "@/app/lib/meta-i18n";
+import { isLocale, Locale } from "@/app/lib/i18n";
+import { buildMetadata, I18nMetaInput, Lang } from "@/app/lib/meta-i18n";
+import { ParamsLanguage } from "@/app/model/base.model";
 import type { Metadata } from "next";
 
 // Tối ưu hiệu năng: trang tĩnh + revalidate định kỳ
@@ -10,60 +12,70 @@ export const revalidate = 86400;
 const isLang = (v: string): v is Lang => v === "en" || v === "vi";
 
 // ✅ Metadata: giữ nguyên bản EN bạn đưa + thêm bản VI tương ứng
-const metaByLang: Record<Lang, Metadata> = {
-  en: {
-    title: "Information Security | TTS For Free",
-    description:
-      "TTS For Free takes your data security seriously. Learn how we protect user data with HTTPS encryption, secure cloud storage, and regular audits.",
-    openGraph: {
-      title: "Information Security | TTS For Free",
-      description:
-        "Discover how TTS For Free protects your personal data using encryption, access control, and secure infrastructure.",
-      url: "https://ttsforfree.com/en/information-security/",
-      siteName: "TTS For Free",
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Information Security | TTS For Free",
-      description:
-        "Your data is safe with TTS For Free. We apply modern encryption and strict access controls to ensure privacy and protection.",
-    },
+const informationSecurityMeta: I18nMetaInput = {
+  path: "/information-security/",
+
+  title: {
+    en: "Information Security | TTS For Free",
+    vi: "Bảo Mật Thông Tin | TTS For Free",
   },
-  vi: {
-    title: "Bảo Mật Thông Tin | TTS For Free",
-    description:
-      "TTS For Free coi trọng bảo mật dữ liệu của bạn. Tìm hiểu cách chúng tôi bảo vệ dữ liệu người dùng bằng HTTPS, lưu trữ an toàn và rà soát định kỳ.",
-    openGraph: {
-      title: "Bảo Mật Thông Tin | TTS For Free",
-      description:
-        "Khám phá cách TTS For Free bảo vệ dữ liệu cá nhân bằng mã hóa, kiểm soát truy cập và hạ tầng an toàn.",
-      url: "https://ttsforfree.com/vi/information-security/",
-      siteName: "TTS For Free",
-      locale: "vi_VN",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Bảo Mật Thông Tin | TTS For Free",
-      description:
-        "Dữ liệu của bạn được bảo vệ với mã hóa hiện đại và kiểm soát truy cập nghiêm ngặt tại TTS For Free.",
-    },
+
+  description: {
+    en: "TTS For Free takes your data security seriously. Learn how we protect user data with HTTPS encryption, secure cloud storage, and regular audits.",
+    vi: "TTS For Free coi trọng bảo mật dữ liệu của bạn. Tìm hiểu cách chúng tôi bảo vệ dữ liệu người dùng bằng HTTPS, lưu trữ an toàn và rà soát định kỳ.",
+  },
+
+  keywords: {
+    en: [
+      "data security",
+      "information security",
+      "tts privacy",
+      "ttsforfree security",
+      "encrypted data storage",
+      "secure cloud infrastructure"
+    ],
+    vi: [
+      "bảo mật dữ liệu",
+      "bảo mật thông tin",
+      "quyền riêng tư tts",
+      "bảo mật ttsforfree",
+      "mã hóa dữ liệu",
+      "hạ tầng lưu trữ an toàn"
+    ],
+  },
+
+  ogTitle: {
+    en: "Information Security | TTS For Free",
+    vi: "Bảo Mật Thông Tin | TTS For Free",
+  },
+
+  ogDescription: {
+    en: "Discover how TTS For Free protects your personal data using encryption, access control, and secure infrastructure.",
+    vi: "Khám phá cách TTS For Free bảo vệ dữ liệu cá nhân bằng mã hóa, kiểm soát truy cập và hạ tầng an toàn.",
+  },
+
+  twitterTitle: {
+    en: "Information Security | TTS For Free",
+    vi: "Bảo Mật Thông Tin | TTS For Free",
+  },
+
+  twitterDescription: {
+    en: "Your data is safe with TTS For Free. We apply modern encryption and strict access controls to ensure privacy and protection.",
+    vi: "Dữ liệu của bạn được bảo vệ với mã hóa hiện đại và kiểm soát truy cập nghiêm ngặt tại TTS For Free.",
   },
 };
 
 // Next 15: cần await params trong generateMetadata
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
-  const chosen: Lang = isLang(lang) ? lang : "en";
-  return metaByLang[chosen];
+  const current = isLocale(lang) ? lang : "en";
+  return buildMetadata(informationSecurityMeta, current);
 }
 
+// (khuyến nghị) build SSG cho 2 locale
+export function generateStaticParams() {
+  return [{ lang: "en" }, { lang: "vi" }];
+}
 // Nội dung song ngữ
 const content: Record<
   Lang,
@@ -108,11 +120,7 @@ const content: Record<
 };
 
 // Page component: Next 15 → await params
-export default async function InformationSecurityPage({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
+export default async function InformationSecurityPage({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
   const chosen: Lang = isLang(lang) ? lang : "en";
   const { heading, intro, bullets, body2, contactHtml } = content[chosen];

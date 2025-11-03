@@ -1,3 +1,5 @@
+import { Lang } from "../lib/meta-i18n";
+
 export interface BlogViewModel {
     Id: number;
     Slug: string;
@@ -17,9 +19,23 @@ export interface BlogViewModel {
     DislikeCount?: number | 0;
     ViewCount?: number | 0;
     FaqsJson?: string | null;
-    Language?: string | null;
+    Language: Lang;
+    Group?: BlogGroup | null; // <-- thêm Group vào đây
 }
+export type BlogCounterpart = {
+  Language: Lang;
+  Slug: string;
+  Title: string;
+};
 
+export type BlogAlternates = Partial<Record<Lang, string>>; // { en?: string; vi?: string }
+
+export type BlogGroup = {
+  ParentBlogId: number;
+  Alternates: BlogAlternates;        // ví dụ: { en: "/en/blogs/...", vi: "/vi/blogs/..." }
+  HasTranslation: boolean;
+  Counterpart?: BlogCounterpart | null;
+};
 export interface Post {
   Id: number;
   Slug: string;

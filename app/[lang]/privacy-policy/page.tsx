@@ -1,60 +1,72 @@
 // app/[lang]/privacy/page.tsx
-import { Lang } from "@/app/lib/meta-i18n";
+import { isLocale, Locale } from "@/app/lib/i18n";
+import { buildMetadata, I18nMetaInput, Lang } from "@/app/lib/meta-i18n";
+import { ParamsLanguage } from "@/app/model/base.model";
 import type { Metadata } from "next";
 
 export const dynamic = "force-static";
 export const revalidate = 86400;
 
-const metaByLang: Record<Lang, Metadata> = {
-  en: {
-    title: "Privacy Policy | TTS For Free",
-    description:
-      "Read our Privacy Policy to understand how TTS For Free collects, uses, and protects your personal information while using our Text-to-Speech service.",
-    openGraph: {
-      title: "Privacy Policy | TTS For Free",
-      description:
-        "Learn how TTS For Free securely collects, uses, and protects your personal data.",
-      url: "https://ttsforfree.com/en/privacy/",
-      siteName: "TTS For Free",
-      locale: "en_US",
-      type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Privacy Policy | TTS For Free",
-      description:
-        "Understand how TTS For Free protects your personal data with modern security practices.",
-    },
+const privacyMeta: I18nMetaInput = {
+  path: "/privacy/",
+
+  title: {
+    en: "Privacy Policy | TTS For Free",
+    vi: "Chính Sách Quyền Riêng Tư | TTS For Free",
   },
-  vi: {
-    title: "Chính Sách Quyền Riêng Tư | TTS For Free",
-    description:
-      "Tìm hiểu cách TTS For Free thu thập, sử dụng và bảo vệ thông tin cá nhân của bạn khi sử dụng dịch vụ Text-to-Speech.",
-    openGraph: {
-      title: "Chính Sách Quyền Riêng Tư | TTS For Free",
-      description:
-        "Chúng tôi bảo vệ dữ liệu cá nhân của bạn với các biện pháp bảo mật hiện đại.",
-      url: "https://ttsforfree.com/vi/privacy/",
-      siteName: "TTS For Free",
-      locale: "vi_VN",
-      type: "article",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Chính Sách Quyền Riêng Tư | TTS For Free",
-      description:
-        "Xem cách chúng tôi chăm sóc và bảo vệ dữ liệu cá nhân của bạn.",
-    },
+
+  description: {
+    en: "Read our Privacy Policy to understand how TTS For Free collects, uses, and protects your personal information while using our Text-to-Speech service.",
+    vi: "Tìm hiểu cách TTS For Free thu thập, sử dụng và bảo vệ thông tin cá nhân của bạn khi sử dụng dịch vụ Text-to-Speech.",
+  },
+
+  keywords: {
+    en: [
+      "privacy policy",
+      "tts privacy",
+      "personal data protection",
+      "data collection",
+      "text to speech privacy",
+      "ttsforfree privacy policy"
+    ],
+    vi: [
+      "chính sách quyền riêng tư",
+      "bảo vệ dữ liệu",
+      "bảo mật thông tin",
+      "quyền riêng tư tts",
+      "thu thập dữ liệu"
+    ],
+  },
+
+  ogTitle: {
+    en: "Privacy Policy | TTS For Free",
+    vi: "Chính Sách Quyền Riêng Tư | TTS For Free",
+  },
+
+  ogDescription: {
+    en: "Learn how TTS For Free securely collects, uses, and protects your personal data.",
+    vi: "Chúng tôi bảo vệ dữ liệu cá nhân của bạn với các biện pháp bảo mật hiện đại.",
+  },
+
+  twitterTitle: {
+    en: "Privacy Policy | TTS For Free",
+    vi: "Chính Sách Quyền Riêng Tư | TTS For Free",
+  },
+
+  twitterDescription: {
+    en: "Understand how TTS For Free protects your personal data with modern security practices.",
+    vi: "Xem cách chúng tôi chăm sóc và bảo vệ dữ liệu cá nhân của bạn.",
   },
 };
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: ParamsLanguage }){
   const { lang } = await params;
-  return metaByLang[lang];
+  const current = isLocale(lang) ? lang : "en";
+  return buildMetadata(privacyMeta, current);
+}
+
+// (khuyến nghị) build SSG cho 2 locale
+export function generateStaticParams() {
+  return [{ lang: "en" }, { lang: "vi" }];
 }
 
 const content: Record<
@@ -143,11 +155,7 @@ const content: Record<
   },
 };
 
-export default async function PrivacyPolicyPage({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
+export default async function PrivacyPolicyPage({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
   const { heading, updated, html } = content[lang];
 

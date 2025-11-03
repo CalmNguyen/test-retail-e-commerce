@@ -1,20 +1,15 @@
 import React, { JSX } from "react";
 import SpeechToText from "./component/SpeechToText";
-import { FeatureSectionSTT } from "./component/FeatureCardSTT";
 import FeatureSection from "../../BaseComponents/FeatureSectionBase";
 import { sttFaq, sttFeatures } from "../content/stt.content";
 import Script from "next/script";
 import { buildMetadata, Lang } from "@/app/lib/meta-i18n";
 import { isLocale, Locale } from "@/app/lib/i18n";
-import { Metadata } from "next";
 import { sttMeta } from "./stt.meta";
 import Link from "next/link";
+import { ParamsLanguage } from "@/app/model/base.model";
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: Locale }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
   const current = isLocale(lang) ? lang : "en";
   return buildMetadata(sttMeta, current);
@@ -85,7 +80,7 @@ const dict: Record<Lang, {
   },
 };
 
-export default async function STTPage({ params }: { params: { lang: Lang } }) {
+export default async function STTPage({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
   const d = dict[lang] ?? dict.en;
 

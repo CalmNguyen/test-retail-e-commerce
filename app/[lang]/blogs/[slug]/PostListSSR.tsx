@@ -34,7 +34,7 @@ export default function PostListSSR({ posts, loading = false }: Props) {
           >
             {/* MOBILE: giống detail — ảnh full, title lớn, summary dưới */}
             <Link
-              href={`/blogs/${post.Slug}`}
+              href={`/${post.Language}/blogs/${post.Slug}`}
               className="md:hidden block"
               aria-label={post.Title}
             >
@@ -73,7 +73,7 @@ export default function PostListSSR({ posts, loading = false }: Props) {
             <div className="hidden md:grid md:grid-cols-[160px_1fr_auto] md:gap-5">
               {/* Ảnh */}
               <Link
-                href={`/blogs/${post.Slug}`}
+                href={`/${post.Language}/blogs/${post.Slug}`}
                 className="relative h-[96px] w-[160px] overflow-hidden rounded-md bg-slate-100"
                 aria-label={post.Title}
               >
@@ -95,7 +95,7 @@ export default function PostListSSR({ posts, loading = false }: Props) {
               {/* Thông tin */}
               <div className="min-w-0">
                 <Link
-                  href={`/blogs/${post.Slug}`}
+                  href={`/${post.Language}/blogs/${post.Slug}`}
                   className="text-slate-900 hover:underline line-clamp-1 font-bold"
                 >
                   {post.Title}

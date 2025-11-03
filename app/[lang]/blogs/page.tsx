@@ -6,17 +6,21 @@ import { secureAxiosRequestServer } from "../../utils/secureAxiosRequest.server"
 import { BlogViewModel } from "../../model/blog.model";
 import PaginationSSR from "../../BaseComponents/PaginationSSR";
 import { isLocale, Locale } from "../../lib/i18n";
-import { buildMetadata } from "../../lib/meta-i18n";
+import { buildMetadata, Lang } from "../../lib/meta-i18n";
 import { blogsMeta } from "./blogs.meta";
-import { Metadata } from "next";
+import { ParamsLanguage } from "@/app/model/base.model";
 
 // ❌ xoá export const metadata
 // ✅ thêm generateMetadata
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: Locale }>;
-}): Promise<Metadata> {
+export type LanguagePageProps = {
+  params: Promise<ParamsLanguage>;
+  searchParams?: Promise<SP>;        // ❗ KHÔNG để union với object
+};
+const toInt = (v: string | undefined, d: number) => {
+  const n = parseInt(v ?? "", 10);
+  return Number.isFinite(n) && n > 0 ? n : d;
+};
+export async function generateMetadata({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
   const current = isLocale(lang) ? lang : "en";
   return buildMetadata(blogsMeta, current);
@@ -24,19 +28,14 @@ export async function generateMetadata({
 // app/blogs/page.tsx
 type SP = { page?: string; limit?: string };
 
-export default async function BlogListPage({
-  params,
-  searchParams,
-}: {
-  params: { lang: Locale } | Promise<{ lang: Locale }>;
-  searchParams?: SP | Promise<SP>;
-}) {
-  // ✅ luôn await trước khi đọc thuộc tính
-  const { lang } = await params;
+export default async function BlogListPage(props: LanguagePageProps) {
+  // ✅ luôn unwrap bằng await vì kiểu đã là Promise
+  const { lang } = await props.params;
+  const current: Lang = isLocale(lang) ? lang : "en";
 
-  const sp = (await searchParams) ?? {};
-  const page  = Number.isFinite(+sp.page!)  ? parseInt(sp.page!, 10)  : 1;
-  const limit = Number.isFinite(+sp.limit!) ? parseInt(sp.limit!, 10) : 20;
+  const sp: SP = (await props.searchParams) ?? {};
+  const page  = toInt(sp.page, 1);
+  const limit = toInt(sp.limit, 20);
   let blogList: BlogViewModel[] = [];
   let totalRows = 0;
   try {

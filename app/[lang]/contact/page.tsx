@@ -1,63 +1,74 @@
-import { Locale } from "@/app/lib/i18n";
-import { Lang } from "@/app/lib/meta-i18n";
+import { isLocale, Locale } from "@/app/lib/i18n";
+import { buildMetadata, I18nMetaInput, Lang } from "@/app/lib/meta-i18n";
+import { ParamsLanguage } from "@/app/model/base.model";
 import type { Metadata } from "next";
 
 export const dynamic = "force-static";
 export const revalidate = 86400;
 
 // ✅ Metadata: bản bạn đưa + bản Việt tương đương
-const meta: Record<Locale, Metadata> = {
-  en: {
-    title: "Contact Us | TTS For Free",
-    description:
-      "Have questions or feedback about TTS For Free? Contact us via email or donate to support the project.",
-    openGraph: {
-      title: "Contact Us | TTS For Free",
-      description:
-        "Get in touch with TTS For Free for support, inquiries, or collaboration opportunities.",
-      url: "https://ttsforfree.com/en/contact/",
-      siteName: "TTS For Free",
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Contact Us | TTS For Free",
-      description:
-        "Reach out to TTS For Free with your questions, feedback, or donation inquiries.",
-    },
+const contactMeta: I18nMetaInput = {
+  path: "/contact/",
+
+  title: {
+    en: "Contact Us | TTS For Free",
+    vi: "Liên Hệ | TTS For Free",
   },
-  vi: {
-    title: "Liên Hệ | TTS For Free",
-    description:
-      "Bạn có câu hỏi hoặc góp ý về TTS For Free? Liên hệ qua email hoặc ủng hộ dự án để chúng tôi phát triển tốt hơn.",
-    openGraph: {
-      title: "Liên Hệ | TTS For Free",
-      description:
-        "Liên hệ với TTS For Free để được hỗ trợ, trao đổi hoặc hợp tác.",
-      url: "https://ttsforfree.com/vi/contact/",
-      siteName: "TTS For Free",
-      locale: "vi_VN",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Liên Hệ | TTS For Free",
-      description:
-        "Gửi câu hỏi, góp ý hoặc yêu cầu ủng hộ tới TTS For Free.",
-    },
+
+  description: {
+    en: "Have questions or feedback about TTS For Free? Contact us via email or donate to support the project.",
+    vi: "Bạn có câu hỏi hoặc góp ý về TTS For Free? Liên hệ qua email hoặc ủng hộ dự án để chúng tôi phát triển tốt hơn.",
+  },
+
+  keywords: {
+    en: [
+      "contact TTS For Free",
+      "support TTS",
+      "tts feedback",
+      "email TTS For Free",
+      "donate tts",
+      "voice technology support",
+    ],
+    vi: [
+      "liên hệ TTS For Free",
+      "hỗ trợ tts",
+      "góp ý tts",
+      "email TTS For Free",
+      "ủng hộ tts",
+      "công nghệ giọng nói",
+    ],
+  },
+
+  ogTitle: {
+    en: "Contact Us | TTS For Free",
+    vi: "Liên Hệ | TTS For Free",
+  },
+
+  ogDescription: {
+    en: "Get in touch with TTS For Free for support, inquiries, or collaboration opportunities.",
+    vi: "Liên hệ với TTS For Free để được hỗ trợ, trao đổi hoặc hợp tác.",
+  },
+
+  twitterTitle: {
+    en: "Contact Us | TTS For Free",
+    vi: "Liên Hệ | TTS For Free",
+  },
+
+  twitterDescription: {
+    en: "Reach out to TTS For Free with your questions, feedback, or donation inquiries.",
+    vi: "Gửi câu hỏi, góp ý hoặc yêu cầu ủng hộ tới TTS For Free.",
   },
 };
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: Locale }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: ParamsLanguage }){
   const { lang } = await params;
-  return meta[lang];
+  const current = isLocale(lang) ? lang : "en";
+  return buildMetadata(contactMeta, current);
 }
-
+// (khuyến nghị) build SSG cho 2 locale
+export function generateStaticParams() {
+  return [{ lang: "en" }, { lang: "vi" }];
+}
 // ✅ Nội dung song ngữ
 const content : Record<Lang, { heading: string; body: string[] }> =  {
   en: {
@@ -82,11 +93,7 @@ const content : Record<Lang, { heading: string; body: string[] }> =  {
   },
 };
 
-export default async function ContactPage({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
+export default async function ContactPage({ params }: { params: ParamsLanguage }){
   const { lang } = await params;
   const { heading, body } = content[lang];
 

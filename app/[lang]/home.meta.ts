@@ -31,5 +31,5 @@ export const homeMeta: I18nMetaInput = {
     en: "Free, fast, and multilingual AI voice generator. Convert text to speech instantly.",
     vi: "Công cụ đọc văn bản bằng giọng AI miễn phí — tải MP3 ngay.",
   },
-  image: "/images/ttsforfree-og.jpg",
+  image: "/images/ttsforfree-og.webp",
 };

@@ -8,15 +8,12 @@ import { Metadata } from "next";
 import { ocrMeta } from "./ocr.meta";
 import Link from "next/link";
 import { JSX } from "react";
+import { ParamsLanguage } from "@/app/model/base.model";
 type UploadedImage = {
   url: string;
   [key: string]: any;
 };
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: Locale }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
   const current = isLocale(lang) ? lang : "en";
   return buildMetadata(ocrMeta, current);
@@ -87,7 +84,7 @@ const dict: Record<Lang, {
   },
 };
 
-export default async function OCRPage({ params }: { params: { lang: Lang } }) {
+export default async function OCRPage({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
   const d = dict[lang] ?? dict.en;
 

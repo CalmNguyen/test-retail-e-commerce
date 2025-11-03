@@ -44,7 +44,7 @@ export default async function RelatedPosts({
         {related.map((post) => (
           <Link
             key={post.Id}
-            href={`/blogs/${post.Slug}`}
+            href={`/${post.Language}/blogs/${post.Slug}`}
             className="group block rounded-xl border border-gray-200 hover:shadow-md transition p-3"
           >
             {post.Thumbnail && (

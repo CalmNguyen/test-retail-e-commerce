@@ -1,63 +1,74 @@
-import { Locale } from "@/app/lib/i18n";
-import { Lang } from "@/app/lib/meta-i18n";
+import { isLocale, Locale } from "@/app/lib/i18n";
+import { buildMetadata, I18nMetaInput, Lang } from "@/app/lib/meta-i18n";
+import { ParamsLanguage } from "@/app/model/base.model";
 import type { Metadata } from "next";
 
 export const dynamic = "force-static";
 export const revalidate = 86400;
 
 // ✅ Metadata: dùng bản bạn đưa cho EN + thêm bản VI tương đương
-const meta: Record<Locale, Metadata> = {
-  en: {
-    title: "Terms of Service | TTS For Free",
-    description:
-      "Read the Terms of Service for TTS For Free. Learn about account responsibilities, content usage, and limitations.",
-    openGraph: {
-      title: "Terms of Service | TTS For Free",
-      description:
-        "Understand the rules and guidelines for using TTS For Free services, including account responsibilities, content usage, and liability limitations.",
-      url: "https://ttsforfree.com/en/terms/",
-      siteName: "TTS For Free",
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Terms of Service | TTS For Free",
-      description:
-        "Check out the Terms of Service for TTS For Free, covering account usage, content rights, and limitations of liability.",
-    },
+const termsMeta: I18nMetaInput = {
+  path: "/terms/",
+
+  title: {
+    en: "Terms of Service | TTS For Free",
+    vi: "Điều Khoản Sử Dụng | TTS For Free",
   },
-  vi: {
-    title: "Điều Khoản Sử Dụng | TTS For Free",
-    description:
-      "Đọc Điều Khoản Sử Dụng của TTS For Free: trách nhiệm tài khoản, quyền nội dung và các giới hạn trách nhiệm.",
-    openGraph: {
-      title: "Điều Khoản Sử Dụng | TTS For Free",
-      description:
-        "Tìm hiểu quy định khi sử dụng dịch vụ TTS For Free, bao gồm trách nhiệm tài khoản, quyền nội dung và giới hạn trách nhiệm.",
-      url: "https://ttsforfree.com/vi/terms/",
-      siteName: "TTS For Free",
-      locale: "vi_VN",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Điều Khoản Sử Dụng | TTS For Free",
-      description:
-        "Xem Điều Khoản Sử Dụng của TTS For Free về việc dùng tài khoản, quyền nội dung và giới hạn trách nhiệm.",
-    },
+
+  description: {
+    en: "Read the Terms of Service for TTS For Free. Learn about account responsibilities, content usage, and limitations.",
+    vi: "Đọc Điều Khoản Sử Dụng của TTS For Free: trách nhiệm tài khoản, quyền nội dung và các giới hạn trách nhiệm.",
+  },
+
+  keywords: {
+    en: [
+      "terms of service",
+      "terms and conditions",
+      "tts agreement",
+      "account usage rules",
+      "content rights",
+      "liability limitations"
+    ],
+    vi: [
+      "điều khoản sử dụng",
+      "điều khoản và điều kiện",
+      "quy định dịch vụ",
+      "trách nhiệm tài khoản",
+      "quyền nội dung",
+      "giới hạn trách nhiệm"
+    ],
+  },
+
+  ogTitle: {
+    en: "Terms of Service | TTS For Free",
+    vi: "Điều Khoản Sử Dụng | TTS For Free",
+  },
+
+  ogDescription: {
+    en: "Understand the rules and guidelines for using TTS For Free services, including account responsibilities, content usage, and liability limitations.",
+    vi: "Tìm hiểu quy định khi sử dụng dịch vụ TTS For Free, bao gồm trách nhiệm tài khoản, quyền nội dung và giới hạn trách nhiệm.",
+  },
+
+  twitterTitle: {
+    en: "Terms of Service | TTS For Free",
+    vi: "Điều Khoản Sử Dụng | TTS For Free",
+  },
+
+  twitterDescription: {
+    en: "Check out the Terms of Service for TTS For Free, covering account usage, content rights, and limitations of liability.",
+    vi: "Xem Điều Khoản Sử Dụng của TTS For Free về việc dùng tài khoản, quyền nội dung và giới hạn trách nhiệm.",
   },
 };
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: Locale }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
-  return meta[lang];
+  const current = isLocale(lang) ? lang : "en";
+  return buildMetadata(termsMeta, current);
 }
-
+// (khuyến nghị) build SSG cho 2 locale
+export function generateStaticParams() {
+  return [{ lang: "en" }, { lang: "vi" }];
+}
 // ✅ Nội dung EN/VI
 const content : Record<Lang, 
   { heading: string; 
@@ -92,11 +103,7 @@ const content : Record<Lang,
   },
 };
 
-export default async function TermsPage({
-  params,
-}: {
-  params: Promise<{ lang: string }>;
-}) {
+export default async function TermsPage({ params }: { params: ParamsLanguage }){
   const { lang } = await params;
   const { heading, updated, sections } = content[lang];
 

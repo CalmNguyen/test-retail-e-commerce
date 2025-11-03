@@ -1,239 +1,582 @@
+import { Locale } from "@/app/lib/i18n";
+import { buildMetadata, I18nMetaInput, Lang } from "@/app/lib/meta-i18n";
+import { ParamsLanguage } from "@/app/model/base.model";
 import { Metadata } from "next";
 
-export const metadata: Metadata = {
-    title: "Developer Docs | TTS For Free",
-    description:
-        "Learn how to integrate the TTS For Free API — supporting 70+ languages and 1,500+ AI voices. Includes endpoints, authentication, webhooks, and SignalR realtime events.",
-    openGraph: {
-        title: "Developer Docs | TTS For Free",
-        description:
-            "Official developer documentation for TTS For Free — async API, SignalR realtime, and webhook integration.",
-        url: "https://ttsforfree.com/docs",
-        siteName: "TTS For Free",
-        locale: "en_US",
-        type: "website",
+const docsMeta: I18nMetaInput = {
+    path: "/docs/",
+
+    title: {
+        en: "Developer Docs | TTS For Free",
+        vi: "Tài Liệu Dành Cho Developer | TTS For Free",
     },
-    twitter: {
-        card: "summary_large_image",
-        title: "Developer Docs | TTS For Free",
-        description:
-            "Integrate the TTS For Free API with async jobs, webhooks, and SignalR realtime updates.",
+
+    description: {
+        en: "Official API documentation for TTS For Free — 70+ languages, 1,500+ AI voices. Learn endpoints, authentication, webhooks, and SignalR realtime events.",
+        vi: "Tài liệu API chính thức của TTS For Free — hỗ trợ 70+ ngôn ngữ và 1,500+ giọng AI. Bao gồm endpoints, authentication, webhook và SignalR realtime.",
+    },
+
+    keywords: {
+        en: [
+            "tts api documentation",
+            "developer docs",
+            "text to speech api",
+            "ai voice generator api",
+            "webhook tts",
+            "signalr realtime",
+            "tts for free api",
+        ],
+        vi: [
+            "tài liệu tts api",
+            "api chuyển văn bản thành giọng nói",
+            "tài liệu nhà phát triển",
+            "giọng nói AI api",
+            "webhook tts",
+            "signalr realtime",
+            "tts for free api",
+        ],
+    },
+
+    ogTitle: {
+        en: "Developer Docs | TTS For Free",
+        vi: "Tài Liệu Dành Cho Developer | TTS For Free",
+    },
+
+    ogDescription: {
+        en: "Explore the TTS For Free API — async jobs, SignalR realtime, and webhook integration.",
+        vi: "Khám phá TTS For Free API — async jobs, SignalR realtime và tích hợp webhook.",
+    },
+
+    twitterTitle: {
+        en: "Developer Docs | TTS For Free",
+        vi: "Tài Liệu Dành Cho Developer | TTS For Free",
+    },
+
+    twitterDescription: {
+        en: "Integrate the TTS For Free API with async jobs, webhooks, and realtime updates.",
+        vi: "Tích hợp TTS For Free API với async jobs, webhook và cập nhật realtime.",
     },
 };
-export default function DocsPage() {
-    return (
-        <main className="mx-auto max-w-5xl px-4 py-12 text-stone-900">
-            {/* Header */}
-            <header className="mb-10 text-center">
-                <h1 className="text-4xl font-semibold tracking-tight">TTSForFree — Developer Documentation</h1>
-                <p className="mt-3 text-stone-600">REST API • Webhooks • SignalR realtime • Rate limits • Best practices</p>
-            </header>
 
-            {/* Intro / CTA */}
-            <section className="mb-12 rounded-2xl border border-stone-300/50 bg-stone-100 p-6">
-                <h2 className="text-2xl font-medium">Overview</h2>
-                <p className="mt-2 leading-relaxed">
-                    TTSForFree provides a low-latency, asynchronous Text‑to‑Speech pipeline. Your app creates a job via REST,
-                    we enqueue it (RabbitMQ), process with Python workers, and notify completion via SignalR or Webhooks. You can
-                    also poll a status endpoint if you prefer.
-                </p>
-                <ul className="mt-4 list-disc space-y-1 pl-6 text-stone-700">
-                    <li><strong>70+ languages</strong> • <strong>1,500+ voices</strong> (accents & styles)</li>
-                    <li><strong>Async</strong> job model: 202 Accepted → realtime updates → downloadable audio</li>
-                    <li>Formats: <code>mp3</code>, <code>wav</code> (more coming)</li>
-                    <li>Free tier for personal usage; commercial/API plans available</li>
-                </ul>
-            </section>
+export async function generateMetadata({ params }: { params: ParamsLanguage }){
+    const { lang } = await params;
+    const current = lang && ["en", "vi"].includes(lang) ? lang : "en";
+    return buildMetadata(docsMeta, current);
+}
+// (khuyến nghị) build SSG cho 2 locale
+export function generateStaticParams() {
+  return [{ lang: "en" }, { lang: "vi" }];
+}
+// --- Inline dictionary ------------------------------------------------------
+const L : Record<Lang, any> = {
+    en: {
+        metaTitle: "TTSForFree — Developer Documentation",
+        metaDescription:
+            "Official developer docs for TTSForFree: authentication, voices, TTS jobs, status, SignalR realtime, webhooks, rate limits, error codes, and best practices.",
 
-            {/* TOC */}
-            <nav aria-label="Table of contents" className="mb-12 rounded-2xl border border-stone-300/50 bg-white p-6">
-                <h3 className="text-lg font-medium">Contents</h3>
-                <ol className="mt-3 list-decimal space-y-1 pl-5 text-stone-700">
-                    <li><a href="#auth" className="hover:underline">Authentication</a></li>
-                    <li><a href="#voices" className="hover:underline">List Languages & Voices</a></li>
-                    <li><a href="#generate" className="hover:underline">Create a TTS Job</a></li>
-                    <li><a href="#status" className="hover:underline">Check Job Status</a></li>
-                    <li><a href="#signalr" className="hover:underline">Realtime Updates (SignalR)</a></li>
-                    <li><a href="#webhooks" className="hover:underline">Webhooks</a></li>
-                    <li><a href="#rate" className="hover:underline">Rate Limits & Quotas</a></li>
-                    <li><a href="#errors" className="hover:underline">Error Codes</a></li>
-                    <li><a href="#best" className="hover:underline">Best Practices</a></li>
-                    <li><a href="#terms" className="hover:underline">Licensing & Terms</a></li>
-                </ol>
-            </nav>
+        headerTitle: "TTSForFree — Developer Documentation",
+        headerSub: "REST API • Webhooks • SignalR realtime • Rate limits • Best practices",
 
-            {/* Auth */}
-            <section id="auth" className="mb-14">
-                <h2 className="text-2xl font-medium">Authentication</h2>
-                <p className="mt-2 text-stone-700">Use an API key in the <code>X-API-Key</code> header. For browser-only integrations, prefer server-side proxying.</p>
-                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{`curl -X GET https://ttsforfree.com/api/health \
-  -H "X-API-Key: YOUR_API_KEY"`}</code></pre>
-            </section>
+        overview: {
+            h2: "Overview",
+            p1:
+                "TTSForFree provides a low-latency, asynchronous Text‑to‑Speech pipeline. Your app creates a job via REST, we enqueue it (RabbitMQ), process with Python workers, and notify completion via SignalR or Webhooks. You can also poll a status endpoint if you prefer.",
+            li1: "70+ languages • 1,500+ voices (accents & styles)",
+            li2: "Async job model: 200 Success → realtime updates → downloadable audio",
+            li3: "Formats: mp3, wav(more coming)",
+            li4: "Free tier for personal usage; commercial/API plans available",
+        },
 
-            {/* Voices */}
-            <section id="voices" className="mb-14">
-                <h2 className="text-2xl font-medium">List Languages & Voices</h2>
-                <p className="mt-2 text-stone-700">Retrieve supported languages and voices to power your selector UI.</p>
-                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{`GET https://ttsforfree.com/api/voices
+        toc: {
+            title: "Contents",
+            auth: "Authentication",
+            voices: "List Languages & Voices",
+            generate: "Create a TTS Job",
+            status: "Check Job Status",
+            signalr: "POLLY TO GET STATUS JOB",
+            webhooks: "Webhooks",
+            rate: "Rate Limits & Quotas",
+            errors: "Error Codes",
+            best: "Best Practices",
+            terms: "Licensing & Terms",
+        },
+
+        auth: {
+            h2: "Authentication",
+            p: "Use an API key in the X-API-Key header. For browser-only integrations, prefer server-side proxying.",
+            curl: `curl -X GET https://ttsforfree.com/api/health \
+  -H "X-API-Key: YOUR_API_KEY"`,
+        },
+
+        getLanguage: {
+            h2: "List Languages & Voices",
+            p: "Retrieve supported languages",
+            code: `GET https://ttsforfree.com/api/common/getListLanguage
 
 // Response (truncated)
 {
-  "languages": [
-    { "code": "vi-VN", "name": "Vietnamese" },
-    { "code": "en-US", "name": "English (US)" }
-  ],
-  "voices": [
+  "Id": 1,
+  "TotalRows": 74,
+  "Message": null,
+  "Data": [
     {
-      "id": "vi-VN-Standard-B",
-      "language": "vi-VN",
-      "gender": "FEMALE",
-      "style": null
+      "Id": 1,
+      "Code": "af",
+      "Name": "Afrikaans",
+      "Description": null
     }
   ]
-}`}</code></pre>
-            </section>
+}`,
+        },
+        getVoices: {
+            p: "Retrieve supported voice",
+            code: `GET https://ttsforfree.com/api/common/getListVoice
 
-            {/* Generate */}
-            <section id="generate" className="mb-14">
-                <h2 className="text-2xl font-medium">Create a TTS Job</h2>
-                <p className="mt-2 text-stone-700">Submit text + voice params. The API is asynchronous and returns a <code>jobId</code> immediately.</p>
-                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{`POST https://ttsforfree.com/api/tts/generate
+// Response (truncated)
+{
+  "Id": 1,
+  "TotalRows": 1820,
+  "Message": null,
+  "Data": [
+    {
+      "VoiceName": "v1:YPj2X6j04RZcJdGzo-CC0GBpkJ985PD5X_VWU_nJkNzppGtbnxJL-dU_hglv",
+      "LanguageCode": "en",
+      "LanguageName": "English",
+      "FreindlyName": "Brian Online (Natural) - English (United States)",
+      "Gender": "Male",
+      "CountryName": "United States",
+      "VoicePersonalities": "Approachable, Casual, Sincere",
+      "ReviewAudio": "/20251018/120c601e-d775-4c14-9bbf-7c7750de8945/120c601e-d775-4c14-9bbf-7c7750de8945.mp3",
+      "TotalRequests": 701,
+      "PercentInLang": 0,
+      "IsAllow": true,
+      "MustUpgrade": false
+    }
+  ]
+}`,
+        },
+        getConfigs: {
+            p: "Retrieve configs",
+            code: `GET https://ttsforfree.com/api/common/GetConfigMaxLength
+
+// Response (truncated)
+{
+  "Id": 1,
+  "TotalRows": 0,
+  "Message": null,
+  "Data": 5000
+}`,
+        },
+        generate: {
+            h2: "Create a TTS Job",
+            p: "Submit text + voice params. The API is asynchronous and returns a jobId immediately.",
+            req: `POST https://ttsforfree.com/api/tts/createby
 Content-Type: application/json
 X-API-Key: YOUR_API_KEY
 
 {
-  "text": "Xin chào thế giới!",
-  "voice": "vi-VN-Standard-B",
-  "rate": 1.0,
-  "pitch": 0.0,
-  "format": "mp3",
-  "callbackUrl": "https://your.app/webhooks/tts" // optional
+    "Texts": "hello everybody",
+    "Voice": "v1:YPj2X6j04RZcJdGzo-CC0GBpkJ985PD5X_VWU_nJkNzppGtbnxJL-dU_hglv",
+    "Pitch": 0,
+    "ConnectionId": "",
+    "CallbackUrl":"" //option
 }
 
-// 202 Accepted
+// 200 Success
 {
-  "jobId": "01JD6A7...",
-  "status": "queued",
-  "hash": "sha256(text|voice|rate|pitch)",
-  "estimatedSeconds": 2
-}`}</code></pre>
+    "Id" : 1,
+    "Message" : "Success (cache hit)",
+    "Data" : "abc.mp3",
+    "Status": "PENDING" //SUCCESS, ERROR 
+}`,
+            
+        },
 
-                <h3 className="mt-6 text-lg font-medium">JavaScript (fetch)</h3>
-                <pre className="mt-2 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{`const res = await fetch('https://ttsforfree.com/api/tts/generate', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json',
-    'X-API-Key': process.env.TTS_API_KEY
-  },
-  body: JSON.stringify({ text, voice: 'vi-VN-Standard-B', rate: 1.0, pitch: 0.0, format: 'mp3' })
-});
-const data = await res.json(); // { jobId }
-`}</code></pre>
-
-                <h3 className="mt-6 text-lg font-medium">Python (requests)</h3>
-                <pre className="mt-2 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{`import requests
-r = requests.post('https://ttsforfree.com/api/tts/generate',
-  headers={'X-API-Key': 'YOUR_API_KEY'},
-  json={'text': 'Xin chào', 'voice': 'vi-VN-Standard-B', 'format': 'mp3'})
-print(r.status_code, r.json())
-`}</code></pre>
-            </section>
-
-            {/* Status */}
-            <section id="status" className="mb-14">
-                <h2 className="text-2xl font-medium">Check Job Status</h2>
-                <p className="mt-2 text-stone-700">Poll for completion (or use SignalR/Webhooks below).</p>
-                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{`GET https://ttsforfree.com/api/tts/status/{jobId}
+        status: {
+            h2: "Check Job Status",
+            p: "Poll for completion (or use SignalR/Webhooks below).",
+            code: `GET https://ttsforfree.com/api/tts/status/{jobId}
 
 // 200 OK
 {
-  "jobId": "01JD6A7...",
-  "status": "succeeded", // queued | processing | succeeded | failed
-  "audioUrl": "https://cdn.ttsforfree.com/a/01/01JD6A7.mp3",
-  "durationSec": 2.3,
-  "reusedFromCache": true
-}`}</code></pre>
-            </section>
+    Id = 23,
+    Status = "SUCCESS", //SUCCESS or ERROR
+    FilePath = fileName, // abc123.mp3
+    Message: ""
+}`,
+        },
 
-            {/* SignalR */}
-            <section id="signalr" className="mb-14">
-                <h2 className="text-2xl font-medium">Realtime Updates (SignalR)</h2>
-                <p className="mt-2 text-stone-700">Subscribe to job updates from the SignalR hub. You will receive events like <code>jobQueued</code>, <code>jobProgress</code>, <code>jobCompleted</code>, <code>jobFailed</code>.</p>
-                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{`import * as signalR from '@microsoft/signalr';
-const conn = new signalR.HubConnectionBuilder()
-  .withUrl('https://ttsforfree.com/hubs/tts', { accessTokenFactory: () => 'YOUR_JWT_OR_API_TOKEN' })
-  .withAutomaticReconnect()
-  .build();
-await conn.start();
-conn.on('jobCompleted', (payload) => {
-  console.log('done', payload.audioUrl);
-});
-`}</code></pre>
-            </section>
+        signalr: {
+            h2: "Polly to get status job",
+            p: "Call this api every 5s to check job status",
+            code: `GET https://ttsforfree.com/api/tts/status/{jobId}
 
-            {/* Webhooks */}
-            <section id="webhooks" className="mb-14">
-                <h2 className="text-2xl font-medium">Webhooks</h2>
-                <p className="mt-2 text-stone-700">Optionally supply <code>callbackUrl</code> on job creation. We <code>POST</code> a signed payload when the job finishes.</p>
-                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{`POST https://your.app/webhooks/tts
+// 200 OK
+{
+    Id = 23,
+    Status = "SUCCESS", //SUCCESS or ERROR
+    FilePath = fileName, // abc123.mp3
+    Message: ""
+}`,
+        },
+
+        webhooks: {
+            h2: "Webhooks",
+            p: "Optionally supply callbackUrl on job creation. We POST a signed payload when the job finishes.",
+            code: `POST https://your.app/webhooks/tts
 Content-Type: application/json
 X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
 
 {
-  "jobId": "01JD6A7...",
-  "status": "succeeded",
-  "audioUrl": "https://cdn.ttsforfree.com/a/01/01JD6A7.mp3",
-  "hash": "...",
-  "timestamp": 1730_000_000
-}`}</code></pre>
-                <p className="mt-3 text-stone-700">Verify the signature server-side, then acknowledge with <code>200 OK</code>.</p>
-            </section>
+    Id = 23,
+    Status = "SUCCESS", //SUCCESS or ERROR
+    FilePath = fileName, // abc123.mp3
+    Message: ""
+}`,
+            p2: "Verify the signature server-side, then acknowledge with 200 OK.",
+        },
 
-            {/* Rate limits */}
-            <section id="rate" className="mb-14">
-                <h2 className="text-2xl font-medium">Rate Limits & Quotas</h2>
-                <ul className="mt-2 list-disc space-y-1 pl-6 text-stone-700">
-                    <li>Default: <strong>2,000 characters/request</strong>, <strong>30 requests/day</strong> (free tier)</li>
-                    <li>Burst protection: token bucket, 60 req / 5 min per IP</li>
-                    <li>Contact us for higher limits / commercial usage</li>
-                </ul>
-            </section>
+        rate: {
+            h2: "Rate Limits & Quotas",
+            li1: "Default: 2,000 characters/request, 30 requests/day (free tier)",
+            li2: "Burst protection: token bucket, 60 req / 5 min per IP",
+            li3: "Contact us for higher limits / commercial usage",
+        },
 
-            {/* Errors */}
-            <section id="errors" className="mb-14">
-                <h2 className="text-2xl font-medium">Error Codes</h2>
-                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{`400 Bad Request    // missing text or invalid params
+        errors: {
+            h2: "Error Codes",
+            code: `400 Bad Request    // missing text or invalid params
 401 Unauthorized    // missing/invalid API key
 403 Forbidden       // over quota, or action not allowed
 404 Not Found       // jobId not found
 409 Conflict        // duplicate job (idempotency violation)
 429 Too Many       // rate limited
-500 Server Error    // transient issue, retry with backoff
-`}</code></pre>
+500 Server Error    // transient issue, retry with backoff`,
+        },
+
+        best: {
+            h2: "Best Practices",
+            li1: "Deduplicate by hash = sha256(text|voice|rate|volumn|pitch) to benefit from cache hits.",
+            li2: "Use Webhooks; avoid tight polling loops.",
+            li3: "Implement exponential backoff on 429/5xx.",
+            li4: "Split very long text into scenes/paragraphs to improve throughput.",
+        },
+
+        terms: {
+            h2: "Licensing & Terms",
+            p: "Free tier is for personal/non-commercial usage. Commercial usage and API redistribution require a separate license. See Terms of Service and Privacy Policy for details, or contact ",
+            email: "thai00436@gmail.com",
+        },
+    },
+
+    vi: {
+        metaTitle: "TTSForFree — Tài liệu dành cho lập trình viên",
+        metaDescription:
+            "Tài liệu chính thức của TTSForFree: xác thực, danh sách ngôn ngữ/giọng, tạo job TTS, kiểm tra trạng thái, realtime SignalR, webhooks, giới hạn tốc độ, mã lỗi và best practices.",
+
+        headerTitle: "TTSForFree — Tài liệu lập trình viên",
+        headerSub: "REST API • Webhooks • SignalR realtime • Rate limits • Best practices",
+
+        overview: {
+            h2: "Tổng quan",
+            p1:
+                "TTSForFree cung cấp pipeline Text‑to‑Speech bất đồng bộ, độ trễ thấp. Ứng dụng của bạn tạo job qua REST, chúng tôi đưa vào hàng đợi (RabbitMQ), xử lý bằng Python worker và thông báo hoàn tất qua SignalR hoặc Webhooks. Bạn cũng có thể tự kiểm tra qua endpoint trạng thái.",
+            li1: "70+ ngôn ngữ • 1.500+ giọng (accent & style)",
+            li2: "Mô hình job async: 200 SUCCESS → cập nhật realtime → tải audio",
+            li3: "Định dạng: mp3, wav(sẽ bổ sung)",
+            li4: "Miễn phí cho mục đích cá nhân; có gói thương mại/API",
+        },
+
+        toc: {
+            title: "Mục lục",
+            auth: "Xác thực",
+            voices: "Danh sách Ngôn ngữ & Giọng",
+            generate: "Tạo job TTS",
+            status: "Kiểm tra trạng thái job",
+            signalr: "Cập nhật realtime (SignalR)",
+            webhooks: "Webhooks",
+            rate: "Giới hạn & hạn ngạch",
+            errors: "Mã lỗi",
+            best: "Thực hành tốt",
+            terms: "Giấy phép & Điều khoản",
+        },
+
+        auth: {
+            h2: "Xác thực",
+            p: "Dùng API key trong header X-API-Key. Với tích hợp chỉ chạy trên trình duyệt, nên proxy qua server để bảo mật.",
+            curl: `curl -X GET https://ttsforfree.com/api/health \
+  -H "X-API-Key: YOUR_API_KEY"`,
+        },
+
+        getLanguage: {
+            h2: "Danh sách Ngôn ngữ & Giọng",
+            p: "Lấy danh sách ngôn ngữ",
+            code: `GET https://ttsforfree.com/api/common/getListLanguage
+
+// Response (rút gọn)
+{
+  "Id": 1,
+  "TotalRows": 74,
+  "Message": null,
+  "Data": [
+    {
+      "Id": 1,
+      "Code": "af",
+      "Name": "Afrikaans",
+      "Description": null
+    }
+  ]
+}`,
+        },
+        getVoices: {
+            p: "Lấy danh sách giọng hỗ trợ",
+            code: `GET https://ttsforfree.com/api/common/getListVoice
+
+// Response (truncated)
+{
+  "Id": 1,
+  "TotalRows": 1820,
+  "Message": null,
+  "Data": [
+    {
+      "VoiceName": "v1:YPj2X6j04RZcJdGzo-CC0GBpkJ985PD5X_VWU_nJkNzppGtbnxJL-dU_hglv",
+      "LanguageCode": "en",
+      "LanguageName": "English",
+      "FreindlyName": "Brian Online (Natural) - English (United States)",
+      "Gender": "Male",
+      "CountryName": "United States",
+      "VoicePersonalities": "Approachable, Casual, Sincere",
+      "ReviewAudio": "/20251018/120c601e-d775-4c14-9bbf-7c7750de8945/120c601e-d775-4c14-9bbf-7c7750de8945.mp3",
+      "TotalRequests": 701,
+      "PercentInLang": 0,
+      "IsAllow": true,
+      "MustUpgrade": false
+    }
+  ]
+}`,
+        },
+getConfigs: {
+            p: "Lấy thông tin cấu hình",
+            code: `GET https://ttsforfree.com/api/common/GetConfigMaxLength
+
+// Response (truncated)
+{
+  "Id": 1,
+  "TotalRows": 0,
+  "Message": null,
+  "Data": 5000
+}`,},
+        generate: {
+            h2: "Tạo job TTS",
+            p: "Gửi text + tham số giọng. API hoạt động bất đồng bộ và trả về jobId ngay.",
+            req: `POST https://ttsforfree.com/api/tts/createby
+Content-Type: application/json
+X-API-Key: YOUR_API_KEY
+
+{
+    "Texts": "hello everybody",
+    "Voice": "v1:YPj2X6j04RZcJdGzo-CC0GBpkJ985PD5X_VWU_nJkNzppGtbnxJL-dU_hglv",
+    "Pitch": 0,
+    "ConnectionId": "",
+    "CallbackUrl":"" //option
+}
+
+// 200 Success
+{
+    "Id" : 1,
+    "Message" : "Success (cache hit)",
+    "Data" : "abc.mp3",
+    "Status": "PENDING" //SUCCESS, ERROR 
+}`,
+        },
+
+        status: {
+            h2: "Kiểm tra trạng thái job",
+            p: "Có thể polling khi cần (hoặc dùng SignalR/Webhooks bên dưới).",
+            code: `GET https://ttsforfree.com/api/tts/status/{jobId}
+
+// 200 OK
+{
+    Id = 23,
+    Status = "SUCCESS", //SUCCESS or ERROR
+    FilePath = fileName, // abc123.mp3
+    Message: ""
+}`,
+        },
+signalr: {
+            h2: "Polly để lấy trạng thái job",
+            p: "Gọi API này mỗi 5s để kiểm tra trạng thái job",
+            code: `GET https://ttsforfree.com/api/tts/status/{jobId}
+
+// 200 OK
+{
+    Id = 23,
+    Status = "SUCCESS", //SUCCESS or ERROR
+    FilePath = fileName, // abc123.mp3
+    Message: ""
+}`,
+        },
+
+        webhooks: {
+            h2: "Webhooks",
+            p: "Có thể truyền callbackUrl khi tạo job. Hệ thống sẽ POST payload kèm chữ ký khi job hoàn tất.",
+            code: `POST https://your.app/webhooks/tts
+Content-Type: application/json
+X-TTS-Signature: sha256=...  // HMAC của body với webhook secret của bạn
+
+{
+    Id = 23,
+    Status = "SUCCESS", //SUCCESS or ERROR
+    FilePath = fileName, // abc123.mp3
+    Message: ""
+}`,
+            p2: "Hãy verify chữ ký phía server, rồi phản hồi 200 OK.",
+        },
+
+        rate: {
+            h2: "Giới hạn & hạn ngạch",
+            li1: "Mặc định: 2.000 ký tự/yêu cầu, 30 yêu cầu/ngày (free tier)",
+            li2: "Bảo vệ burst: token bucket, 60 yêu cầu / 5 phút mỗi IP",
+            li3: "Liên hệ để nâng hạn mức / mục đích thương mại",
+        },
+
+        errors: {
+            h2: "Mã lỗi",
+            code: `400 Bad Request    // thiếu text hoặc tham số không hợp lệ
+401 Unauthorized    // thiếu/sai API key
+403 Forbidden       // vượt hạn ngạch, hoặc hành động không được phép
+404 Not Found       // không tìm thấy jobId
+409 Conflict        // job trùng (vi phạm idempotency)
+429 Too Many       // bị giới hạn tốc độ
+500 Server Error    // lỗi tạm thời, hãy retry với backoff`,
+        },
+
+        best: {
+            h2: "Thực hành tốt",
+            li1: "Khử trùng lặp bằng hash = sha256(text|voice|rate|volumn|pitch) để tận dụng cache.",
+            li2: "Ưu tiên Webhooks; tránh polling dày đặc.",
+            li3: "Triển khai exponential backoff khi gặp 429/5xx.",
+            li4: "Chia đoạn văn bản rất dài thành scene/paragraph để tăng thông lượng.",
+        },
+
+        terms: {
+            h2: "Giấy phép & Điều khoản",
+            p: "Gói miễn phí chỉ dành cho mục đích cá nhân/phi thương mại. Mục đích thương mại và phân phối lại API cần giấy phép riêng. Xem Điều khoản dịch vụ và Chính sách quyền riêng tư, hoặc liên hệ ",
+            email: "thai00436@gmail.com",
+        },
+    },
+};
+
+// --- Page -------------------------------------------------------------------
+export default async function DocsPage({ params }: { params: ParamsLanguage }) {
+    const { lang } = await params;
+    const t = L[lang];
+
+    return (
+        <main className="mx-auto max-w-5xl px-4 py-12 text-stone-900">
+            {/* Header */}
+            <header className="mb-10 text-center">
+                <h1 className="text-4xl font-semibold tracking-tight">{t.headerTitle}</h1>
+                <p className="mt-3 text-stone-600">{t.headerSub}</p>
+            </header>
+
+            {/* Intro / CTA */}
+            <section className="mb-12 rounded-2xl border border-stone-300/50 bg-stone-100 p-6">
+                <h2 className="text-2xl font-medium">{t.overview.h2}</h2>
+                <p className="mt-2 leading-relaxed">{t.overview.p1}</p>
+                <ul className="mt-4 list-disc space-y-1 pl-6 text-stone-700">
+                    <li><strong>{t.overview.li1}</strong></li>
+                    <li>{t.overview.li2}</li>
+                    <li>{t.overview.li3}</li>
+                    <li>{t.overview.li4}</li>
+                </ul>
+            </section>
+
+            {/* TOC */}
+            <nav aria-label={t.toc.title} className="mb-12 rounded-2xl border border-stone-300/50 bg-white p-6">
+                <h3 className="text-lg font-medium">{t.toc.title}</h3>
+                <ol className="mt-3 list-decimal space-y-1 pl-5 text-stone-700">
+                    <li><a href="#auth" className="hover:underline">{t.toc.auth}</a></li>
+                    <li><a href="#voices" className="hover:underline">{t.toc.voices}</a></li>
+                    <li><a href="#generate" className="hover:underline">{t.toc.generate}</a></li>
+                    <li><a href="#status" className="hover:underline">{t.toc.status}</a></li>
+                    <li><a href="#signalr" className="hover:underline">{t.toc.signalr}</a></li>
+                    <li><a href="#webhooks" className="hover:underline">{t.toc.webhooks}</a></li>
+                    <li><a href="#rate" className="hover:underline">{t.toc.rate}</a></li>
+                    <li><a href="#errors" className="hover:underline">{t.toc.errors}</a></li>
+                    <li><a href="#best" className="hover:underline">{t.toc.best}</a></li>
+                    <li><a href="#terms" className="hover:underline">{t.toc.terms}</a></li>
+                </ol>
+            </nav>
+
+            {/* Auth */}
+            <section id="auth" className="mb-14">
+                <h2 className="text-2xl font-medium">{t.auth.h2}</h2>
+                <p className="mt-2 text-stone-700">{t.auth.p}</p>
+                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{t.auth.curl}</code></pre>
+            </section>
+
+            {/* Voices */}
+            <section id="voices" className="mb-14">
+                <h2 className="text-2xl font-medium">{t.getLanguage.h2}</h2>
+                <p className="mt-2 text-stone-700">{t.getLanguage.p}</p>
+                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{t.getLanguage.code}</code></pre>
+                <p className="mt-2 text-stone-700">{t.getVoices.p}</p>
+                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{t.getVoices.code}</code></pre>
+                <p className="mt-2 text-stone-700">{t.getConfigs.p}</p>
+                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{t.getConfigs.code}</code></pre>
+            </section>
+
+            {/* SignalR */}
+            <section id="signalr" className="mb-14">
+                <h2 className="text-2xl font-medium">{t.signalr.h2}</h2>
+                <p className="mt-2 text-stone-700">{t.signalr.p}</p>
+                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{t.signalr.code}</code></pre>
+            </section>
+
+            {/* Webhooks */}
+            <section id="webhooks" className="mb-14">
+                <h2 className="text-2xl font-medium">{t.webhooks.h2}</h2>
+                <p className="mt-2 text-stone-700">{t.webhooks.p}</p>
+                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{t.webhooks.code}</code></pre>
+                <p className="mt-3 text-stone-700">{t.webhooks.p2}</p>
+            </section>
+
+            {/* Rate limits */}
+            <section id="rate" className="mb-14">
+                <h2 className="text-2xl font-medium">{t.rate.h2}</h2>
+                <ul className="mt-2 list-disc space-y-1 pl-6 text-stone-700">
+                    <li>{t.rate.li1}</li>
+                    <li>{t.rate.li2}</li>
+                    <li>{t.rate.li3}</li>
+                </ul>
+            </section>
+
+            {/* Errors */}
+            <section id="errors" className="mb-14">
+                <h2 className="text-2xl font-medium">{t.errors.h2}</h2>
+                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{t.errors.code}</code></pre>
             </section>
 
             {/* Best practices */}
             <section id="best" className="mb-14">
-                <h2 className="text-2xl font-medium">Best Practices</h2>
+                <h2 className="text-2xl font-medium">{t.best.h2}</h2>
                 <ul className="mt-2 list-disc space-y-1 pl-6 text-stone-700">
-                    <li>Deduplicate by <code>hash = sha256(text|voice|rate|pitch)</code> to benefit from cache hits.</li>
-                    <li>Use Webhooks or SignalR for realtime UX; avoid tight polling loops.</li>
-                    <li>Implement exponential backoff on 429/5xx.</li>
-                    <li>Split very long text into scenes/paragraphs to improve throughput.</li>
+                    <li>{t.best.li1}</li>
+                    <li>{t.best.li2}</li>
+                    <li>{t.best.li3}</li>
+                    <li>{t.best.li4}</li>
                 </ul>
             </section>
 
             {/* Terms */}
             <section id="terms" className="mb-16 rounded-2xl border border-stone-300/50 bg-stone-50 p-6">
-                <h2 className="text-2xl font-medium">Licensing & Terms</h2>
+                <h2 className="text-2xl font-medium">{t.terms.h2}</h2>
                 <p className="mt-2 text-stone-700">
-                    Free tier is for personal/non-commercial usage. Commercial usage and API redistribution require a
-                    separate license. See Terms of Service and Privacy Policy for details, or contact
-                    <a href="mailto:thai00436@gmail.com" className="ml-1 underline">thai00436@gmail.com</a>.
+                    {t.terms.p}
+                    <a href="mailto:thai00436@gmail.com" className="ml-1 underline">{t.terms.email}</a>.
                 </p>
             </section>
-
-            {/* Footer note */}
         </main>
     );
 }

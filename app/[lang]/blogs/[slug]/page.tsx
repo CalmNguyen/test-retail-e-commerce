@@ -9,34 +9,66 @@ import RelatedPosts from "./component/RelatedPosts";
 import { FaqItem } from "@/app/model/base.model";
 import FaqJsonLd from "@/app/BaseComponents/seo/FaqJsonLd";
 import { FAQList } from "@/app/BaseComponents/faq/FAQList";
+// export async function generateMetadata({ params }: any) {
+//     const { slug, lang } = await params;
+
+//     try {
+//         const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/detail?slug=${slug}`);
+//         const blog: BlogViewModel = response.data?.Data;
+
+//         return {
+//             title: blog?.MetaTitle ?? "Blog detail",
+//             description: blog?.MetaDescription ?? "",
+//             keywords: blog?.Tags ?? "",
+//             alternates: { canonical: `https://ttsforfree.com/${lang}/blogs/${slug}` },
+//             openGraph: {
+//                 title: blog?.MetaTitle,
+//                 description: blog?.MetaDescription,
+//                 images: blog?.Thumbnail ? [blog.Thumbnail] : [],
+//             },
+//             twitter: {
+//                 card: "summary_large_image",
+//                 title: blog?.MetaTitle,
+//                 description: blog?.MetaDescription,
+//                 images: blog?.Thumbnail ? [blog.Thumbnail] : [],
+//             },
+//         };
+//     } catch (err) {
+//         console.error("Metadata fetch error:", err);
+//         return { title: "Blog detail" };
+//     }
+// }
 export async function generateMetadata({ params }: any) {
-    const { slug, lang } = await params;
+  const { slug, lang } = await params;
+  const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/detail?slug=${slug}`);
+  const blog: BlogViewModel = response.data?.Data;
 
-    try {
-        const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/detail?slug=${slug}`);
-        const blog: BlogViewModel = response.data?.Data;
+  const canonical = blog?.Group?.Alternates?.[blog.Language]
+    ? `https://ttsforfree.com${blog.Group.Alternates[blog.Language]}`
+    : `https://ttsforfree.com/${blog?.Language ?? lang}/blogs/${blog?.Slug}/`;
 
-        return {
-            title: blog?.MetaTitle ?? "Blog detail",
-            description: blog?.MetaDescription ?? "",
-            keywords: blog?.Tags ?? "",
-            alternates: { canonical: `https://ttsforfree.com/${lang}/blogs/${slug}` },
-            openGraph: {
-                title: blog?.MetaTitle,
-                description: blog?.MetaDescription,
-                images: blog?.Thumbnail ? [blog.Thumbnail] : [],
-            },
-            twitter: {
-                card: "summary_large_image",
-                title: blog?.MetaTitle,
-                description: blog?.MetaDescription,
-                images: blog?.Thumbnail ? [blog.Thumbnail] : [],
-            },
-        };
-    } catch (err) {
-        console.error("Metadata fetch error:", err);
-        return { title: "Blog detail" };
-    }
+  const languages = Object.entries(blog?.Group?.Alternates ?? {}).reduce<Record<string, string>>(
+    (acc, [k, v]) => (v ? (acc[k] = `https://ttsforfree.com${v}`, acc) : acc),
+    {}
+  );
+
+  return {
+    title: blog?.MetaTitle ?? blog?.Title ?? "Blog detail",
+    description: blog?.MetaDescription ?? blog?.Summary ?? "",
+    alternates: { canonical, languages },
+    openGraph: {
+      title: blog?.MetaTitle ?? blog?.Title,
+      description: blog?.MetaDescription ?? blog?.Summary,
+      images: blog?.Thumbnail ? [blog.Thumbnail] : [],
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: blog?.MetaTitle ?? blog?.Title,
+      description: blog?.MetaDescription ?? blog?.Summary,
+      images: blog?.Thumbnail ? [blog.Thumbnail] : [],
+    },
+  };
 }
 
 export default async function BlogDetailPage({ params }: any) {

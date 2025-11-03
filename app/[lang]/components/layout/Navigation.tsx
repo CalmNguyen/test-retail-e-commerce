@@ -138,6 +138,7 @@ export function Navigation({ lang }: { lang?: Locale }) {
         setUser(null);
         window.location.reload();
     };
+    const isBlogDetail = /^\/(en|vi)\/blogs\/[^/]+\/?$/.test(pathname || "");
     return (
         <nav className="sticky top-0 px-0 py-5 border-b border-solid backdrop-blur-[20px] bg-neutral-10 bg-opacity-80 border-b-stone-100 border-b-opacity-10 z-[100]">
             <div className="w-full flex justify-between items-center px-6 py-0 mx-auto my-0 max-w-screen-lg cursor-pointer">
@@ -163,27 +164,33 @@ export function Navigation({ lang }: { lang?: Locale }) {
                     })}
                 </div>
                 <div className="flex items-center gap-2 ml-2 select-none">
-                    <button
-                        onClick={() => switchLang("en")}
-                        className={`px-2 py-1 rounded-md text-sm ${lang === 'en'
-                            ? "font-bold text-stone-950 bg-white shadow"
-                            : "text-neutral-500 hover:text-stone-900"
-                            }`}
-                    >
-                        EN
-                    </button>
+                    {
+                        !(isBlogDetail && lang === "vi") && (
+                            <button
+                                onClick={() => switchLang("en")}
+                                className={`px-2 py-1 rounded-md text-sm ${lang === 'en'
+                                    ? "font-bold text-stone-950 bg-white shadow"
+                                    : "text-neutral-500 hover:text-stone-900"
+                                    }`}
+                            >
+                                EN
+                            </button>
+                        )
+                    }
 
-                    <span className="text-neutral-400">|</span>
+                    {!isBlogDetail && <span className="text-neutral-400">|</span>}
 
-                    <button
-                        onClick={() => switchLang("vi")}
-                        className={`px-2 py-1 rounded-md text-sm ${lang === 'vi'
-                            ? "font-bold text-stone-950 bg-white shadow"
-                            : "text-neutral-500 hover:text-stone-900"
-                            }`}
-                    >
-                        VI
-                    </button>
+                    {!(isBlogDetail && lang === "en") && (
+                        <button
+                            onClick={() => switchLang("vi")}
+                            className={`px-2 py-1 rounded-md text-sm ${lang === "vi"
+                                    ? "font-bold text-stone-950 bg-white shadow"
+                                    : "text-neutral-500 hover:text-stone-900"
+                                }`}
+                        >
+                            VI
+                        </button>
+                    )}
                 </div>
 
                 <div className="hidden md:flex items-center gap-3 text-black">

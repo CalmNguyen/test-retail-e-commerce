@@ -9,11 +9,8 @@ import { homeMeta } from "./home.meta";
 import Link from "next/link";
 import StepsGuide from "../BaseComponents/StepsGuide";
 import { StepsGuideModel } from "../model/guide.model";
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ lang: Locale }>;
-}): Promise<Metadata> {
+import { ParamsLanguage } from "../model/base.model";
+export async function generateMetadata({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
   const current = isLocale(lang) ? lang : "en";
   return buildMetadata(homeMeta, current);
@@ -65,7 +62,7 @@ const dict: Record<Lang, {
     ],
   },
 };
-export const dictStepsGuide: Record<Lang, StepsGuideModel> = {
+const dictStepsGuide: Record<Lang, StepsGuideModel> = {
   vi: {
     title: "Hướng dẫn nhanh",
     subtitle: "Làm theo các bước dưới đây để tạo giọng đọc AI.",
@@ -116,7 +113,7 @@ export const dictStepsGuide: Record<Lang, StepsGuideModel> = {
 };
 
 
-export default async function Home({ params }: { params: { lang: Lang } }) {
+export default async function Home({ params }: { params: ParamsLanguage }) {
   const { lang } = await params;
   const d = dict[lang];
   const step = dictStepsGuide[lang]
