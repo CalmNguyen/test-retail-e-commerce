@@ -6,12 +6,13 @@ import { Post } from "@/app/model/blog.model";
 interface PostListProps {
   posts: Post[];
   loading: boolean;
+  onCreate: (post?: Post) => void;
   onEdit: (post: Post) => void;
   onDelete: (postId: number) => void;
   onStatusChange: (postId: number, status: boolean) => void;
 }
 
-export function PostList({ posts, loading, onEdit, onDelete, onStatusChange }: PostListProps) {
+export function PostList({ posts, loading, onEdit, onDelete, onStatusChange, onCreate }: PostListProps) {
   if (loading) {
     return (
       <section className="overflow-hidden bg-white rounded-lg border border-solid border-slate-200">
@@ -43,6 +44,7 @@ export function PostList({ posts, loading, onEdit, onDelete, onStatusChange }: P
         <PostRow
           key={post.Slug}
           post={post}
+          onCreate={onCreate}
           onEdit={onEdit}
           onDelete={onDelete}
           onStatusChange={onStatusChange}

@@ -4,6 +4,7 @@ import * as React from "react";
 
 interface PostRowProps {
   post: Post;
+  onCreate: (post?: Post) => void;
   onEdit: (post: Post) => void;
   onDelete: (postId: number) => void;
   onStatusChange: (postId: number, status: boolean) => void;
@@ -15,7 +16,7 @@ export const langDisplay: Record<string, { label: string; flag: string }> = {
 export function displayLang(lang?: string) {
   return langDisplay[lang ?? ""] ?? { label: "Unknown", flag: "🌐" };
 }
-export function PostRow({ post, onEdit, onDelete, onStatusChange }: PostRowProps) {
+export function PostRow({ post, onCreate, onEdit, onDelete, onStatusChange }: PostRowProps) {
   return (
     <article className="grid gap-4 items-center p-4 border-b border-solid border-b-slate-100 grid-cols-[100px_1fr_120px_100px_140px] max-md:gap-3 max-md:p-4 max-md:grid-cols-[1fr]">
       <div className="max-md:flex max-md:gap-3 max-md:items-center">
@@ -88,12 +89,32 @@ export function PostRow({ post, onEdit, onDelete, onStatusChange }: PostRowProps
         >
           Xóa
         </button>
-        <button
-          className="m-2 px-2.5 py-1.5 text-xs text-white bg-amber-400 rounded transition-all duration-200 hover:bg-amber-800 active:scale-95 shadow-sm"
-          // onClick={() => onDelete(post.Id)}
-        >
-          Thêm bản dịch
-        </button>
+        {post.ParentBlogId > 0 && post.ParentBlogId !== post.Id ? (
+          // Đây là bản dịch của bài khác
+          <button
+            className="m-2 px-2.5 py-1.5 text-xs text-white bg-amber-500 rounded transition-all duration-200 hover:bg-amber-700 active:scale-95 shadow-sm"
+          >
+            Đây là bản dịch
+          </button>
+        ) : post.Group?.HasTranslation === true && post.ParentBlogId === post.Id ? (
+          // Bài gốc và đã có bản dịch
+          <button
+            className="m-2 px-2.5 py-1.5 text-xs text-white bg-blue-500 rounded transition-all duration-200 hover:bg-blue-700 active:scale-95 shadow-sm"
+          >
+            Đã có bản dịch
+          </button>
+        ) : (
+          // Không nằm trong 2 case trên → Thêm bản dịch
+          <button
+            className="m-2 px-2.5 py-1.5 text-xs text-white bg-green-500 rounded transition-all duration-200 hover:bg-green-700 active:scale-95 shadow-sm"
+            onClick={() => onCreate(post)}
+          >
+            Thêm bản dịch
+          </button>
+        )}
+
+
+
       </div>
     </article>
   );

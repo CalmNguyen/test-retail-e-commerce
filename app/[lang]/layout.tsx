@@ -44,7 +44,7 @@ export default function LangLayout({
 
   return (
     <html lang={lang}>
-      <head>
+      {/* <head>
         <meta name="google-adsense-account" content={KEY_CLIENT_GA} />
         <script
           async
@@ -62,7 +62,7 @@ export default function LangLayout({
             `,
           }}
         />
-      </head>
+      </head> */}
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ToastContainer position="top-right" autoClose={3000} />
         <div className="min-h-screen bg-blue text-stone-50">

@@ -51,6 +51,8 @@ export interface Post {
   IsActive: boolean | true;
   FaqsJson?: string;
   Language: string;
+  ParentBlogId: number | 0,
+  Group? : any
 }
 
 export interface PostsResponse {

@@ -105,7 +105,7 @@ export default async function STTPage({ params }: { params: ParamsLanguage }) {
           {/* Internal Links SEO (lang-aware) */}
           <p className="text-sm text-stone-600">
             {d.about.ctaPrefix}{" "}
-            <Link href={lang === "en" ? "/tts/" : "/vi/tts/"} className="text-blue-600 underline">
+            <Link href={lang === "en" ? "/" : "/vi/"} className="text-blue-600 underline">
               {d.about.links.tts}
             </Link>{" "}
             {lang === "en" ? "and" : "và"}{" "}

@@ -28,7 +28,12 @@ export default function PostManagement() {
   const [uploadingImage, setUploadingImage] = useState(false);
   const hostUrl = BASE_URL;
 
-  const getBaseFormData = (): Post => {
+  const getBaseFormData = (post?: Post): Post => {
+    if(post)
+    {
+      post.Language = post.Language === 'vi' ? 'en' : 'vi';
+      return post
+    }
     return {
       Id: 0,
       Slug: "",
@@ -42,7 +47,8 @@ export default function PostManagement() {
       Tags: "",
       Status: 1,
       IsActive: true,
-      Language : "en"
+      Language : "en",
+      ParentBlogId: 0
     }
   }
   const [formData, setFormData] = useState<Post>(getBaseFormData());
@@ -147,10 +153,10 @@ export default function PostManagement() {
     }
   };
 
-  const openCreateModal = () => {
+  const openCreateModal = (post?: Post) => {
     setModalType("create");
     setSelectedPost(null);
-    resetForm();
+    resetForm(post);
     setShowModal(true);
   };
 
@@ -172,12 +178,13 @@ export default function PostManagement() {
       IsActive: post.IsActive,
       FaqsJson: post.FaqsJson,
       Language: post.Language,
+      ParentBlogId: post.ParentBlogId,
     });
     setShowModal(true);
   };
 
-  const resetForm = () => {
-    setFormData(getBaseFormData());
+  const resetForm = (post?: Post) => {
+    setFormData(getBaseFormData(post));
   };
 
   const handlePageChange = (page: number) => {
@@ -244,6 +251,7 @@ export default function PostManagement() {
         <PostList
           posts={posts}
           loading={loading}
+          onCreate={openCreateModal}
           onEdit={openEditModal}
           onDelete={deletePost}
           onStatusChange={updatePostStatus}
