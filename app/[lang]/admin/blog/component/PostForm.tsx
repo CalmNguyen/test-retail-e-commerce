@@ -35,9 +35,9 @@ export function PostForm({
 
   const handleTitleChange = (title: string) => {
     const updates: Partial<Post> = { Title: title };
-    if (!formData.Slug || modalType === "create") {
-      updates.Slug = generateSlug(title);
-    }
+    // if (!formData.Slug || modalType === "create") {
+    //   updates.Slug = generateSlug(title);
+    // }
     onFormDataChange(updates);
   };
 

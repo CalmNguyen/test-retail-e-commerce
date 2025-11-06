@@ -30,7 +30,7 @@ export function PostRow({ post, onCreate, onEdit, onDelete, onStatusChange }: Po
             alt={post.Title}
           />
         ) : (
-          <div className="flex items-center justify-center text-xs text-gray-500 bg-gray-100 rounded-md h-[60px] w-[60px]">
+          <div className="flex items-center justify-center text-xs text-gray-500 bg-gray-100 rounded-md h-[30px] w-[30px]">
             No image
           </div>
         )}

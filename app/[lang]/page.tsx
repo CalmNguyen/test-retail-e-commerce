@@ -24,6 +24,8 @@ const dict: Record<Lang, {
     lead?: string;
   };
   features: { title: string; description: string }[];
+  blockTitle: string;
+  blogUrl: string
 }> = {
   en: {
     heroTitle: "Text to Speech For Free",
@@ -42,6 +44,8 @@ const dict: Record<Lang, {
       { title: "1,500+ voices", description: "Neural voices from leading providers with natural prosody." },
       { title: "Free MP3 export", description: "Preview and download instantly with no watermark." },
     ],
+    blockTitle:"🔥 Voice sounds incorrect? Create too low? Check out these 5 quick fixes!",
+    blogUrl: "/en/blogs/improve-tts-audio-quality-tips/"
   },
   vi: {
     heroTitle: "Chuyển Văn Bản Thành Giọng Nói (Miễn phí)",
@@ -60,6 +64,8 @@ const dict: Record<Lang, {
       { title: "1.500+ giọng", description: "Giọng neural tự nhiên, ngữ điệu tốt từ nhiều nhà cung cấp." },
       { title: "Tải MP3 miễn phí", description: "Xem trước và tải ngay không watermark." },
     ],
+    blockTitle:"🔥 Voice đọc bị sai? Tạo quá chậm? Xem ngay 5 tips sửa lỗi!",
+    blogUrl: "/vi/blogs/meo-cai-thien-chat-luong-giong-tts/"
   },
 };
 const dictStepsGuide: Record<Lang, StepsGuideModel> = {
@@ -118,7 +124,13 @@ export default async function Home({ params }: { params: ParamsLanguage }) {
   const d = dict[lang];
   const step = dictStepsGuide[lang]
   return (
-    <main className="px-6 py-0 mx-auto my-12 max-w-6xl mt-20">
+    <main className="px-6 py-0 mx-auto my-12 max-w-6xl mt-5">
+      <Link
+        href={d.blogUrl}
+        className="my-4 block w-full bg-yellow-50 border border-yellow-300 hover:bg-yellow-100 transition-all duration-200 text-yellow-700 font-medium text-center py-3 rounded-lg"
+      >
+        {d.blockTitle}
+      </Link>
       <TextToSpeechClient lang={lang} />
       <div className="mx-auto max-w-5xl px-4 py-8">
         <StepsGuide className="" model={step} />

@@ -28,46 +28,61 @@ export default function PostManagement() {
   const [uploadingImage, setUploadingImage] = useState(false);
   const hostUrl = BASE_URL;
 
-  const getBaseFormData = (post?: Post): Post => {
-    if(post)
-    {
-      post.Language = post.Language === 'vi' ? 'en' : 'vi';
-      return post
-    }
+  // getBaseFormData không cần re-create mỗi render
+  const getBaseFormData = React.useCallback((post?: Partial<Post> | null): Post => {
+    const base: Post = {
+      Id: 0, Slug: "", Title: "", Summary: "", Content: "", Thumbnail: "",
+      ReadTime: "", MetaTitle: "", MetaDescription: "", Tags: "",
+      Status: 1, IsActive: true, Language: "en", ParentBlogId: 0,
+    };
+    if (!post) return base;
+    const {
+      Id, Slug, Title, Summary, Content, Thumbnail,
+      ReadTime, MetaTitle, MetaDescription, Tags,
+      Status, IsActive, Language, ParentBlogId
+    } = post;
+
     return {
-      Id: 0,
-      Slug: "",
-      Title: "",
-      Summary: "",
-      Content: "",
-      Thumbnail: "",
-      ReadTime: "",
-      MetaTitle: "",
-      MetaDescription: "",
-      Tags: "",
-      Status: 1,
-      IsActive: true,
-      Language : "en",
-      ParentBlogId: 0
-    }
-  }
+      ...base,
+      ...(Id !== undefined ? { Id } : {}),
+      ...(Slug !== undefined ? { Slug } : {}),
+      ...(Title !== undefined ? { Title } : {}),
+      ...(Summary !== undefined ? { Summary } : {}),
+      ...(Content !== undefined ? { Content } : {}),
+      ...(Thumbnail !== undefined ? { Thumbnail } : {}),
+      ...(ReadTime !== undefined ? { ReadTime } : {}),
+      ...(MetaTitle !== undefined ? { MetaTitle } : {}),
+      ...(MetaDescription !== undefined ? { MetaDescription } : {}),
+      ...(Tags !== undefined ? { Tags } : {}),
+      ...(Status !== undefined ? { Status } : {}),
+      ...(IsActive !== undefined ? { IsActive } : {}),
+      ...(Language !== undefined ? { Language } : {}),
+      ...(ParentBlogId !== undefined ? { ParentBlogId } : {}),
+    };
+  }, []);
   const [formData, setFormData] = useState<Post>(getBaseFormData());
 
-  const fetchPosts = async () => {
+  const fetchPosts = React.useCallback(async () => {
     setLoading(true);
-    const pageSize = 10;
     try {
-      const response = await blogService.getListManage(currentPage, postsPerPage, searchTerm, statusFilter);
-      setPosts(response.data.Data || []);
-      setTotalPages(response.data.TotalRows / pageSize || 1);
-      setTotalPosts(response.data.TotalRows || 1);
-      setTotalPages(Math.ceil((response.data.TotalRows || 0) / (pageSize || 1)));
+      const response = await blogService.getListManage(
+        currentPage,
+        postsPerPage,
+        searchTerm,
+        statusFilter
+      );
+      const data = response.data;
+      const rows = data?.TotalRows ?? 0;
+
+      setPosts(data?.Data || []);
+      setTotalPosts(rows);
+      setTotalPages(Math.max(1, Math.ceil(rows / (postsPerPage || 1))));
     } catch (error) {
       console.error("Error fetching posts:", error);
     } finally {
       setLoading(false);
     }
-  };
+  }, [currentPage, postsPerPage, searchTerm, statusFilter]);
 
   const createPost = async () => {
     try {
@@ -153,7 +168,7 @@ export default function PostManagement() {
     }
   };
 
-  const openCreateModal = (post?: Post) => {
+  const openCreateModal = (post?: Post | null) => {
     setModalType("create");
     setSelectedPost(null);
     resetForm(post);
@@ -183,28 +198,37 @@ export default function PostManagement() {
     setShowModal(true);
   };
 
-  const resetForm = (post?: Post) => {
+  const resetForm = React.useCallback((post?: Post | null) => {
     setFormData(getBaseFormData(post));
-  };
+  }, [getBaseFormData]);
 
-  const handlePageChange = (page: number) => {
+  const handlePageChange = React.useCallback((page: number) => {
     setCurrentPage(page);
-  };
+  }, []);
 
-  const handleSearch = () => {
+  const handleSearch = React.useCallback(() => {
     setCurrentPage(1);
-    fetchPosts();
-  };
+    // KHÔNG gọi fetchPosts() trực tiếp ở đây,
+    // vì currentPage vừa đổi -> effect [fetchPosts] sẽ chạy tự động
+  }, []);
 
-  const handleStatusFilter = (status: string) => {
+  const handleStatusFilter = React.useCallback((status: string) => {
     setStatusFilter(status);
     setCurrentPage(1);
-  };
+  }, []);
 
-  const handleFormDataChange = (data: Partial<Post>) => {
+  const handleFormDataChange = React.useCallback((data: Partial<Post>) => {
     setFormData(prev => ({ ...prev, ...data }));
-  };
+  }, []);
 
+  const handleCloseModal = React.useCallback(() => {
+    setShowModal(false);
+    resetForm();
+  }, [resetForm]);
+
+  const handleImageRemove = React.useCallback(() => {
+    setFormData(prev => ({ ...prev, Thumbnail: "" }));
+  }, []);
   const handleSubmit = () => {
     if (modalType === "create") {
       createPost();
@@ -212,16 +236,6 @@ export default function PostManagement() {
       updatePost();
     }
   };
-
-  const handleCloseModal = () => {
-    setShowModal(false);
-    resetForm();
-  };
-
-  const handleImageRemove = () => {
-    setFormData(prev => ({ ...prev, Thumbnail: "" }));
-  };
-
   useEffect(() => {
     fetchPosts();
   }, [currentPage, statusFilter]);
@@ -259,10 +273,10 @@ export default function PostManagement() {
 
         <div className="mt-5">
           <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={handlePageChange}
-        />
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
         </div>
       </main>
 

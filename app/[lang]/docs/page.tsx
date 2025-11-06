@@ -104,14 +104,14 @@ const L : Record<Lang, any> = {
         auth: {
             h2: "Authentication",
             p: "Use an API key in the X-API-Key header. For browser-only integrations, prefer server-side proxying.",
-            curl: `curl -X GET https://ttsforfree.com/api/health \
+            curl: `curl -X GET https://api.ttsforfree.com/api/auth/health \
   -H "X-API-Key: YOUR_API_KEY"`,
         },
 
         getLanguage: {
             h2: "List Languages & Voices",
             p: "Retrieve supported languages",
-            code: `GET https://ttsforfree.com/api/common/getListLanguage
+            code: `GET https://api.ttsforfree.com/api/common/getListLanguage
 
 // Response (truncated)
 {
@@ -130,7 +130,7 @@ const L : Record<Lang, any> = {
         },
         getVoices: {
             p: "Retrieve supported voice",
-            code: `GET https://ttsforfree.com/api/common/getListVoice
+            code: `GET https://api.ttsforfree.com/api/common/getListVoice
 
 // Response (truncated)
 {
@@ -157,7 +157,7 @@ const L : Record<Lang, any> = {
         },
         getConfigs: {
             p: "Retrieve configs",
-            code: `GET https://ttsforfree.com/api/common/GetConfigMaxLength
+            code: `GET https://api.ttsforfree.com/api/common/GetConfigMaxLength
 
 // Response (truncated)
 {
@@ -167,10 +167,14 @@ const L : Record<Lang, any> = {
   "Data": 5000
 }`,
         },
+        getFile: {
+            h2: "Retrieve audio",
+            p: "Retrieve audio if status return success",
+            code: `GET https://api.ttsforfree.com/api/tts/StreamFile?filename=abc.mp3`,},
         generate: {
             h2: "Create a TTS Job",
             p: "Submit text + voice params. The API is asynchronous and returns a jobId immediately.",
-            req: `POST https://ttsforfree.com/api/tts/createby
+            req: `POST https://api.ttsforfree.com/api/tts/createby
 Content-Type: application/json
 X-API-Key: YOUR_API_KEY
 
@@ -195,13 +199,13 @@ X-API-Key: YOUR_API_KEY
         status: {
             h2: "Check Job Status",
             p: "Poll for completion (or use SignalR/Webhooks below).",
-            code: `GET https://ttsforfree.com/api/tts/status/{jobId}
+            code: `GET https://api.ttsforfree.com/api/tts/status/{jobId}
 
 // 200 OK
 {
     Id = 23,
     Status = "SUCCESS", //SUCCESS or ERROR
-    FilePath = fileName, // abc123.mp3
+    Data = fileName, // abc123.mp3
     Message: ""
 }`,
         },
@@ -209,13 +213,13 @@ X-API-Key: YOUR_API_KEY
         signalr: {
             h2: "Polly to get status job",
             p: "Call this api every 5s to check job status",
-            code: `GET https://ttsforfree.com/api/tts/status/{jobId}
+            code: `GET https://api.ttsforfree.com/api/tts/status/{jobId}
 
 // 200 OK
 {
     Id = 23,
     Status = "SUCCESS", //SUCCESS or ERROR
-    FilePath = fileName, // abc123.mp3
+    Data = fileName, // abc123.mp3
     Message: ""
 }`,
         },
@@ -230,7 +234,7 @@ X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
 {
     Id = 23,
     Status = "SUCCESS", //SUCCESS or ERROR
-    FilePath = fileName, // abc123.mp3
+    Data = fileName, // abc123.mp3
     Message: ""
 }`,
             p2: "Verify the signature server-side, then acknowledge with 200 OK.",
@@ -304,14 +308,14 @@ X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
         auth: {
             h2: "Xác thực",
             p: "Dùng API key trong header X-API-Key. Với tích hợp chỉ chạy trên trình duyệt, nên proxy qua server để bảo mật.",
-            curl: `curl -X GET https://ttsforfree.com/api/health \
+            curl: `curl -X GET https://api.ttsforfree.com/api/health \
   -H "X-API-Key: YOUR_API_KEY"`,
         },
 
         getLanguage: {
             h2: "Danh sách Ngôn ngữ & Giọng",
             p: "Lấy danh sách ngôn ngữ",
-            code: `GET https://ttsforfree.com/api/common/getListLanguage
+            code: `GET https://api.ttsforfree.com/api/common/getListLanguage
 
 // Response (rút gọn)
 {
@@ -330,7 +334,7 @@ X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
         },
         getVoices: {
             p: "Lấy danh sách giọng hỗ trợ",
-            code: `GET https://ttsforfree.com/api/common/getListVoice
+            code: `GET https://api.ttsforfree.com/api/common/getListVoice
 
 // Response (truncated)
 {
@@ -357,7 +361,7 @@ X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
         },
 getConfigs: {
             p: "Lấy thông tin cấu hình",
-            code: `GET https://ttsforfree.com/api/common/GetConfigMaxLength
+            code: `GET https://api.ttsforfree.com/api/common/GetConfigMaxLength
 
 // Response (truncated)
 {
@@ -366,10 +370,14 @@ getConfigs: {
   "Message": null,
   "Data": 5000
 }`,},
+getFile: {
+            h2: "Lấy tệp âm thanh",
+            p: "Lấy tệp âm thanh nếu trạng thái trả về thành công",
+            code: `GET https://api.ttsforfree.com/api/tts/StreamFile?filename=abc.mp3`,},
         generate: {
             h2: "Tạo job TTS",
             p: "Gửi text + tham số giọng. API hoạt động bất đồng bộ và trả về jobId ngay.",
-            req: `POST https://ttsforfree.com/api/tts/createby
+            req: `POST https://api.ttsforfree.com/api/tts/createby
 Content-Type: application/json
 X-API-Key: YOUR_API_KEY
 
@@ -393,26 +401,26 @@ X-API-Key: YOUR_API_KEY
         status: {
             h2: "Kiểm tra trạng thái job",
             p: "Có thể polling khi cần (hoặc dùng SignalR/Webhooks bên dưới).",
-            code: `GET https://ttsforfree.com/api/tts/status/{jobId}
+            code: `GET https://api.ttsforfree.com/api/tts/status/{jobId}
 
 // 200 OK
 {
     Id = 23,
     Status = "SUCCESS", //SUCCESS or ERROR
-    FilePath = fileName, // abc123.mp3
+    Data = fileName, // abc123.mp3
     Message: ""
 }`,
         },
 signalr: {
             h2: "Polly để lấy trạng thái job",
             p: "Gọi API này mỗi 5s để kiểm tra trạng thái job",
-            code: `GET https://ttsforfree.com/api/tts/status/{jobId}
+            code: `GET https://api.ttsforfree.com/api/tts/status/{jobId}
 
 // 200 OK
 {
     Id = 23,
     Status = "SUCCESS", //SUCCESS or ERROR
-    FilePath = fileName, // abc123.mp3
+    Data = fileName, // abc123.mp3
     Message: ""
 }`,
         },
@@ -427,7 +435,7 @@ X-TTS-Signature: sha256=...  // HMAC của body với webhook secret của bạn
 {
     Id = 23,
     Status = "SUCCESS", //SUCCESS or ERROR
-    FilePath = fileName, // abc123.mp3
+    Data = fileName, // abc123.mp3
     Message: ""
 }`,
             p2: "Hãy verify chữ ký phía server, rồi phản hồi 200 OK.",
@@ -526,7 +534,16 @@ export default async function DocsPage({ params }: { params: ParamsLanguage }) {
                 <p className="mt-2 text-stone-700">{t.getConfigs.p}</p>
                 <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{t.getConfigs.code}</code></pre>
             </section>
-
+            <section id="generate" className="mb-14">
+                <h2 className="text-2xl font-medium">{t.generate.h2}</h2>
+                <p className="mt-2 text-stone-700">{t.generate.p}</p>
+                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{t.generate.req}</code></pre>
+            </section>
+            <section id="getFile" className="mb-14">
+                <h2 className="text-2xl font-medium">{t.getFile.h2}</h2>
+                <p className="mt-2 text-stone-700">{t.getFile.p}</p>
+                <pre className="mt-4 overflow-x-auto rounded-xl bg-stone-900 p-4 text-stone-100 text-sm"><code>{t.getFile.code}</code></pre>
+            </section>
             {/* SignalR */}
             <section id="signalr" className="mb-14">
                 <h2 className="text-2xl font-medium">{t.signalr.h2}</h2>

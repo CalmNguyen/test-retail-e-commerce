@@ -12,7 +12,7 @@ interface EditorProps {
   setContent: (value: string) => void;
 }
 
-export default function Editor({ content, setContent }: EditorProps) {
+const Editor = ({ content, setContent }: EditorProps) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   return (
@@ -67,3 +67,5 @@ export default function Editor({ content, setContent }: EditorProps) {
     </div>
   );
 }
+
+export default React.memo(Editor);

@@ -13,7 +13,7 @@ const STATIC_PAGES = [
   "ocr",
   "contact",
   "about-us",
-  "privacy",
+  "privacy-policy",
   "terms",
   "careers",
   "information-security",

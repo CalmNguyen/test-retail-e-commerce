@@ -27,23 +27,25 @@ const geistMono = Geist_Mono({
 export async function generateMetadata(
   { params }: { params: { lang: Locale } }
 ): Promise<Metadata> {
-  const rawLang = params.lang;
-  const lang = isLocale(rawLang) ? rawLang : "en";
-  return getSiteMetadata(lang);
+  // const rawLang = params.lang;
+  // const lang = isLocale(rawLang) ? rawLang : "en";
+  const { lang } = await params;
+  return getSiteMetadata(isLocale(lang) ? lang : "en");
 }
 
-export default function LangLayout({
+export default async function LangLayout({
   children,
   params,
 }: Readonly<{
   children: React.ReactNode;
   params: { lang: string };
 }>) {
-  const rawLang = params.lang;
-  const lang: Locale = isLocale(rawLang) ? (rawLang as Locale) : "en";
-
+  // const rawLang = params.lang;
+  // const lang: Locale = isLocale(rawLang) ? (rawLang as Locale) : "en";
+  const { lang } = await params;
+  const rawLang = isLocale(lang) ? lang : "en";
   return (
-    <html lang={lang}>
+    <html lang={rawLang}>
       {/* <head>
         <meta name="google-adsense-account" content={KEY_CLIENT_GA} />
         <script
@@ -66,10 +68,10 @@ export default function LangLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ToastContainer position="top-right" autoClose={3000} />
         <div className="min-h-screen bg-blue text-stone-50">
-          <Navigation lang={lang} />
+          <Navigation lang={rawLang} />
           {children}
           <ScrollToTop />
-          <Footer lang={lang} />
+          <Footer lang={rawLang} />
           <ShareMenu />
         </div>
       </body>

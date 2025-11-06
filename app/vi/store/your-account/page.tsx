@@ -42,7 +42,8 @@ export default function PostManagement() {
       Tags: "",
       Status: 1,
       IsActive: true,
-      Language: "en"
+      Language: "en",
+      ParentBlogId: 0
     }
   }
   const [formData, setFormData] = useState<Post>(getBaseFormData());
@@ -169,7 +170,8 @@ export default function PostManagement() {
       Tags: post.Tags,
       Status: post.Status,
       IsActive: post.IsActive,
-      Language: post.Language
+      Language: post.Language,
+      ParentBlogId:0
     });
     setShowModal(true);
   };
