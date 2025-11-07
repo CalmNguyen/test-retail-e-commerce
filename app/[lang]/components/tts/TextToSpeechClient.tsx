@@ -2,7 +2,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { secureAxiosRequestClient } from "../../../utils/secureAxiosRequest.client";
 import { Language, Voice } from "../../../model/tts.model";
-import * as signalR from '@microsoft/signalr';
 import { BASE_URL } from "../../../lib/api";
 import { LoadingOverlay } from "../../../BaseComponents/LoadingSpinner";
 import TextInputSection from "./TextInputSection";
@@ -28,8 +27,6 @@ function TextToSpeechClient({ lang }: Props) {
 
     const onLanguageChange = useCallback((v: string) => setSelectedLanguage(v), []);
     const onVoiceChange = useCallback((v: string) => setSelectedVoice(v), []);
-    const onVolumeChange = useCallback((v: string) => setVolume(parseFloat(v)), []);
-    const onSpeedChange = useCallback((v: string) => setSpeed(parseFloat(v)), []);
     const onPitchChange = useCallback((v: string) => setPitch(parseFloat(v)), []);
 
 
@@ -38,15 +35,7 @@ function TextToSpeechClient({ lang }: Props) {
     const [allVoice, setAllVoice] = useState<Voice[]>([]);
 
     const [isLoading, setIsLoading] = useState<boolean>(false);
-
-    const connectionRef = useRef<signalR.HubConnection | null>(null);
-    // const [connectionId, setConnectionId] = useState<string>("");
-
     const hostUrl = BASE_URL
-
-    // function genFullUrlAudio(filePath: string): string {
-    //     return `${hostUrl}/api/tts/streamFile?filename=${encodeURIComponent(filePath)}`;
-    // }
     const genFullUrlAudio = useCallback((filePath: string) => {
         return `${hostUrl}/api/tts/streamFile?filename=${encodeURIComponent(filePath)}`;
     }, [hostUrl]);

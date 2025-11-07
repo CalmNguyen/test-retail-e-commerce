@@ -58,17 +58,17 @@ const docsMeta: I18nMetaInput = {
     },
 };
 
-export async function generateMetadata({ params }: { params: ParamsLanguage }){
+export async function generateMetadata({ params }: { params: ParamsLanguage }) {
     const { lang } = await params;
     const current = lang && ["en", "vi"].includes(lang) ? lang : "en";
     return buildMetadata(docsMeta, current);
 }
 // (khuyến nghị) build SSG cho 2 locale
 export function generateStaticParams() {
-  return [{ lang: "en" }, { lang: "vi" }];
+    return [{ lang: "en" }, { lang: "vi" }];
 }
 // --- Inline dictionary ------------------------------------------------------
-const L : Record<Lang, any> = {
+const L: Record<Lang, any> = {
     en: {
         metaTitle: "TTSForFree — Developer Documentation",
         metaDescription:
@@ -100,18 +100,21 @@ const L : Record<Lang, any> = {
             best: "Best Practices",
             terms: "Licensing & Terms",
         },
-
+        swagger: {
+            h2: "OpenAPI Specification document",
+            p: "View data fields, request and response data structures",
+            link: `https://api.ttsforfree.com/swagger/index.html`,
+        },
         auth: {
-            h2: "Authentication",
-            p: "Use an API key in the X-API-Key header. For browser-only integrations, prefer server-side proxying.",
-            curl: `curl -X GET https://api.ttsforfree.com/api/auth/health \
-  -H "X-API-Key: YOUR_API_KEY"`,
+            h2: "Authentication. Default header",
+            p: "X-API-Key is required in every API's header",
+            curl: `X-API-Key: "sjdsakdljllsakjdk"`,
         },
 
         getLanguage: {
             h2: "List Languages & Voices",
             p: "Retrieve supported languages",
-            code: `GET https://api.ttsforfree.com/api/common/getListLanguage
+            code: `curl -X GET https://api.ttsforfree.com/api/common/getListLanguage -H "X-API-Key: YOUR_API_KEY"
 
 // Response (truncated)
 {
@@ -130,7 +133,7 @@ const L : Record<Lang, any> = {
         },
         getVoices: {
             p: "Retrieve supported voice",
-            code: `GET https://api.ttsforfree.com/api/common/getListVoice
+            code: `curl -X GET https://api.ttsforfree.com/api/common/getListVoice -H "X-API-Key: YOUR_API_KEY"
 
 // Response (truncated)
 {
@@ -157,7 +160,7 @@ const L : Record<Lang, any> = {
         },
         getConfigs: {
             p: "Retrieve configs",
-            code: `GET https://api.ttsforfree.com/api/common/GetConfigMaxLength
+            code: `curl -X GET https://api.ttsforfree.com/api/common/GetConfigMaxLength -H "X-API-Key: YOUR_API_KEY"
 
 // Response (truncated)
 {
@@ -170,21 +173,21 @@ const L : Record<Lang, any> = {
         getFile: {
             h2: "Retrieve audio",
             p: "Retrieve audio if status return success",
-            code: `GET https://api.ttsforfree.com/api/tts/StreamFile?filename=abc.mp3`,},
+            code: `GET https://api.ttsforfree.com/api/tts/StreamFile?filename=abc.mp3`,
+        },
         generate: {
             h2: "Create a TTS Job",
             p: "Submit text + voice params. The API is asynchronous and returns a jobId immediately.",
-            req: `POST https://api.ttsforfree.com/api/tts/createby
-Content-Type: application/json
-X-API-Key: YOUR_API_KEY
-
-{
+            req: `curl --location 'https://api.ttsforfree.com/api/tts/createby' \
+--header 'X-API-Key: YOUR_API_KEY' \
+--header 'Content-Type: application/json' \
+--data '{
     "Texts": "hello everybody",
     "Voice": "v1:YPj2X6j04RZcJdGzo-CC0GBpkJ985PD5X_VWU_nJkNzppGtbnxJL-dU_hglv",
     "Pitch": 0,
     "ConnectionId": "",
-    "CallbackUrl":"" //option
-}
+    "CallbackUrl":"" 
+}'
 
 // 200 Success
 {
@@ -193,13 +196,13 @@ X-API-Key: YOUR_API_KEY
     "Data" : "abc.mp3",
     "Status": "PENDING" //SUCCESS, ERROR 
 }`,
-            
+
         },
 
         status: {
             h2: "Check Job Status",
             p: "Poll for completion (or use SignalR/Webhooks below).",
-            code: `GET https://api.ttsforfree.com/api/tts/status/{jobId}
+            code: `curl -X GET https://api.ttsforfree.com/api/tts/status/{jobId} -H "X-API-Key: YOUR_API_KEY"
 
 // 200 OK
 {
@@ -213,7 +216,7 @@ X-API-Key: YOUR_API_KEY
         signalr: {
             h2: "Polly to get status job",
             p: "Call this api every 5s to check job status",
-            code: `GET https://api.ttsforfree.com/api/tts/status/{jobId}
+            code: `curl -X GET https://api.ttsforfree.com/api/tts/status/{jobId}
 
 // 200 OK
 {
@@ -305,17 +308,21 @@ X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
             terms: "Giấy phép & Điều khoản",
         },
 
+        swagger: {
+            h2: "Tài liệu đặc tả OpenAPI",
+            p: "Xem các trường dữ liệu, cấu trúc dữ liệu request, response",
+            link: `https://api.ttsforfree.com/swagger/index.html`,
+        },
         auth: {
-            h2: "Xác thực",
-            p: "Dùng API key trong header X-API-Key. Với tích hợp chỉ chạy trên trình duyệt, nên proxy qua server để bảo mật.",
-            curl: `curl -X GET https://api.ttsforfree.com/api/health \
-  -H "X-API-Key: YOUR_API_KEY"`,
+            h2: "Xác thực. Header mặc định",
+            p: "X-API-Key là bắt buộc trong Header của mọi API",
+            curl: `X-API-Key: "sjdsakdljllsakjdk"`,
         },
 
         getLanguage: {
             h2: "Danh sách Ngôn ngữ & Giọng",
             p: "Lấy danh sách ngôn ngữ",
-            code: `GET https://api.ttsforfree.com/api/common/getListLanguage
+            code: `curl -X GET https://api.ttsforfree.com/api/common/getListLanguage -H "X-API-Key: YOUR_API_KEY"
 
 // Response (rút gọn)
 {
@@ -334,7 +341,7 @@ X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
         },
         getVoices: {
             p: "Lấy danh sách giọng hỗ trợ",
-            code: `GET https://api.ttsforfree.com/api/common/getListVoice
+            code: `curl -X GET https://api.ttsforfree.com/api/common/getListVoice -H "X-API-Key: YOUR_API_KEY"
 
 // Response (truncated)
 {
@@ -359,9 +366,9 @@ X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
   ]
 }`,
         },
-getConfigs: {
+        getConfigs: {
             p: "Lấy thông tin cấu hình",
-            code: `GET https://api.ttsforfree.com/api/common/GetConfigMaxLength
+            code: `curl -X GET https://api.ttsforfree.com/api/common/GetConfigMaxLength -H "X-API-Key: YOUR_API_KEY"
 
 // Response (truncated)
 {
@@ -369,25 +376,26 @@ getConfigs: {
   "TotalRows": 0,
   "Message": null,
   "Data": 5000
-}`,},
-getFile: {
+}`,
+        },
+        getFile: {
             h2: "Lấy tệp âm thanh",
             p: "Lấy tệp âm thanh nếu trạng thái trả về thành công",
-            code: `GET https://api.ttsforfree.com/api/tts/StreamFile?filename=abc.mp3`,},
+            code: `GET https://api.ttsforfree.com/api/tts/StreamFile?filename=abc.mp3`,
+        },
         generate: {
             h2: "Tạo job TTS",
             p: "Gửi text + tham số giọng. API hoạt động bất đồng bộ và trả về jobId ngay.",
-            req: `POST https://api.ttsforfree.com/api/tts/createby
-Content-Type: application/json
-X-API-Key: YOUR_API_KEY
-
-{
+            req: `curl --location 'https://api.ttsforfree.com/api/tts/createby' \
+--header 'X-API-Key: YOUR_API_KEY' \
+--header 'Content-Type: application/json' \
+--data '{
     "Texts": "hello everybody",
     "Voice": "v1:YPj2X6j04RZcJdGzo-CC0GBpkJ985PD5X_VWU_nJkNzppGtbnxJL-dU_hglv",
     "Pitch": 0,
     "ConnectionId": "",
-    "CallbackUrl":"" //option
-}
+    "CallbackUrl":"" 
+}'
 
 // 200 Success
 {
@@ -401,7 +409,7 @@ X-API-Key: YOUR_API_KEY
         status: {
             h2: "Kiểm tra trạng thái job",
             p: "Có thể polling khi cần (hoặc dùng SignalR/Webhooks bên dưới).",
-            code: `GET https://api.ttsforfree.com/api/tts/status/{jobId}
+            code: `curl -X GET https://api.ttsforfree.com/api/tts/status/{jobId} -H "X-API-Key: YOUR_API_KEY"
 
 // 200 OK
 {
@@ -411,10 +419,10 @@ X-API-Key: YOUR_API_KEY
     Message: ""
 }`,
         },
-signalr: {
+        signalr: {
             h2: "Polly để lấy trạng thái job",
             p: "Gọi API này mỗi 5s để kiểm tra trạng thái job",
-            code: `GET https://api.ttsforfree.com/api/tts/status/{jobId}
+            code: `curl -X https://api.ttsforfree.com/api/tts/status/{jobId}  -H "X-API-Key: YOUR_API_KEY"
 
 // 200 OK
 {
@@ -487,6 +495,58 @@ export default async function DocsPage({ params }: { params: ParamsLanguage }) {
                 <h1 className="text-4xl font-semibold tracking-tight">{t.headerTitle}</h1>
                 <p className="mt-3 text-stone-600">{t.headerSub}</p>
             </header>
+            <section className="mb-12 rounded-2xl border border-stone-300/50 bg-gradient-to-br from-indigo-50 via-white to-slate-100 p-6 shadow-sm">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <h2 className="text-2xl font-semibold text-stone-800">🎧 Live API Demo & Examples</h2>
+                        <p className="mt-1 text-stone-600 leading-relaxed">
+                            Explore the <strong>TTS For Free</strong> API — test the live demo or view ready-to-use code samples in multiple languages.
+                        </p>
+                    </div>
+                    <div className="flex flex-wrap gap-3">
+                        <a
+                            href={lang == 'vi' ? "/examples/tts-demo.html" : "/examples/tts-demo-en.html"}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-xl bg-indigo-600 px-4 py-2 text-white font-medium shadow hover:bg-indigo-700 transition"
+                        >
+                            🚀 HTML Demo Preview
+                        </a>
+                        <a
+                            href="/examples/ttsforfree.js"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-xl bg-emerald-600 px-4 py-2 text-white font-medium shadow hover:bg-emerald-700 transition"
+                        >
+                            🟩 JavaScript
+                        </a>
+                        <a
+                            href="/examples/ttsforfree.py"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-xl bg-sky-600 px-4 py-2 text-white font-medium shadow hover:bg-sky-700 transition"
+                        >
+                            🐍 Python (⬇️ Download)
+                        </a>
+                        <a
+                            href="/examples/ttsforfree.php"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-xl bg-indigo-500 px-4 py-2 text-white font-medium shadow hover:bg-indigo-600 transition"
+                        >
+                            🐘 PHP (⬇️ Download)
+                        </a>
+                        <a
+                            href="/examples/TtsForFree.cs"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-xl bg-stone-700 px-4 py-2 text-white font-medium shadow hover:bg-stone-800 transition"
+                        >
+                            🧩 C# (⬇️ Download)
+                        </a>
+                    </div>
+                </div>
+            </section>
 
             {/* Intro / CTA */}
             <section className="mb-12 rounded-2xl border border-stone-300/50 bg-stone-100 p-6">
@@ -516,6 +576,23 @@ export default async function DocsPage({ params }: { params: ParamsLanguage }) {
                     <li><a href="#terms" className="hover:underline">{t.toc.terms}</a></li>
                 </ol>
             </nav>
+            <section id="swagger" className="mb-14">
+                <h2 className="text-2xl font-medium">{t.swagger.h2}</h2>
+                <p className="mt-2 text-stone-700">{t.swagger.p}</p>
+                <pre className="mt-4 overflow-x-auto rounded-xl text-stone-900 text-sm">
+                    <code>
+                        <a
+                            href={t.swagger.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-blue-600 underline hover:text-blue-800"
+                        >
+                            {t.swagger.link}
+                        </a>
+                    </code>
+                </pre>
+
+            </section>
 
             {/* Auth */}
             <section id="auth" className="mb-14">

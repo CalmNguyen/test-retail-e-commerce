@@ -39,6 +39,6 @@ export function middleware(req: NextRequest) {
 // 4) Matcher: chỉ chạy middleware cho “page routes”, bỏ qua tất cả file tĩnh
 export const config = {
   matcher: [
-    "/((?!_next|api|admin|sitemap\\.xml|sitemap-.*\\.xml|robots\\.txt|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|bmp|mp4|webm|mov|mp3|ogg|css|js|json|map|txt|xml|pdf|woff|woff2|ttf|eot|webmanifest)).*)",
+    "/((?!_next|api|admin|sitemap\\.xml|sitemap-.*\\.xml|robots\\.txt|.*\\.(?:png|jpg|jpeg|gif|webp|svg|ico|bmp|mp4|webm|mov|mp3|ogg|css|js|json|map|txt|xml|pdf|html|woff|woff2|ttf|eot|php|cs|py|webmanifest)).*)",
   ],
 };
