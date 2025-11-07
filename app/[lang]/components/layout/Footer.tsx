@@ -121,7 +121,7 @@ const footerText = {
     resources: {
       section: "Resources",
       blog: "Blog (Guides & Tutorials)",
-      docs: "Developer Docs",
+      docs: "API Developer",
     },
     company: {
       section: "Company",
@@ -151,7 +151,7 @@ const footerText = {
     resources: {
       section: "Tài nguyên",
       blog: "Blog (Hướng dẫn & Tutorial)",
-      docs: "Tài liệu Dev",
+      docs: "API Developer",
     },
     company: {
       section: "Công ty",

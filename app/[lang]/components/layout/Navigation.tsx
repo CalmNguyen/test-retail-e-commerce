@@ -118,11 +118,9 @@ export function Navigation({ lang }: { lang?: Locale }) {
         // Đưa người dùng quay về trang hiện tại sau khi login
         router.push(`/login?returnTo=${encodeURIComponent(pathname || "/")}`);
     };
-    const otherLang = lang === "en" ? "vi" : "en";
 
     const switchLang = useCallback((target: "en" | "vi") => {
         const current = pathname || "/";
-        const prefix = `/${lang}`;
         let pathWithoutPrefix = stripLang(current, lang);
 
         const newUrl = `/${target}${pathWithoutPrefix}${window.location.search || ""}`;
@@ -196,8 +194,10 @@ export function Navigation({ lang }: { lang?: Locale }) {
                 <div className="hidden md:flex items-center gap-3 text-black">
                     {user ? (
                         <>
+                            <Link href="/profile" className="flex row">
                             <img src={user.ProfilePictureUrl} alt="Avatar" className="w-8 h-8 rounded-full" />
                             <span className="font-medium">{user.UserFirstname || user.UserFullname || "User"}</span>
+                            </Link>
                             <button onClick={handleLogout} className="px-3 py-1 bg-red-600 text-white rounded-lg hover:bg-red-700">Logout</button>
                         </>
                     ) : (
@@ -295,7 +295,7 @@ export function Navigation({ lang }: { lang?: Locale }) {
                         {/* --- Nếu có user thì hiện avatar + logout --- */}
                         {user ? (
                             <div className="mt-2 flex items-center justify-between bg-white rounded-lg px-4 py-2 border border-zinc-200">
-                                <div className="flex items-center gap-3">
+                                <Link href="/profile" className="flex items-center gap-3">
                                     <img
                                         src={user.ProfilePictureUrl || "/default-avatar.png"}
                                         alt="Avatar"
@@ -304,7 +304,7 @@ export function Navigation({ lang }: { lang?: Locale }) {
                                     <span className="font-medium text-zinc-800">
                                         {user.UserFirstname || user.UserFullname || "User"}
                                     </span>
-                                </div>
+                                </Link>
                                 <button
                                     onClick={handleLogout}
                                     className="text-sm px-3 py-1 bg-red-600 text-white rounded-lg hover:bg-red-700 transition"
