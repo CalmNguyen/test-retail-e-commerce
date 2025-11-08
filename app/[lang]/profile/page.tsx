@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { BASE_URL } from "@/app/lib/api";
 import { secureAxiosRequestClient } from "@/app/utils/secureAxiosRequest.client";
 import DemoLinkIntegrate from "@/app/BaseComponents/DemoLinkIntegrate";
+import { toast } from "react-toastify";
 
 // -------------------------------------------------
 // i18n dictionary (EN/VI)
@@ -131,6 +132,7 @@ type LocalUser = {
     Address?: string | null;
     ProfilePictureUrl?: string | null;
     UserKey?: string | null; // API Key for integrations
+    APIKey?: string | null; // API Key for integrations
     UserToken?: string | null; // JWT/Bearer token
     IsSupperAdmin?: boolean;
     UserStatus?: boolean;
@@ -320,7 +322,26 @@ export default function ProfilePage({ lang: langProp }: { lang?: Lang }) {
 
         load();
     }, []);
+    const registerAPIKey = async () => {
+        try {
+            setLoading(true)
+            var res = (await secureAxiosRequestClient(`${BASE_URL}/user/CreateAPIKey`))?.data
+            if (res.ID > 0) {
+                localStorage.setItem("userInfo", JSON.stringify(res));
+                setUser(res)
+                toast.success("Create success")
+                return;
+            }
+            toast.error(res.Message)
+        }
+        catch {
 
+        }
+        finally {
+            setLoading(false)
+        }
+
+    }
     return (
         <div className="mx-auto max-w-5xl px-4 py-6 md:py-10 text-stone-800">
             {/* Header */}
@@ -353,8 +374,8 @@ export default function ProfilePage({ lang: langProp }: { lang?: Lang }) {
                         {user?.UserStatus !== undefined ? (
                             <span
                                 className={`rounded-md px-2 py-0.5 text-xs ${user.UserStatus
-                                        ? "bg-emerald-50 text-emerald-700"
-                                        : "bg-rose-50 text-rose-700"
+                                    ? "bg-emerald-50 text-emerald-700"
+                                    : "bg-rose-50 text-rose-700"
                                     }`}
                             >
                                 {user.UserStatus ? t.badge.active : t.badge.inactive}
@@ -435,26 +456,40 @@ export default function ProfilePage({ lang: langProp }: { lang?: Lang }) {
 
                 <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {/* API Key (UserKey) */}
-                    <div>
-                        <div className="mb-1 flex items-center justify-between gap-2">
-                            <span className="text-xs uppercase tracking-wide text-stone-500">
-                                {t.api.apiKeyLabel}
-                            </span>
+                    {
+                        !user?.APIKey ? (
                             <button
-                                type="button"
-                                onClick={() => setShowApiKey((s) => !s)}
-                                className="text-xs text-stone-600 underline-offset-2 hover:underline"
+                                onClick={registerAPIKey}
+                                rel="noopener noreferrer"
+                                className="rounded-xl bg-indigo-600 px-4 py-2 text-white font-medium shadow hover:bg-indigo-700 transition"
                             >
-                                {showApiKey ? t.api.hide : t.api.reveal}
+                                🚀 Register
                             </button>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <div className="truncate rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 font-mono text-sm text-stone-800">
-                                {mask(user?.UserKey || null, showApiKey, t.common.dash)}
+                        ) : (
+                            <div>
+                                <div className="mb-1 flex items-center justify-between gap-2">
+                                    <span className="text-xs uppercase tracking-wide text-stone-500">
+                                        {t.api.apiKeyLabel}
+                                    </span>
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowApiKey((s) => !s)}
+                                        className="text-xs text-stone-600 underline-offset-2 hover:underline"
+                                    >
+                                        {showApiKey ? t.api.hide : t.api.reveal}
+                                    </button>
+                                </div>
+                                <div className="flex items-center gap-2">
+                                    <div className="truncate rounded-xl border border-stone-300 bg-stone-50 px-3 py-2 font-mono text-sm text-stone-800">
+                                        {mask(user?.APIKey || null, showApiKey, t.common.dash)}
+                                    </div>
+                                    <CopyButton value={user?.APIKey || undefined} label={t.common.copy} lang={lang} />
+                                </div>
                             </div>
-                            <CopyButton value={user?.UserKey || undefined} label={t.common.copy} lang={lang} />
-                        </div>
-                    </div>
+                        )
+                    }
+
+
 
                     {/* Access Token (JWT) */}
                     {/* <div>
@@ -537,7 +572,7 @@ export default function ProfilePage({ lang: langProp }: { lang?: Lang }) {
                 </div>
             </Card>
             <div className="mt-7">
-                <DemoLinkIntegrate lang={lang}/>
+                <DemoLinkIntegrate lang={lang} />
             </div>
         </div>
     );
