@@ -52,8 +52,12 @@ const AuthForm: React.FC = () => {
             } catch { }
             toast.success(response.data.Message);
 
-            if (window.history.length > 1) router.back();
-            else router.push("/");
+            const prevUrl = document.referrer;
+            if (prevUrl?.includes("/login")) router.push("/");
+            else router.back();
+
+            // if (window.history.length > 1) router.back();
+            // else router.push("/");
         } else {
             toast.error(response.data.Message);
         }
@@ -92,12 +96,12 @@ const AuthForm: React.FC = () => {
             } else {
                 toast.error(response.data.Message);
             }
-            
+
         } catch (error: any) {
             console.error("Login error:", error?.response?.data?.message || error.message);
             alert("Register error: " + (error?.response?.data?.message || "System error"));
         }
-        finally{
+        finally {
             setisLoading(false);
         }
     };
@@ -159,7 +163,7 @@ const AuthForm: React.FC = () => {
 
     return (
         <section className="flex justify-center items-center min-h-screen bg-stone-300">
-            
+
             {isLoading ? (
                 <div className="flex justify-center items-center mt-4">
                     <LoadingOverlay isLoading={isLoading} />

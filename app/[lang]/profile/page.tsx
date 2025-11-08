@@ -327,8 +327,8 @@ export default function ProfilePage({ lang: langProp }: { lang?: Lang }) {
             setLoading(true)
             var res = (await secureAxiosRequestClient(`${BASE_URL}/user/CreateAPIKey`))?.data
             if (res.ID > 0) {
-                localStorage.setItem("userInfo", JSON.stringify(res));
-                setUser(res)
+                localStorage.setItem("userInfo", JSON.stringify(res.UserInfo));
+                setUser(res.UserInfo)
                 toast.success("Create success")
                 return;
             }
