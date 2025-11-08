@@ -4,6 +4,8 @@ import { BASE_URL } from "@/app/lib/api";
 import { secureAxiosRequestClient } from "@/app/utils/secureAxiosRequest.client";
 import DemoLinkIntegrate from "@/app/BaseComponents/DemoLinkIntegrate";
 import { toast } from "react-toastify";
+import { ParamsLanguage } from "@/app/model/base.model";
+import { Lang } from "@/app/lib/meta-i18n";
 
 // -------------------------------------------------
 // i18n dictionary (EN/VI)
@@ -115,7 +117,6 @@ const dict = {
     },
 } as const;
 
-type Lang = keyof typeof dict; // 'en' | 'vi'
 
 // -------------------------------------------------
 // Types
@@ -179,7 +180,8 @@ const timeAgoLocalized = (iso: string | undefined, lang: Lang) => {
     const d = new Date(iso);
     const diff = Date.now() - d.getTime();
     const mins = Math.floor(diff / 60000);
-    const t = dict[lang].common;
+    const t = (lang in dict ? dict[lang as keyof typeof dict] : dict.en).common;
+
     if (mins < 60) return t.minutesAgo(mins);
     const hrs = Math.floor(mins / 60);
     if (hrs < 24) return t.hoursAgo(hrs);
@@ -233,7 +235,8 @@ function CopyButton({
     lang?: Lang;
 }) {
     const [copied, setCopied] = useState(false);
-    const tt = dict[lang].common;
+    const tt = (lang in dict ? dict[lang as keyof typeof dict] : dict.en).common;
+
     return (
         <button
             type="button"
@@ -263,15 +266,9 @@ function CopyButton({
 // -------------------------------------------------
 // Main component (pass lang via prop or infer from URL)
 // -------------------------------------------------
-export default function ProfilePage({ lang: langProp }: { lang?: Lang }) {
-    // If you have routes like /vi/..., infer from pathname when no prop
-    let initialLang: Lang = langProp || "en";
-    if (typeof window !== "undefined" && !langProp) {
-        const seg = window.location.pathname.split("/")[1];
-        if (seg === "vi" || seg === "en") initialLang = seg as Lang;
-    }
-    const lang: Lang = initialLang;
-    const t = dict[lang];
+export default async function ProfilePage({ params }: { params: ParamsLanguage }) {
+    const { lang } = await params;
+    const t = dict[lang as keyof typeof dict] ?? dict.en;
 
     const [user, setUser] = useState<LocalUser | null>(null);
     const [config, setConfig] = useState<ConfigResponse | null>(null);
