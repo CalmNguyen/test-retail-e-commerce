@@ -19,14 +19,14 @@ const translations: Record<
     }
 > = {
     en: {
-        placeholder: "Enter text to convert to speech...",
+        placeholder: "Type or paste your text here, then click Generate 👇",
         char: "characters. ",
         limitNote: "(Login to generate longer voice files)",
         recommendation:
             "You should remove newline characters to make the speech flow more smoothly. Sentences should have proper punctuation and should not be too long, as this can cause interruptions in the speech."
     },
     vi: {
-        placeholder: "Nhập nội dung để chuyển thành giọng nói...",
+        placeholder: "Nhập hoặc dán văn bản của bạn vào đây, sau đó nhấn Tạo giọng nói 👇",
         char: "kí tự. ",
         limitNote: "(Đăng nhập để tạo file giọng đọc dài hơn)",
         recommendation:

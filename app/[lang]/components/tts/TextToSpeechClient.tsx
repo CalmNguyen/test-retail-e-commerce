@@ -18,7 +18,7 @@ type Props = {
 function TextToSpeechClient({ lang }: Props) {
     const [text, setText] = useState<string>("");
     const [maxChars, setMaxChars] = useState<number>(10000);
-    const [selectedLanguage, setSelectedLanguage] = useState<string>("en");
+    const [selectedLanguage, setSelectedLanguage] = useState<string>(lang == "en" ? "en" : "vi");
     const [selectedVoice, setSelectedVoice] = useState<string>("");
     const [volume, setVolume] = useState<number>(0);
     const [speed, setSpeed] = useState<number>(1);

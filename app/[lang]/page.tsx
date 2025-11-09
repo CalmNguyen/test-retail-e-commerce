@@ -127,7 +127,7 @@ export default async function Home({ params }: { params: ParamsLanguage }) {
     <main className="px-6 py-0 mx-auto my-12 max-w-6xl mt-5">
       <Link
         href={d.blogUrl}
-        className="my-4 block w-full bg-yellow-50 border border-yellow-300 hover:bg-yellow-100 transition-all duration-200 text-yellow-700 font-medium text-center py-3 rounded-lg"
+        className="my-4 block w-full bg-yellow-50 border border-yellow-300 hover:bg-yellow-100 transition-all duration-200 text-yellow-700 font-medium text-center py-2 rounded-lg"
       >
         {d.blockTitle}
       </Link>
