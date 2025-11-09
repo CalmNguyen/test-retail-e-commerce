@@ -41,7 +41,7 @@ const dict = {
             tip: "Tip: most server-to-server calls should use the API Key. Keep both values secret.",
         },
         quotas: {
-            title: "TTS quotas",
+            title: "API TTS quotas",
             subtitle: "Usage and limits by provider",
             none: "No quota data available.",
             provider: "Provider",
@@ -93,7 +93,7 @@ const dict = {
             tip: "Mẹo: gọi server-to-server nên dùng API Key. Hãy giữ kín cả hai giá trị.",
         },
         quotas: {
-            title: "Hạn mức TTS",
+            title: "Hạn mức API TTS",
             subtitle: "Mức sử dụng và giới hạn theo nhà cung cấp",
             none: "Chưa có dữ liệu hạn mức.",
             provider: "Nhà cung cấp",

@@ -25,6 +25,13 @@ const DemoLinkIntegrate = ({ lang }: { lang: string }) => {
                 </div>
                 <div className="flex flex-wrap gap-3">
                     <a
+                        href={lang == 'vi' ? "/vi/profile" : "/en/profile"}
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 px-4 py-2 text-white font-medium shadow-lg hover:brightness-110 transition"
+                    >
+                        🔑 Register API Key
+                    </a>
+                    <a
                         href={lang == 'vi' ? "/examples/tts-demo.html" : "/examples/tts-demo-en.html"}
                         target="_blank"
                         rel="noopener noreferrer"
