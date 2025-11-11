@@ -106,7 +106,7 @@ export default async function BlogDetailPage({ params }: any) {
         //     next: { revalidate: 3600 },
         // });
         // const data = await res.json();
-        const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/getlist`);
+        const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/getlist?language=${lang}`);
         const data = response.data;
         const allPosts: BlogViewModel[] = data?.Data ?? [];
 
