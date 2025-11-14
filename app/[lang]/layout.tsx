@@ -11,6 +11,7 @@ import ShareMenu from "./components/shareButton/ShareMenu";
 import { isLocale, Locale } from "../lib/i18n";
 import { getSiteMetadata } from "../lib/metadata/layout";
 import { KEY_CLIENT_GA, KEY_CLIENT_GA_STATS } from "../lib/environment";
+import { FeedbackWidget } from "../BaseComponents/FeedbackWidget";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -46,7 +47,7 @@ export default async function LangLayout({
   const rawLang = isLocale(lang) ? lang : "en";
   return (
     <html lang={rawLang}>
-      {/* <head>
+      <head>
         <meta name="google-adsense-account" content={KEY_CLIENT_GA} />
         <script
           async
@@ -64,7 +65,7 @@ export default async function LangLayout({
             `,
           }}
         />
-      </head> */}
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ToastContainer position="top-right" autoClose={3000} />
         <div className="min-h-screen bg-blue text-stone-50">
@@ -73,6 +74,7 @@ export default async function LangLayout({
           <ScrollToTop />
           <Footer lang={rawLang} />
           <ShareMenu />
+          <FeedbackWidget lang={rawLang}/>
         </div>
       </body>
     </html>
