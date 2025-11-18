@@ -33,31 +33,31 @@
 
 //     return <BlogClient blog={blog} />;
 // }
-import { BASE_URL } from "@/app/lib/api";
-import { secureAxiosRequestServer } from "@/app/utils/secureAxiosRequest.server";
-import BlogClient from "./BlogClient";
-import { BlogViewModel } from "@/app/model/blog.model";
+// import { BASE_URL } from "@/app/lib/api";
+// import { secureAxiosRequestServer } from "@/app/utils/secureAxiosRequest.server";
+// import BlogClient from "./BlogClient";
+// import { BlogViewModel } from "@/app/model/blog.model";
 
-// ✅ Server Component (no "use client" here)
-export default async function BlogDetailPage({ searchParams }: { searchParams: { slug?: string } }) {
-    const slug = searchParams.slug;
+// // ✅ Server Component (no "use client" here)
+// export default async function BlogDetailPage({ searchParams }: { searchParams: { slug?: string } }) {
+//     const slug = searchParams.slug;
 
-    if (!slug) {
-        return <div>Blog not found</div>;
-    }
+//     if (!slug) {
+//         return <div>Blog not found</div>;
+//     }
 
-    try {
-        // fetch directly on the server
-        const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/detail?slug=${slug}`);
-        const blog: BlogViewModel = response.data.Data;
+//     try {
+//         // fetch directly on the server
+//         const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/detail?slug=${slug}`);
+//         const blog: BlogViewModel = response.data.Data;
 
-        if (!blog) {
-            return <div>Blog not found</div>;
-        }
+//         if (!blog) {
+//             return <div>Blog not found</div>;
+//         }
 
-        return <BlogClient blog={blog} />; // this can stay as client component
-    } catch (error) {
-        console.error("SSR Fetch error:", error);
-        return <div>Failed to load blog</div>;
-    }
-}
+//         return <BlogClient blog={blog} />; // this can stay as client component
+//     } catch (error) {
+//         console.error("SSR Fetch error:", error);
+//         return <div>Failed to load blog</div>;
+//     }
+// }

@@ -55,7 +55,7 @@ export default async function BlogDetailPage({ params }: any) {
 
         return (
             <div className="max-w-3xl mx-auto px-3">
-                <BlogClient blog={blog} />
+                <BlogClient blog={blog} lang="vi" />
                 <BlogListLazy slug={slug} pageName="store" />
             </div>
         );

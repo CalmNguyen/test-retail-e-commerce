@@ -43,7 +43,7 @@ export default function ShareMenu() {
 
   return (
     <>
-      <div className="fixed bottom-5 right-5 z-50">
+      <div className="fixed bottom-15 right-5 z-50">
         <div className="flex items-center gap-2">
           {open && (
             <div

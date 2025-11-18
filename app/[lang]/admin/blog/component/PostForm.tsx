@@ -3,6 +3,7 @@ import * as React from "react";
 import { Post } from "@/app/model/blog.model";
 import Editor from "./TiptapSummaryEditor";
 import FaqsEditor from "./FaqsEditor";
+import BlogClient from "@/app/[lang]/blogs/[slug]/BlogClient";
 
 interface PostFormProps {
   formData: Post;
@@ -40,7 +41,7 @@ export function PostForm({
     // }
     onFormDataChange(updates);
   };
-
+  const [isOpenPreview, setIsOpenPreview] = React.useState(false);
   return (
     <form
       onSubmit={(event) => {
@@ -61,26 +62,26 @@ export function PostForm({
             onInput={(event) => handleTitleChange((event.target as HTMLInputElement).value)}
           />
         </div>
-<div>
-  <label className="block mb-1.5 text-sm font-medium text-gray-700">
-    Ngôn ngữ *
-  </label>
+        <div>
+          <label className="block mb-1.5 text-sm font-medium text-gray-700">
+            Ngôn ngữ *
+          </label>
 
-  <select
-    className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid focus:outline-none focus:ring-2 focus:ring-blue-500"
-    required
-    value={formData.Language}
-    onChange={(e) =>
-      onFormDataChange({
-        ...formData,
-        Language: e.target.value as "vi" | "en",
-      })
-    }
-  >
-    <option value="vi">Tiếng Việt</option>
-    <option value="en">English</option>
-  </select>
-</div>
+          <select
+            className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid focus:outline-none focus:ring-2 focus:ring-blue-500"
+            required
+            value={formData.Language}
+            onChange={(e) =>
+              onFormDataChange({
+                ...formData,
+                Language: e.target.value as "vi" | "en",
+              })
+            }
+          >
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+          </select>
+        </div>
 
         <div>
           <label className="block mb-1.5 text-sm font-medium text-gray-700">
@@ -110,10 +111,30 @@ export function PostForm({
             onChange={(summary) => onFormDataChange({ summary })}
           /> */}
         </div>
+
         <div>
-          <label className="block mb-1.5 text-sm font-medium text-gray-700">
-            Content
-          </label>
+          <div className="flex items-center justify-between mb-2">
+            <label className="text-sm font-medium text-gray-700">
+              Content
+            </label>
+            <button
+              className="px-4 py-2.5 text-sm text-gray-700 bg-white rounded-md border border-gray-300 border-solid transition-all cursor-pointer duration-[0.2s] hover:bg-gray-50"
+              type="button"
+              onClick={() => {
+                setIsOpenPreview(!isOpenPreview)
+              }}
+            >
+              Xem trước nội dung bài viết
+            </button>
+          </div>
+          <div>
+            {
+              isOpenPreview && (
+                <BlogClient blog={formData} lang="vi" />
+              )
+            }
+          </div>
+
           {/* <textarea
             className="px-3 py-2.5 w-full text-sm rounded-md border border-gray-300 border-solid resize-y focus:outline-none focus:ring-2 focus:ring-blue-500"
             value={formData.Content}
@@ -121,9 +142,9 @@ export function PostForm({
             onInput={(event) => onFormDataChange({ Content: (event.target as HTMLTextAreaElement).value })}
           /> */}
           <Editor
-              content={formData.Content}
-              setContent={(value) => onFormDataChange({ Content: value })}
-            />
+            content={formData.Content}
+            setContent={(value) => onFormDataChange({ Content: value })}
+          />
           {/* <SummaryEditor
             value={formData.summary}
             onChange={(summary) => onFormDataChange({ summary })}
@@ -236,7 +257,7 @@ export function PostForm({
             <option value="archived">Lưu trữ</option>
           </select>
         </div> */}
-         {/* ===== FAQs block (mới) ===== */}
+        {/* ===== FAQs block (mới) ===== */}
         <div className="mt-4">
           <label className="block mb-1.5 text-sm font-medium text-gray-700">
             FAQs

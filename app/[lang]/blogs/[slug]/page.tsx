@@ -1,7 +1,6 @@
 import React, { Suspense } from "react";
 import { secureAxiosRequestServer } from "@/app/utils/secureAxiosRequest.server";
 import { BASE_URL } from "@/app/lib/api";
-import BlogClient from "./BlogClient";
 import { BlogViewModel } from "@/app/model/blog.model";
 import BlogListLazy from "./BlogListLazy";
 import HelpfulFeedback from "./component/HelpfulFeedback";
@@ -9,6 +8,7 @@ import RelatedPosts from "./component/RelatedPosts";
 import { FaqItem } from "@/app/model/base.model";
 import FaqJsonLd from "@/app/BaseComponents/seo/FaqJsonLd";
 import { FAQList } from "@/app/BaseComponents/faq/FAQList";
+import BlogClient from "./BlogClient";
 // export async function generateMetadata({ params }: any) {
 //     const { slug, lang } = await params;
 
@@ -106,7 +106,7 @@ export default async function BlogDetailPage({ params }: any) {
         //     next: { revalidate: 3600 },
         // });
         // const data = await res.json();
-        const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/getlist`);
+        const response = await secureAxiosRequestServer(`${BASE_URL}/api/blogs/getlist?language=${lang}`);
         const data = response.data;
         const allPosts: BlogViewModel[] = data?.Data ?? [];
 
@@ -117,7 +117,7 @@ export default async function BlogDetailPage({ params }: any) {
         return (
             <div className="max-w-3xl mx-auto px-3">
                 {withJsonLd && faq?.length ? <FaqJsonLd id={jsonLdId ?? "ld-faq"} items={faq} /> : null}
-                <BlogClient blog={blog} />
+                <BlogClient blog={blog} lang={lang} />
                 {faq?.length ? <FAQList items={faq} /> : null}
                 <HelpfulFeedback
                     slug={blog.Slug}
