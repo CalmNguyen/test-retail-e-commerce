@@ -43,6 +43,7 @@ export function FeedbackWidget({
             successMsg: "Cảm ơn bạn, mình đã nhận được góp ý ❤️",
             errorMsg: "Gửi thất bại, bạn vui lòng thử lại giúp mình nhé.",
             close: "Đóng",
+            hideForever: "Ẩn mãi mãi",
             send: "Gửi góp ý",
             sending: "Đang gửi...",
             requiredStar: "*",
@@ -63,6 +64,7 @@ export function FeedbackWidget({
             successMsg: "Thank you! We've received your feedback ❤️",
             errorMsg: "Something went wrong. Please try again.",
             close: "Close",
+            hideForever: "Hide forever",
             send: "Send feedback",
             sending: "Sending...",
             requiredStar: "*",
@@ -97,6 +99,11 @@ export function FeedbackWidget({
 
         return () => window.clearTimeout(timer);
     }, [hasSubmitted, autoPopupDelayMs]);
+    const handleHideForever = () => {
+        window.localStorage.setItem(FEEDBACK_SUBMITTED_KEY, "1");
+        setHasSubmitted(true);
+        setIsOpen(false);
+    }
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -244,6 +251,16 @@ export function FeedbackWidget({
                                     disabled={isSubmitting}
                                 >
                                     {t.close}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        handleHideForever();
+                                    }}
+                                    className="px-3 py-1.5 text-xs rounded-md border border-gray-300 text-gray-600 hover:bg-red-500 bg-red-300"
+                                    disabled={isSubmitting}
+                                >
+                                    {t.hideForever}
                                 </button>
                                 <button
                                     type="submit"
