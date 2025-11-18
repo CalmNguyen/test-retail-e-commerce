@@ -5,7 +5,7 @@ public static class TtsForFreeClient
 {
     public static async Task<string> SynthesizeAsync(
         string text, string voiceId, string apiKey,
-        string baseUrl = "https://api.ttsforfree.com",
+        string baseUrl = "https://api2.ttsforfree.com",
         int pitch = 0, int maxWaitMs = 60000, int intervalMs = 1500)
     {
         using var http = new HttpClient();

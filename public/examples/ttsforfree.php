@@ -1,6 +1,6 @@
 <?php
 // ttsforfree.php
-function tts_for_free($text, $voiceId, $apiKey, $baseUrl="https://api.ttsforfree.com",
+function tts_for_free($text, $voiceId, $apiKey, $baseUrl="https://api2.ttsforfree.com",
                       $pitch=0, $maxWaitMs=60000, $intervalMs=1500) {
   // create
   $payload = json_encode([

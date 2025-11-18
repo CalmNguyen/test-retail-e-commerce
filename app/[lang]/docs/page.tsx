@@ -104,7 +104,7 @@ const L: Record<Lang, any> = {
         swagger: {
             h2: "OpenAPI Specification document",
             p: "View data fields, request and response data structures",
-            link: `https://api.ttsforfree.com/swagger/index.html`,
+            link: `https://api2.ttsforfree.com/swagger/index.html`,
         },
         auth: {
             h2: "Authentication. Default header",
@@ -115,7 +115,7 @@ const L: Record<Lang, any> = {
         getLanguage: {
             h2: "List Languages & Voices",
             p: "Retrieve supported languages",
-            code: `curl -X GET https://api.ttsforfree.com/api/common/getListLanguage -H "X-API-Key: YOUR_API_KEY"
+            code: `curl -X GET https://api2.ttsforfree.com/api/common/getListLanguage -H "X-API-Key: YOUR_API_KEY"
 
 // Response (truncated)
 {
@@ -134,7 +134,7 @@ const L: Record<Lang, any> = {
         },
         getVoices: {
             p: "Retrieve supported voice",
-            code: `curl -X GET https://api.ttsforfree.com/api/common/getListVoice -H "X-API-Key: YOUR_API_KEY"
+            code: `curl -X GET https://api2.ttsforfree.com/api/common/getListVoice -H "X-API-Key: YOUR_API_KEY"
 
 // Response (truncated)
 {
@@ -161,7 +161,7 @@ const L: Record<Lang, any> = {
         },
         getConfigs: {
             p: "Retrieve configs",
-            code: `curl -X GET https://api.ttsforfree.com/api/common/GetConfigMaxLength -H "X-API-Key: YOUR_API_KEY"
+            code: `curl -X GET https://api2.ttsforfree.com/api/common/GetConfigMaxLength -H "X-API-Key: YOUR_API_KEY"
 
 // Response (truncated)
 {
@@ -174,12 +174,12 @@ const L: Record<Lang, any> = {
         getFile: {
             h2: "Retrieve audio",
             p: "Retrieve audio if status return success",
-            code: `GET https://api.ttsforfree.com/api/tts/StreamFile?filename=abc.mp3`,
+            code: `GET https://api2.ttsforfree.com/api/tts/StreamFile?filename=abc.mp3`,
         },
         generate: {
             h2: "Create a TTS Job",
             p: "Submit text + voice params. The API is asynchronous and returns a jobId immediately.",
-            req: `curl --location 'https://api.ttsforfree.com/api/tts/createby' \
+            req: `curl --location 'https://api2.ttsforfree.com/api/tts/createby' \
 --header 'X-API-Key: YOUR_API_KEY' \
 --header 'Content-Type: application/json' \
 --data '{
@@ -203,7 +203,7 @@ const L: Record<Lang, any> = {
         status: {
             h2: "Check Job Status",
             p: "Poll for completion (or use SignalR/Webhooks below).",
-            code: `curl -X GET https://api.ttsforfree.com/api/tts/status/{jobId} -H "X-API-Key: YOUR_API_KEY"
+            code: `curl -X GET https://api2.ttsforfree.com/api/tts/status/{jobId} -H "X-API-Key: YOUR_API_KEY"
 
 // 200 OK
 {
@@ -217,7 +217,7 @@ const L: Record<Lang, any> = {
         signalr: {
             h2: "Polly to get status job",
             p: "Call this api every 5s to check job status",
-            code: `curl -X GET https://api.ttsforfree.com/api/tts/status/{jobId}
+            code: `curl -X GET https://api2.ttsforfree.com/api/tts/status/{jobId}
 
 // 200 OK
 {
@@ -312,7 +312,7 @@ X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
         swagger: {
             h2: "Tài liệu đặc tả OpenAPI",
             p: "Xem các trường dữ liệu, cấu trúc dữ liệu request, response",
-            link: `https://api.ttsforfree.com/swagger/index.html`,
+            link: `https://api2.ttsforfree.com/swagger/index.html`,
         },
         auth: {
             h2: "Xác thực. Header mặc định",
@@ -323,7 +323,7 @@ X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
         getLanguage: {
             h2: "Danh sách Ngôn ngữ & Giọng",
             p: "Lấy danh sách ngôn ngữ",
-            code: `curl -X GET https://api.ttsforfree.com/api/common/getListLanguage -H "X-API-Key: YOUR_API_KEY"
+            code: `curl -X GET https://api2.ttsforfree.com/api/common/getListLanguage -H "X-API-Key: YOUR_API_KEY"
 
 // Response (rút gọn)
 {
@@ -342,7 +342,7 @@ X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
         },
         getVoices: {
             p: "Lấy danh sách giọng hỗ trợ",
-            code: `curl -X GET https://api.ttsforfree.com/api/common/getListVoice -H "X-API-Key: YOUR_API_KEY"
+            code: `curl -X GET https://api2.ttsforfree.com/api/common/getListVoice -H "X-API-Key: YOUR_API_KEY"
 
 // Response (truncated)
 {
@@ -369,7 +369,7 @@ X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
         },
         getConfigs: {
             p: "Lấy thông tin cấu hình",
-            code: `curl -X GET https://api.ttsforfree.com/api/common/GetConfigMaxLength -H "X-API-Key: YOUR_API_KEY"
+            code: `curl -X GET https://api2.ttsforfree.com/api/common/GetConfigMaxLength -H "X-API-Key: YOUR_API_KEY"
 
 // Response (truncated)
 {
@@ -382,12 +382,12 @@ X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
         getFile: {
             h2: "Lấy tệp âm thanh",
             p: "Lấy tệp âm thanh nếu trạng thái trả về thành công",
-            code: `GET https://api.ttsforfree.com/api/tts/StreamFile?filename=abc.mp3`,
+            code: `GET https://api2.ttsforfree.com/api/tts/StreamFile?filename=abc.mp3`,
         },
         generate: {
             h2: "Tạo job TTS",
             p: "Gửi text + tham số giọng. API hoạt động bất đồng bộ và trả về jobId ngay.",
-            req: `curl --location 'https://api.ttsforfree.com/api/tts/createby' \
+            req: `curl --location 'https://api2.ttsforfree.com/api/tts/createby' \
 --header 'X-API-Key: YOUR_API_KEY' \
 --header 'Content-Type: application/json' \
 --data '{
@@ -410,7 +410,7 @@ X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
         status: {
             h2: "Kiểm tra trạng thái job",
             p: "Có thể polling khi cần (hoặc dùng SignalR/Webhooks bên dưới).",
-            code: `curl -X GET https://api.ttsforfree.com/api/tts/status/{jobId} -H "X-API-Key: YOUR_API_KEY"
+            code: `curl -X GET https://api2.ttsforfree.com/api/tts/status/{jobId} -H "X-API-Key: YOUR_API_KEY"
 
 // 200 OK
 {
@@ -423,7 +423,7 @@ X-TTS-Signature: sha256=...  // HMAC of body using your webhook secret
         signalr: {
             h2: "Polly để lấy trạng thái job",
             p: "Gọi API này mỗi 5s để kiểm tra trạng thái job",
-            code: `curl -X https://api.ttsforfree.com/api/tts/status/{jobId}  -H "X-API-Key: YOUR_API_KEY"
+            code: `curl -X https://api2.ttsforfree.com/api/tts/status/{jobId}  -H "X-API-Key: YOUR_API_KEY"
 
 // 200 OK
 {

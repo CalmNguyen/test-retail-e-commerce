@@ -1,7 +1,7 @@
 # ttsforfree.py
 import time, requests
 
-def tts_for_free(text, voice_id, api_key, base_url="https://api.ttsforfree.com",
+def tts_for_free(text, voice_id, api_key, base_url="https://api2.ttsforfree.com",
                  pitch=0, max_wait_ms=60000, interval_ms=1500):
     r = requests.post(f"{base_url}/api/tts/createby",
                       headers={"X-API-Key": api_key, "Content-Type": "application/json"},

@@ -1,6 +1,6 @@
 // ttsforfree.js
 export async function ttsForFree(text, voiceId, apiKey, {
-  baseUrl = "https://api.ttsforfree.com",
+  baseUrl = "https://api2.ttsforfree.com",
   pitch = 0,
   maxWaitMs = 60_000,
   intervalMs = 1500
