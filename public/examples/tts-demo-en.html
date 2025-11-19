@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTS For Free • API Quick Demo</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { margin: 0; background: #0b0f19; color: #e6e6e6; }
+    .wrap { max-width: 880px; margin: 40px auto; padding: 24px; background: #121828; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+    h1 { margin-top: 0; font-size: 22px; letter-spacing: .2px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label { font-size: 13px; color: #9ab; display: block; margin-bottom: 6px; }
+    input, textarea { width: 100%; box-sizing: border-box; border-radius: 10px; border: 1px solid #26324a; background: #0d1323; color: #e6e6e6; padding: 10px 12px; outline: none; }
+    textarea { min-height: 120px; resize: vertical; }
+    .row { margin-bottom: 14px; }
+    .btn { appearance: none; border: none; background: #4f46e5; color: #fff; padding: 12px 16px; border-radius: 12px; cursor: pointer; font-weight: 600; }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .muted { color: #9ab; font-size: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .card { background: #0d1323; border: 1px solid #26324a; border-radius: 12px; padding: 12px; }
+    .flex { display: flex; align-items: center; gap: 12px; }
+    audio { width: 100%; margin-top: 8px; }
+    .status-ok { color: #2dd4bf; }
+    .status-warn { color: #f59e0b; }
+    .status-err { color: #f87171; }
+    .row-inline { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+    a.link { color: #93c5fd; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🔊 TTS For Free – API Quick Demo</h1>
+    <p class="muted">
+      Enter your API key, text and voice ID → call
+      <span class="mono">/api/tts/createby</span>, then poll
+      <span class="mono">/api/tts/status/{jobId}</span>, and finally play from
+      <span class="mono">/api/tts/StreamFile</span>.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row">
+          <label for="apiKey">X-API-Key</label>
+          <input id="apiKey" placeholder="YOUR_API_KEY" />
+        </div>
+        <div class="row">
+          <label for="voice">Voice ID</label>
+          <input id="voice" value="v1:YPj2X6j04RZcJdGzo-CC0GBpkJ985PD5X_VWU_nJkNzppGtbnxJL-dU_hglv" />
+        </div>
+        <div class="row">
+          <label for="pitch">Pitch (integer)</label>
+          <input id="pitch" type="number" value="0" />
+        </div>
+        <div class="row">
+          <label for="texts">Text</label>
+          <textarea id="texts">hello everybody</textarea>
+        </div>
+        <div class="row row-inline">
+          <button id="btnRun" class="btn">▶️ Synthesize</button>
+          <span id="status" class="muted"></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <label>Result</label>
+          <div class="mono" id="resultJson" style="white-space: pre-wrap; word-break: break-word;">{ }</div>
+        </div>
+        <div class="row">
+          <label>Audio</label>
+          <audio id="player" controls></audio>
+          <div id="downloadWrap" class="muted"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="muted" style="margin-top:18px">
+      Base URL: <span class="mono">https://api2.ttsforfree.com</span> •
+      Note: ensure CORS allows this file's origin if opened directly.
+    </p>
+  </div>
+
+  <script>
+    const BASE = 'https://api2.ttsforfree.com';
+    const els = {
+      apiKey: document.getElementById('apiKey'),
+      voice: document.getElementById('voice'),
+      pitch: document.getElementById('pitch'),
+      texts: document.getElementById('texts'),
+      btnRun: document.getElementById('btnRun'),
+      status: document.getElementById('status'),
+      resultJson: document.getElementById('resultJson'),
+      player: document.getElementById('player'),
+      downloadWrap: document.getElementById('downloadWrap'),
+    };
+
+    function setStatus(msg, type = 'warn') {
+      els.status.textContent = msg;
+      els.status.className = type === 'ok' ? 'status-ok' : type === 'err' ? 'status-err' : 'status-warn';
+    }
+
+    async function createJob() {
+      const key = els.apiKey.value.trim();
+      if (!key) { alert('Please enter X-API-Key'); return null; }
+      const body = {
+        Texts: els.texts.value,
+        Voice: els.voice.value,
+        Pitch: parseInt(els.pitch.value || '0', 10),
+        ConnectionId: '',
+        CallbackUrl: ''
+      };
+
+      const res = await fetch(`${BASE}/api/tts/createby`, {
+        method: 'POST',
+        headers: {
+          'X-API-Key': key,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error(`Create failed: ${res.status}`);
+      return res.json();
+    }
+
+    async function getStatus(id) {
+      const key = els.apiKey.value.trim();
+      const res = await fetch(`${BASE}/api/tts/status/${id}`, {
+        method: 'GET',
+        headers: { 'X-API-Key': key }
+      });
+      if (!res.ok) throw new Error(`Status failed: ${res.status}`);
+      return res.json();
+    }
+
+    function showJson(obj) {
+      els.resultJson.textContent = JSON.stringify(obj, null, 2);
+    }
+
+    function showAudio(filename) {
+      const url = `${BASE}/api/tts/StreamFile?filename=${encodeURIComponent(filename)}`;
+      els.player.src = url;
+      els.downloadWrap.innerHTML = `Download: <a class="link" href="${url}" target="_blank" rel="noopener">${filename}</a>`;
+    }
+
+    async function pollUntilDone(jobId, { maxWaitMs = 60000, intervalMs = 1500 } = {}) {
+      const start = Date.now();
+      let tries = 0;
+      while (Date.now() - start < maxWaitMs) {
+        tries++;
+        setStatus(`Processing… (try ${tries})`, 'warn');
+        try {
+          const st = await getStatus(jobId);
+          showJson(st);
+          if (st.Status === 'SUCCESS') {
+            setStatus('Completed ✅', 'ok');
+            if (st.Data) showAudio(st.Data);
+            return st;
+          }
+          if (st.Status === 'ERROR') {
+            setStatus('Processing error ❌', 'err');
+            throw new Error(st.Message || 'ERROR');
+          }
+        } catch (e) {
+          console.warn(e);
+        }
+        await new Promise(r => setTimeout(r, intervalMs));
+      }
+      setStatus('Timed out ⏱️', 'err');
+      throw new Error('Timeout waiting for job');
+    }
+
+    els.btnRun.addEventListener('click', async () => {
+      els.btnRun.disabled = true;
+      els.player.removeAttribute('src');
+      els.downloadWrap.textContent = '';
+      setStatus('Sending request…', 'warn');
+      showJson({});
+      try {
+        const created = await createJob();
+        showJson(created);
+        if (!created || typeof created.Id === 'undefined') {
+          setStatus('Did not receive Job Id', 'err');
+          els.btnRun.disabled = false;
+          return;
+        }
+        const jobId = created.Id;
+        setStatus(`Job created #${jobId} — waiting…`, 'warn');
+        await pollUntilDone(jobId);
+      } catch (err) {
+        console.error(err);
+        setStatus(err.message || 'Unknown error', 'err');
+      } finally {
+        els.btnRun.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
